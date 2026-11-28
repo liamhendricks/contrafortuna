@@ -8,7 +8,11 @@ var kick_normal : Vector3
 func enter(data : Dictionary = {}) -> void:
 	kick_normal = character.raycast_component.get_collision_normal()
 	character.movement_component.burst(kick_normal, kick_power)
+	character.movement_component.rotation_lock(true)
 	super(data)
+
+func exit() -> void:
+	character.movement_component.rotation_lock(false)
 
 func physics_process(delta : float) -> void:
 	super(delta)

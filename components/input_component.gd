@@ -8,17 +8,13 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	bucket = InputBucket.new()
 
-func _input(_event: InputEvent) -> void:
+func _input(_event : InputEvent) -> void:
 	set_input()
 	if Input.is_action_just_pressed("exit"):
 		get_tree().quit()
 
 func set_input() -> void:
 	bucket.actions.clear()
-
-	#
-	#bucket.input_direction = Input.get_vector("left", "right", "forward", "backward")
-	#bucket.move_direction = Vector3(bucket.input_direction.x, 0.0, bucket.input_direction.y)
 
 	bucket.input_direction = Input.get_vector("left", "right", "forward", "backward")
 	var forward : Vector3 = -camera_component.global_transform.basis.z
@@ -34,6 +30,16 @@ func set_input() -> void:
 
 	if Input.is_action_pressed("jump"):
 		bucket.actions.append(InputBucket.MOVES.JUMPING)
+		bucket.intensity = lerp(bucket.intensity, InputBucket.MAX_INTENSITY, 0.75)
+	else:
+		bucket.intensity = InputBucket.BASE_INTENSITY
+
+	if Input.is_action_just_pressed("jump"):
+		bucket.actions.append(InputBucket.MOVES.JUST_JUMPED)
 
 	if Input.is_action_pressed("burst"):
 		bucket.actions.append(InputBucket.MOVES.BURSTING)
+
+	if Input.is_action_just_pressed("burst"):
+		bucket.actions.append(InputBucket.MOVES.JUST_BURSTED)
+		bucket.intensity = InputBucket.BASE_INTENSITY

@@ -11,6 +11,8 @@ func enter(data : Dictionary = {}) -> void:
 	#reset
 	character.character_data.active_jump = 0
 	character.character_data.active_burst = 0
+	var ib : InputBucket = state_controller.get_input_bucket()
+	ib.intensity = InputBucket.BASE_INTENSITY
 	character.character_data.active_slide = true
 
 func physics_process(_delta : float) -> void:

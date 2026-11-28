@@ -3,6 +3,7 @@ class_name JumpState
 
 @export var jump_height : float = 5.0
 @export var min_velocity_to_rejump : float = 2.0
+@export var max_velocity_to_fall : float = -1.0
 
 func enter(data : Dictionary = {}) -> void:
 	super(data)
@@ -12,24 +13,20 @@ func enter(data : Dictionary = {}) -> void:
 
 func physics_process(_delta : float) -> void:
 	var ib : InputBucket = state_controller.get_input_bucket()
-	var colliding : bool = character.raycast_component.any_colliding()
 	if ib.actions.has(InputBucket.MOVES.BURSTING) && can_burst():
 		machine.transition("burst")
 		return
 
 	if ib.actions.has(InputBucket.MOVES.JUMPING) && character.velocity.y < min_velocity_to_rejump && can_jump():
-		if colliding:
+		if character.is_on_wall():
 			machine.transition("wall_kick")
 			return
-		else:
-			machine.transition("jump")
-			return
 
-	if colliding && character.velocity.y < 0.0 && character.character_data.can_slide():
+	if character.is_on_wall() && character.velocity.y < 0.0 && character.character_data.can_slide():
 		machine.transition("wall_slide")
 		return
 
-	if character.velocity.y < 0.0:
+	if character.velocity.y < max_velocity_to_fall:
 		machine.transition("fall")
 		return
 

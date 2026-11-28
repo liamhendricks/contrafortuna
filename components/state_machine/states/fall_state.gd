@@ -7,6 +7,8 @@ var coyote_timer : float = 0.0
 func enter(data : Dictionary = {}) -> void:
 	super(data)
 	coyote_timer = coyote_time
+	var ib : InputBucket = state_controller.get_input_bucket()
+	ib.intensity = InputBucket.BASE_INTENSITY
 
 func process(delta : float) -> void:
 	coyote_timer -= delta
@@ -14,7 +16,7 @@ func process(delta : float) -> void:
 func physics_process(_delta : float) -> void:
 	var ib : InputBucket = state_controller.get_input_bucket()
 
-	if ib.actions.has(InputBucket.MOVES.BURSTING) && can_burst():
+	if ib.actions.has(InputBucket.MOVES.JUST_BURSTED) && can_burst():
 		machine.transition("burst")
 		return
 
@@ -26,13 +28,14 @@ func physics_process(_delta : float) -> void:
 			machine.transition("idle")
 			return
 
-	if ib.actions.has(InputBucket.MOVES.JUMPING) && can_jump():
-		machine.transition("jump")
-		return
+	if character.is_on_wall():
+		if ib.actions.has(InputBucket.MOVES.JUST_JUMPED) && can_jump():
+			machine.transition("jump")
+			return
 
-	if character.raycast_component.any_colliding() && character.character_data.can_slide():
-		machine.transition("wall_slide")
-		return
+		if character.character_data.can_slide():
+			machine.transition("wall_slide")
+			return
 
 func can_burst() -> bool:
 	return character.character_data.can_burst()

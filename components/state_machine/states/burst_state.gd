@@ -19,11 +19,7 @@ func process(delta : float) -> void:
 
 func physics_process(_delta : float) -> void:
 	var ib : InputBucket = state_controller.get_input_bucket()
-	if ib.actions.has(InputBucket.MOVES.JUMPING) && can_jump():
-		machine.transition("jump")
-		return
-
-	if character.raycast_component.any_colliding() && character.velocity.y < 0.0 && character.character_data.can_slide():
+	if character.is_on_wall() && character.velocity.y < 0.0 && character.character_data.can_slide():
 		machine.transition("wall_slide")
 		return
 

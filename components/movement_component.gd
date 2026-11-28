@@ -9,9 +9,9 @@ class_name MovementComponent extends Node
 var acceleration : float = 50.0
 var gravity : float = 9.8
 var drag : float = 75.0
-
 var velocity : Vector3 = Vector3.ZERO
 var frozen : bool = false
+var rotation_locked : bool = false
 
 func _ready() -> void:
 	await body_to_move.ready
@@ -23,6 +23,12 @@ func jump(height : float = 2.0) -> void:
 func burst(dir : Vector3, power : float) -> void:
 	var burst_power : float = sqrt(2.0 * power * power)
 	velocity = dir * burst_power
+
+func freeze(f : bool) -> void:
+	frozen = f
+
+func rotation_lock(rl : bool) -> void:
+	rotation_locked = rl
 
 func _physics_process(delta : float) -> void:
 	if frozen:
@@ -41,11 +47,13 @@ func _physics_process(delta : float) -> void:
 		horizontal_velocity = horizontal_velocity.move_toward(Vector3.ZERO, drag * delta)
 	else:
 		horizontal_velocity = horizontal_velocity.move_toward(dir * max_speed, acceleration * delta)
-		face_dir(body_to_move.model_provider_component, -dir, delta)
+		if !rotation_locked:
+			face_dir(body_to_move.model_provider_component, -dir, delta)
 
 	# re-apply vertical velocity
 	velocity = horizontal_velocity
-	velocity.y = vertical_velocity - gravity * delta
+	var computed_gravity : float = max(0.0, gravity - input_bucket.intensity)
+	velocity.y = vertical_velocity - computed_gravity * delta
 
 	# apply movement to the character
 	body_to_move.velocity = velocity
