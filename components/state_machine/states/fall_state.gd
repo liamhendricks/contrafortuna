@@ -15,7 +15,7 @@ func process(delta : float) -> void:
 
 func physics_process(_delta : float) -> void:
 	var ib : InputBucket = state_controller.get_input_bucket()
-
+	var colliding : bool = character.raycast_component.any_top_colliding()
 	if ib.actions.has(InputBucket.MOVES.JUST_BURSTED) && can_burst():
 		machine.transition("burst")
 		return
@@ -28,9 +28,13 @@ func physics_process(_delta : float) -> void:
 			machine.transition("idle")
 			return
 
-	if character.is_on_wall():
+	if character.raycast_component.ledge_collision():
+		machine.transition("hang")
+		return
+
+	if colliding:
 		if ib.actions.has(InputBucket.MOVES.JUST_JUMPED) && can_jump():
-			machine.transition("jump")
+			machine.transition("wall_kick")
 			return
 
 		if character.character_data.can_slide():

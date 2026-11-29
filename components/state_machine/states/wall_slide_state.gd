@@ -14,9 +14,10 @@ func physics_process(delta : float) -> void:
 	wall_slide_timer -= delta
 
 	var ib : InputBucket = state_controller.get_input_bucket()
+	var colliding : bool = character.raycast_component.any_top_colliding()
 
 	if ib.actions.has(InputBucket.MOVES.JUMPING) && character.character_data.can_jump():
-		if character.is_on_wall():
+		if colliding:
 			machine.transition("wall_kick")
 			return
 		else:
@@ -27,6 +28,6 @@ func physics_process(delta : float) -> void:
 		machine.transition("idle")
 		return
 
-	if !character.is_on_wall() || wall_slide_timer < 0.0:
+	if !colliding || wall_slide_timer < 0.0:
 		machine.transition("fall")
 		return

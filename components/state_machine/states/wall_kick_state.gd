@@ -6,7 +6,11 @@ class_name WallKickState
 var kick_normal : Vector3
 
 func enter(data : Dictionary = {}) -> void:
-	kick_normal = character.raycast_component.get_collision_normal()
+	kick_normal = character.raycast_component.get_top_collision_normal()
+	if kick_normal == Vector3.ZERO:
+		machine.transition("wall_slide")
+		return
+
 	character.movement_component.burst(kick_normal, kick_power)
 	character.movement_component.rotation_lock(true)
 	super(data)

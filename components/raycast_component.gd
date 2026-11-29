@@ -1,32 +1,72 @@
 extends Node3D
 class_name RaycastComponent
 
-var rays : Array[RayCast3D]
+@export var top_container : Node3D
+@export var bot_container : Node3D
+@export var ledge_ray : RayCast3D
+
+var top_rays : Array[RayCast3D]
+var bot_rays : Array[RayCast3D]
 
 func _ready() -> void:
-	rays.clear()
+	top_rays.clear()
+	bot_rays.clear()
 
-	for child : Node in get_children():
+	for child : Node in bot_container.get_children():
 		if child is RayCast3D:
-			rays.append(child)
+			bot_rays.append(child)
 
-func any_colliding() -> bool:
-	for ray : RayCast3D in rays:
+	for child : Node in top_container.get_children():
+		if child is RayCast3D:
+			top_rays.append(child)
+
+func any_top_colliding() -> bool:
+	for ray : RayCast3D in top_rays:
 		if ray.is_colliding():
 			return true
 
 	return false
 
-func get_collider() -> Object:
-	for ray : RayCast3D in rays:
+func any_bot_colliding() -> bool:
+	for ray : RayCast3D in bot_rays:
+		if ray.is_colliding():
+			return true
+
+	return false
+
+func get_top_collider() -> Object:
+	for ray : RayCast3D in top_rays:
 		if ray.is_colliding():
 			return ray.get_collider()
 
 	return null
 
-func get_collision_normal() -> Vector3:
-	for ray : RayCast3D in rays:
+func get_bot_collider() -> Object:
+	for ray : RayCast3D in bot_rays:
+		if ray.is_colliding():
+			return ray.get_collider()
+
+	return null
+
+func get_top_collision_normal() -> Vector3:
+	for ray : RayCast3D in top_rays:
 		if ray.is_colliding():
 			return ray.get_collision_normal()
 
 	return Vector3.ZERO
+
+func get_bot_collision_normal() -> Vector3:
+	for ray : RayCast3D in bot_rays:
+		if ray.is_colliding():
+			return ray.get_collision_normal()
+
+	return Vector3.ZERO
+
+func get_ledge_collision_point() -> Vector3:
+	if ledge_ray.is_colliding():
+		return ledge_ray.get_collision_point()
+
+	return Vector3.ZERO
+
+func ledge_collision() -> bool:
+	return !any_top_colliding() && any_bot_colliding()

@@ -32,6 +32,7 @@ func rotation_lock(rl : bool) -> void:
 
 func _physics_process(delta : float) -> void:
 	if frozen:
+		body_to_move.velocity = Vector3.ZERO
 		return
 
 	var input_bucket : InputBucket = state_controller.get_input_bucket()
@@ -63,3 +64,6 @@ func _physics_process(delta : float) -> void:
 func face_dir(from : Node3D, dir : Vector3, delta : float) -> void:
 	var target_angle : float = atan2(dir.x, dir.z)
 	from.rotation.y = lerp_angle(from.rotation.y, target_angle, rotation_speed * delta)
+
+func set_location(loc : Vector3) -> void:
+	body_to_move.global_transform.origin = loc
