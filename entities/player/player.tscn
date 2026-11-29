@@ -21,6 +21,8 @@
 [ext_resource type="Script" uid="uid://bw11aquo18mpa" path="res://components/state_machine/states/wall_slide_state.gd" id="13_b2kln"]
 [ext_resource type="Resource" uid="uid://cc7eyeaxad37d" path="res://data/resources/wall_movement.tres" id="13_we0b7"]
 [ext_resource type="Script" uid="uid://b8wtdwajxu0mm" path="res://components/state_machine/states/wall_kick_state.gd" id="15_eyb6c"]
+[ext_resource type="Script" uid="uid://d5fbaavm34on" path="res://components/state_machine/states/duck_state.gd" id="17_ghoj8"]
+[ext_resource type="Script" uid="uid://sbqjjfnrb81a" path="res://components/state_machine/states/back_flip_state.gd" id="18_t1t22"]
 [ext_resource type="Script" uid="uid://3hs0tbyix332" path="res://components/raycast_component.gd" id="20_mtric"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_symyc"]
@@ -33,6 +35,7 @@ metadata/_custom_type_script = "uid://dwrdhje56wf8o"
 
 [sub_resource type="Resource" id="Resource_a1qjk"]
 script = ExtResource("6_wvtmh")
+jump_height = 100.0
 movement_data = ExtResource("6_yqrof")
 state_name = "jump"
 metadata/_custom_type_script = "uid://b7pnlfpa67sn3"
@@ -68,6 +71,19 @@ movement_data = ExtResource("6_yqrof")
 state_name = "wall_kick"
 metadata/_custom_type_script = "uid://b8wtdwajxu0mm"
 
+[sub_resource type="Resource" id="Resource_t1t22"]
+script = ExtResource("17_ghoj8")
+movement_data = ExtResource("4_j3ovn")
+state_name = "duck"
+metadata/_custom_type_script = "uid://d5fbaavm34on"
+
+[sub_resource type="Resource" id="Resource_50fht"]
+script = ExtResource("18_t1t22")
+flip_power = 12.0
+movement_data = ExtResource("6_yqrof")
+state_name = "back_flip"
+metadata/_custom_type_script = "uid://sbqjjfnrb81a"
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_7thud"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_yqrof"]
@@ -87,7 +103,7 @@ shape = SubResource("CapsuleShape3D_symyc")
 
 [node name="StateMachine" type="Node" parent="." unique_id=1563544989 node_paths=PackedStringArray("state_controller", "character")]
 script = ExtResource("3_sglur")
-states = Array[ExtResource("4_bls4j")]([SubResource("Resource_8fjmc"), SubResource("Resource_a1qjk"), SubResource("Resource_j3ovn"), SubResource("Resource_afbqv"), SubResource("Resource_yqrof"), SubResource("Resource_we0b7"), SubResource("Resource_221hk")])
+states = Array[ExtResource("4_bls4j")]([SubResource("Resource_8fjmc"), SubResource("Resource_a1qjk"), SubResource("Resource_j3ovn"), SubResource("Resource_afbqv"), SubResource("Resource_yqrof"), SubResource("Resource_we0b7"), SubResource("Resource_221hk"), SubResource("Resource_t1t22"), SubResource("Resource_50fht")])
 state_controller = NodePath("../PlayerStateController")
 character = NodePath("..")
 metadata/_custom_type_script = "uid://dkd1wr1g6ah3d"

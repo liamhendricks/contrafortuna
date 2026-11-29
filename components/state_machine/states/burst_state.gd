@@ -28,12 +28,13 @@ func physics_process(_delta : float) -> void:
 			machine.transition("fall")
 			return
 	else:
-		if ib.actions.has(InputBucket.MOVES.MOVING):
-			machine.transition("run")
-			return
-		else:
-			machine.transition("idle")
-			return
+		if min_burst_timer < 0.0:
+			if ib.actions.has(InputBucket.MOVES.MOVING):
+				machine.transition("run")
+				return
+			else:
+				machine.transition("idle")
+				return
 
 func can_jump() -> bool:
 	if character.character_data.can_jump() && min_burst_timer < 0.0:
