@@ -1,7 +1,7 @@
 extends Resource
 class_name SaveGame
 
-const SAVE_GAME_BASE_PATH : String = "user://saved_games/"
+const SAVE_GAME_BASE : String = "user://%s.save"
 
 @export var save_name : String
 @export var player_data : CharacterData
@@ -37,7 +37,6 @@ func load_game() -> void:
 		new_level_data.to_load(sld)
 		level_data[new_level_data.level_name] = new_level_data
 
-
 func save_game() -> void:
 	var save_file : FileAccess = FileAccess.open(get_save_path(save_name), FileAccess.WRITE)
 	var data : Dictionary
@@ -58,4 +57,4 @@ func save_game() -> void:
 		save_file.store_line(json_string)
 
 func get_save_path(_key : String) -> String:
-	return SAVE_GAME_BASE_PATH + _key + ".tres"
+	return SAVE_GAME_BASE % _key

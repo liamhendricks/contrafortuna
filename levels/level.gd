@@ -3,13 +3,17 @@ class_name Level
 
 @onready var world_environment : WorldEnvironment = $WorldEnvironment
 @onready var sun : DirectionalLight3D = $DirectionalLight3D
+@onready var start_location : Node3D = $StartLocation
 
 @export var level_data : LevelData
-@export var level_name : String = "test_arena"
-@export var readable_name : String = "Test Arena"
 
 var player : Character
+
+func _ready() -> void:
+	level_data.init(self)
 
 func init(_player : Character) -> void:
 	player = _player
 	add_child(player)
+	if player.character_data.position == Vector3.ZERO:
+		player.movement_component.set_location(start_location.global_position)

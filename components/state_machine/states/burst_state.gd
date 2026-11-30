@@ -24,7 +24,7 @@ func physics_process(_delta : float) -> void:
 		return
 
 	if !character.is_on_floor():
-		if character.character_data.burst_timer.is_stopped():
+		if character.burst_timer.is_stopped():
 			machine.transition("fall")
 			return
 	else:

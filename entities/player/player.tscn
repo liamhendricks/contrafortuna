@@ -27,6 +27,7 @@
 [ext_resource type="Script" uid="uid://3hs0tbyix332" path="res://components/raycast_component.gd" id="20_mtric"]
 [ext_resource type="Script" uid="uid://djyiron7vim0i" path="res://components/state_machine/states/mount_state.gd" id="20_wuv6x"]
 [ext_resource type="PackedScene" uid="uid://daf3ca0k40lx" path="res://entities/misc/blob_shadow.tscn" id="27_qpopc"]
+[ext_resource type="Script" uid="uid://dvao53bhxsjdl" path="res://components/hurtbox.gd" id="28_wq0jh"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_symyc"]
 
@@ -101,6 +102,10 @@ state_name = "mount"
 size = Vector3(0.2, 0.2, 2)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3wlsy"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_gt4e4"]
+radius = 1.0
+height = 3.0
 
 [node name="Player" type="CharacterBody3D" unique_id=567340969 node_paths=PackedStringArray("raycast_component")]
 collision_layer = 2
@@ -226,3 +231,13 @@ metadata/_custom_type_script = "uid://oef66tff646d"
 
 [node name="BlobShadow" parent="." unique_id=1206930915 node_paths=PackedStringArray("down_ray_cast") instance=ExtResource("27_qpopc")]
 down_ray_cast = NodePath("../ModelProviderComponent/RaycastComponent/shadow/Down")
+
+[node name="BurstTimer" type="Timer" parent="." unique_id=98120165]
+one_shot = true
+
+[node name="HurtBox" type="Area3D" parent="." unique_id=1261617470]
+script = ExtResource("28_wq0jh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtBox" unique_id=333732799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_gt4e4")

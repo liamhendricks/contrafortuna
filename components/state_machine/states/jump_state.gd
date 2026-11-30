@@ -14,7 +14,7 @@ func enter(data : Dictionary = {}) -> void:
 func physics_process(_delta : float) -> void:
 	var ib : InputBucket = state_controller.get_input_bucket()
 	var colliding : bool = character.raycast_component.any_top_colliding()
-	if ib.actions.has(InputBucket.MOVES.BURSTING) && can_burst():
+	if ib.actions.has(InputBucket.MOVES.JUST_BURSTED) && can_burst():
 		machine.transition("burst")
 		return
 
@@ -22,7 +22,7 @@ func physics_process(_delta : float) -> void:
 		machine.transition("hang")
 		return
 
-	if ib.actions.has(InputBucket.MOVES.JUMPING) && character.velocity.y < min_velocity_to_rejump && can_jump():
+	if ib.actions.has(InputBucket.MOVES.JUST_JUMPED) && character.velocity.y < min_velocity_to_rejump && can_jump():
 		if colliding:
 			machine.transition("wall_kick")
 			return

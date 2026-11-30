@@ -20,4 +20,10 @@ func exit() -> void:
 
 func physics_process(delta : float) -> void:
 	super(delta)
+	var ib : InputBucket = state_controller.get_input_bucket()
+	var colliding : bool = character.raycast_component.any_top_colliding()
 	character.movement_component.face_dir(character.model_provider_component, -kick_normal, delta)
+	if ib.actions.has(InputBucket.MOVES.JUST_JUMPED) && character.velocity.y < min_velocity_to_rejump:
+		if colliding:
+			machine.transition("wall_kick")
+			return

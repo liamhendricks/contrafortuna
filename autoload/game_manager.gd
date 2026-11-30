@@ -23,7 +23,6 @@ func load_game(save_name : String, level_key : String) -> void:
 	var level : PackedScene = load(level_map[level_key])
 	var res : Error = get_tree().change_scene_to_packed(level)
 	if res != OK:
-		print(res)
 		return
 
 	await get_tree().scene_changed
@@ -35,11 +34,12 @@ func load_game(save_name : String, level_key : String) -> void:
 
 func _finish_loading() -> void:
 	current_level = get_tree().get_current_scene() as Level
-	save_game.current_level_key = current_level.level_name
-	if current_level.level_name not in save_game.level_data.keys():
-		save_game.level_data[current_level.level_name] = current_level.level_data
-
-	save_game.save_game()
+	save_game.current_level_key = current_level.level_data.level_name
+	if current_level.level_data.level_name not in save_game.level_data.keys():
+		save_game.level_data[current_level.level_data.level_name] = current_level.level_data
+		save_game.save_game()
+	else:
+		current_level.level_data = save_game.level_data[save_game.current_level_key]
 
 	current_level.init(player)
 

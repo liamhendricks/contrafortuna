@@ -6,31 +6,26 @@ class_name CharacterData
 @export var burst_time : float = 0.75
 @export var cname : String
 @export var position : Vector3 = Vector3.ZERO
+@export var combat_data : CombatData
 
+var character : Character
 var active_jump : int = 0
 var active_burst : int = 0
 var active_slide : bool = false
-var burst_timer : Timer
 
-func init(character : Character) -> void:
-	burst_timer = Timer.new()
-	burst_timer.wait_time = burst_time
-	burst_timer.autostart = false
-	burst_timer.one_shot = true
-	character.add_child(burst_timer)
+func init(_character : Character) -> void:
+	character = _character
 	if position != Vector3.ZERO:
 		character.movement_component.set_location(position)
-	else:
-		position = character.global_position
 
 func can_jump() -> bool:
 	return active_jump < total_jumps
 
 func can_burst() -> bool:
-	return burst_timer.is_stopped() && active_burst < total_bursts
+	return character.burst_timer.is_stopped() && active_burst < total_bursts
 
 func start_burst_timer() -> void:
-	burst_timer.start()
+	character.burst_timer.start()
 
 func can_slide() -> bool:
 	return active_slide
@@ -42,6 +37,7 @@ func to_save() -> Dictionary:
 		"burst_time": burst_time,
 		"cname": cname,
 		"position": GameManager.v_to_dict(position),
+		"combat_data": combat_data.to_save(),
 	}
 
 func to_load(data : Dictionary) -> void:
@@ -49,5 +45,8 @@ func to_load(data : Dictionary) -> void:
 	total_bursts = data["total_bursts"]
 	burst_time = data["burst_time"]
 	cname = data["cname"]
+	combat_data = CombatData.new()
+	var cd : Dictionary = data["combat_data"]
+	combat_data.to_load(cd)
 	var dp : Dictionary = data["position"]
 	position = GameManager.dict_to_v(dp)
