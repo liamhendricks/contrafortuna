@@ -17,3 +17,8 @@ func init(_player : Character) -> void:
 	add_child(player)
 	if player.character_data.position == Vector3.ZERO:
 		player.movement_component.set_location(start_location.global_position)
+
+	SignalBus.level_entered.emit(self)
+
+func get_log_info() -> String:
+	return "level = %s" % level_data.level_name

@@ -28,6 +28,7 @@
 [ext_resource type="Script" uid="uid://djyiron7vim0i" path="res://components/state_machine/states/mount_state.gd" id="20_wuv6x"]
 [ext_resource type="PackedScene" uid="uid://daf3ca0k40lx" path="res://entities/misc/blob_shadow.tscn" id="27_qpopc"]
 [ext_resource type="PackedScene" uid="uid://bc3jjpr0qwalm" path="res://entities/misc/hurtbox.tscn" id="28_wq0jh"]
+[ext_resource type="Script" uid="uid://pawa04scojb4" path="res://components/combat_component.gd" id="29_gt4e4"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_symyc"]
 
@@ -103,11 +104,12 @@ size = Vector3(0.2, 0.2, 2)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3wlsy"]
 
-[node name="Player" type="CharacterBody3D" unique_id=567340969 node_paths=PackedStringArray("raycast_component")]
+[node name="Player" type="CharacterBody3D" unique_id=567340969 node_paths=PackedStringArray("raycast_component", "combat_component")]
 collision_layer = 2
 script = ExtResource("1_symyc")
 character_data = ExtResource("2_3wlsy")
 raycast_component = NodePath("ModelProviderComponent/RaycastComponent")
+combat_component = NodePath("CombatComponent")
 metadata/_custom_type_script = "uid://cjso0mkrjq1x"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1240214755]
@@ -232,4 +234,8 @@ down_ray_cast = NodePath("../ModelProviderComponent/RaycastComponent/shadow/Down
 one_shot = true
 
 [node name="HurtBox" parent="." unique_id=734873076 node_paths=PackedStringArray("character") instance=ExtResource("28_wq0jh")]
+character = NodePath("..")
+
+[node name="CombatComponent" type="Node" parent="." unique_id=1367140207 node_paths=PackedStringArray("character")]
+script = ExtResource("29_gt4e4")
 character = NodePath("..")

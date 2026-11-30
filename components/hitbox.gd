@@ -1,7 +1,7 @@
 extends Area3D
 class_name Hitbox
 
-@export var character : Character
+var character : Character
 
 var exceptions : Dictionary[int, bool] = {}
 var hit_targets : Dictionary[int, bool] = {}
