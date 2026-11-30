@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://48ucfweoro82"]
+
+[ext_resource type="PackedScene" uid="uid://dppk81t25cbof" path="res://entities/misc/hitbox.tscn" id="1_wucv3"]
+
+[node name="Boomerang" type="Node3D" unique_id=1298945308]
+
+[node name="Hitbox" parent="." unique_id=840815413 instance=ExtResource("1_wucv3")]
