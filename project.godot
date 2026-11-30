@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="contrafortuna"
-run/main_scene="uid://bkqpj8018dorq"
+run/main_scene="uid://cksvhx6kbrtvj"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 SignalBus="*uid://5tyosuphly2l"
 LogManager="*uid://bpe2co0x8i2jx"
+GameManager="*uid://dl1auon13nmpc"
 
 [debug]
 
@@ -31,7 +32,10 @@ gdscript/warnings/unsafe_call_argument=2
 
 [display]
 
+window/size/viewport_width=640
+window/size/viewport_height=360
 window/size/mode=3
+window/stretch/mode="viewport"
 
 [input]
 

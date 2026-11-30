@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://cksvhx6kbrtvj"]
+
+[ext_resource type="Script" uid="uid://cuweic1gkb7xa" path="res://ui/main_menu.gd" id="1_t7e0r"]
+
+[node name="MainMenu" type="Control" unique_id=1614705477]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_t7e0r")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=668243190]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer" unique_id=699467232]
+layout_mode = 2
+mouse_filter = 2
+columns = 3
+
+[node name="Control" type="Control" parent="MarginContainer/GridContainer" unique_id=122714522]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/GridContainer/Control" unique_id=1832333365]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Button" type="Button" parent="MarginContainer/GridContainer/Control/VBoxContainer" unique_id=84062174]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+text = "TEST"
+
+[node name="Control2" type="Control" parent="MarginContainer/GridContainer" unique_id=1611824763]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/GridContainer/Control2" unique_id=843252632]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="MarginContainer/GridContainer/Control2/VBoxContainer" unique_id=2062390738]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "CONTRA FORTUNA"
+
+[node name="Control3" type="Control" parent="MarginContainer/GridContainer" unique_id=615499617]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/GridContainer/Control3" unique_id=468526911]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -430.0
+offset_right = -430.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[connection signal="pressed" from="MarginContainer/GridContainer/Control/VBoxContainer/Button" to="." method="_on_test_button_pressed"]

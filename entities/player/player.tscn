@@ -25,7 +25,8 @@
 [ext_resource type="Script" uid="uid://sbqjjfnrb81a" path="res://components/state_machine/states/back_flip_state.gd" id="18_t1t22"]
 [ext_resource type="Script" uid="uid://gxxpfsn8qn7x" path="res://components/state_machine/states/hang_state.gd" id="19_50fht"]
 [ext_resource type="Script" uid="uid://3hs0tbyix332" path="res://components/raycast_component.gd" id="20_mtric"]
-[ext_resource type="Script" uid="uid://dkdbtq1yjydfr" path="res://components/state_machine/states/mount_state.gd" id="20_wuv6x"]
+[ext_resource type="Script" uid="uid://djyiron7vim0i" path="res://components/state_machine/states/mount_state.gd" id="20_wuv6x"]
+[ext_resource type="PackedScene" uid="uid://daf3ca0k40lx" path="res://entities/misc/blob_shadow.tscn" id="27_qpopc"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_symyc"]
 
@@ -55,7 +56,7 @@ metadata/_custom_type_script = "uid://b1fwxpc84pplc"
 
 [sub_resource type="Resource" id="Resource_yqrof"]
 script = ExtResource("10_gx6sm")
-burst_power = 24.0
+burst_power = 8.0
 movement_data = ExtResource("12_221hk")
 state_name = "burst"
 metadata/_custom_type_script = "uid://ccgqava2putw1"
@@ -93,7 +94,6 @@ metadata/_custom_type_script = "uid://gxxpfsn8qn7x"
 [sub_resource type="Resource" id="Resource_qpopc"]
 script = ExtResource("20_wuv6x")
 state_name = "mount"
-metadata/_custom_type_script = "uid://dkdbtq1yjydfr"
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_7thud"]
 
@@ -133,10 +133,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -1.2)
 mesh = SubResource("BoxMesh_yqrof")
 material = SubResource("StandardMaterial3D_3wlsy")
 
-[node name="RaycastComponent" type="Node3D" parent="ModelProviderComponent" unique_id=652001077 node_paths=PackedStringArray("top_container", "bot_container", "ledge_ray")]
+[node name="RaycastComponent" type="Node3D" parent="ModelProviderComponent" unique_id=652001077 node_paths=PackedStringArray("top_container", "bot_container", "shadow_container", "ledge_ray")]
 script = ExtResource("20_mtric")
 top_container = NodePath("top")
 bot_container = NodePath("bot")
+shadow_container = NodePath("shadow")
 ledge_ray = NodePath("ledge/Down")
 
 [node name="top" type="Node3D" parent="ModelProviderComponent/RaycastComponent" unique_id=95231176]
@@ -196,8 +197,13 @@ hit_from_inside = true
 [node name="ledge" type="Node3D" parent="ModelProviderComponent/RaycastComponent" unique_id=1021592136]
 
 [node name="Down" type="RayCast3D" parent="ModelProviderComponent/RaycastComponent/ledge" unique_id=56552128]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -0.6347316)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -0.6619442)
 target_position = Vector3(0, -2, -0.25)
+
+[node name="shadow" type="Node3D" parent="ModelProviderComponent/RaycastComponent" unique_id=1973231054]
+
+[node name="Down" type="RayCast3D" parent="ModelProviderComponent/RaycastComponent/shadow" unique_id=819782546]
+target_position = Vector3(0, -20, 0)
 
 [node name="CameraComponent" parent="." unique_id=1349793780 instance=ExtResource("6_8fjmc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
@@ -217,3 +223,6 @@ script = ExtResource("2_abrql")
 state_controller = NodePath("../PlayerStateController")
 body_to_move = NodePath("..")
 metadata/_custom_type_script = "uid://oef66tff646d"
+
+[node name="BlobShadow" parent="." unique_id=1206930915 node_paths=PackedStringArray("down_ray_cast") instance=ExtResource("27_qpopc")]
+down_ray_cast = NodePath("../ModelProviderComponent/RaycastComponent/shadow/Down")

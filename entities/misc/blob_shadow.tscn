@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://daf3ca0k40lx"]
+
+[ext_resource type="Texture2D" uid="uid://baealuu8fcton" path="res://assets/blob_shadow.png" id="1_6rnd5"]
+[ext_resource type="Script" uid="uid://dw5137bwvwmfb" path="res://entities/misc/blob_shadow.gd" id="2_p4jm6"]
+
+[node name="BlobShadow" type="Decal" unique_id=1206930915]
+texture_albedo = ExtResource("1_6rnd5")
+script = ExtResource("2_p4jm6")

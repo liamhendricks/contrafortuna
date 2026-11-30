@@ -1,1 +1,57 @@
 extends Node
+
+const PLAYER_SCENE : String = "res://entities/player/player.tscn"
+
+var save_game : SaveGame = SaveGame.new()
+var current_level : Level
+var player : Character
+
+var level_map : Dictionary[String, String] = {
+	"test_arena": "res://levels/test_arena.tscn",
+}
+
+func load_game(save_name : String, level_key : String) -> void:
+	if level_key not in level_map:
+		return
+
+	save_game.save_name = save_name
+	if save_name == "quicksave":
+		save_game.player_data = load("res://data/resources/player_character_data.tres")
+	else:
+		save_game.load_game()
+
+	var level : PackedScene = load(level_map[level_key])
+	var res : Error = get_tree().change_scene_to_packed(level)
+	if res != OK:
+		print(res)
+		return
+
+	await get_tree().scene_changed
+
+	var player_scene : PackedScene = load(PLAYER_SCENE)
+	player = player_scene.instantiate()
+	player.character_data = save_game.player_data
+	call_deferred("_finish_loading")
+
+func _finish_loading() -> void:
+	current_level = get_tree().get_current_scene() as Level
+	save_game.current_level_key = current_level.level_name
+	if current_level.level_name not in save_game.level_data.keys():
+		save_game.level_data[current_level.level_name] = current_level.level_data
+
+	save_game.save_game()
+
+	current_level.init(player)
+
+func v_to_dict(v : Vector3) -> Dictionary:
+	return {
+		"x": v.x,
+		"y": v.y,
+		"z": v.z,
+	}
+
+func dict_to_v(data : Dictionary) -> Vector3:
+	var x : float = data["x"]
+	var y : float = data["y"]
+	var z : float = data["z"]
+	return Vector3(x, y, z)

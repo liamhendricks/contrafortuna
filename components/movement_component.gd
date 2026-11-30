@@ -22,7 +22,7 @@ func jump(height : float = 2.0) -> void:
 
 func burst(dir : Vector3, power : float) -> void:
 	var burst_power : float = sqrt(2.0 * power * power)
-	velocity = dir * burst_power
+	velocity += dir * burst_power
 
 func freeze(f : bool) -> void:
 	frozen = f
@@ -33,6 +33,7 @@ func rotation_lock(rl : bool) -> void:
 func _physics_process(delta : float) -> void:
 	if frozen:
 		body_to_move.velocity = Vector3.ZERO
+		velocity = Vector3.ZERO
 		return
 
 	var input_bucket : InputBucket = state_controller.get_input_bucket()
@@ -67,3 +68,4 @@ func face_dir(from : Node3D, dir : Vector3, delta : float) -> void:
 
 func set_location(loc : Vector3) -> void:
 	body_to_move.global_transform.origin = loc
+	#body_to_move.global_transform.origin.y += -0.1

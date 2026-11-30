@@ -3,14 +3,17 @@ class_name RaycastComponent
 
 @export var top_container : Node3D
 @export var bot_container : Node3D
+@export var shadow_container : Node3D
 @export var ledge_ray : RayCast3D
 
 var top_rays : Array[RayCast3D]
 var bot_rays : Array[RayCast3D]
+var shadow_rays : Array[RayCast3D]
 
 func _ready() -> void:
 	top_rays.clear()
 	bot_rays.clear()
+	shadow_rays.clear()
 
 	for child : Node in bot_container.get_children():
 		if child is RayCast3D:
@@ -19,6 +22,10 @@ func _ready() -> void:
 	for child : Node in top_container.get_children():
 		if child is RayCast3D:
 			top_rays.append(child)
+
+	for child : Node in shadow_container.get_children():
+		if child is RayCast3D:
+			shadow_rays.append(child)
 
 func any_top_colliding() -> bool:
 	for ray : RayCast3D in top_rays:
