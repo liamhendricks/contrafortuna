@@ -32,8 +32,8 @@ gdscript/warnings/unsafe_call_argument=2
 
 [display]
 
-window/size/viewport_width=640
-window/size/viewport_height=360
+window/size/viewport_width=854
+window/size/viewport_height=480
 window/size/mode=3
 window/stretch/mode="viewport"
 

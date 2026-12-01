@@ -58,7 +58,7 @@ metadata/_custom_type_script = "uid://b1fwxpc84pplc"
 
 [sub_resource type="Resource" id="Resource_yqrof"]
 script = ExtResource("10_gx6sm")
-burst_power = 8.0
+burst_power = 24.0
 movement_data = ExtResource("12_221hk")
 state_name = "burst"
 metadata/_custom_type_script = "uid://ccgqava2putw1"

@@ -1,7 +1,7 @@
 extends MoveState
 class_name BurstState
 
-@export var min_burst_time : float = 0.5
+@export var min_burst_time : float = 0.25
 @export var burst_power : float = 5.0
 
 var min_burst_timer : float = 0.0

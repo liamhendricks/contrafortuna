@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1_yq0x1")
 acceleration = 35.0
-gravity = 36.0
+gravity = 42.0
 drag = 10.0
 metadata/_custom_type_script = "uid://c7npvh8kjjpnv"
