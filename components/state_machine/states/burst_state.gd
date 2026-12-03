@@ -12,14 +12,19 @@ func enter(data : Dictionary = {}) -> void:
 	min_burst_timer = min_burst_time
 	character.character_data.start_burst_timer()
 	character.character_data.active_burst += 1
+	set_anim("position/transition_request", "air")
 
 func process(delta : float) -> void:
 	min_burst_timer -= delta
 
 func physics_process(_delta : float) -> void:
 	var ib : InputBucket = state_controller.get_input_bucket()
+	var val : float = get_anim("fall/blend_position")
+	var ival : float = max(ib.movement_intensity, ib.burst_intensity)
+	var blend : float = lerp(val, ival * -1.0, ANIM_BLEND_WEIGHT)
+	set_anim("fall/blend_position", clamp(blend, -1.0, 1.0))
 	var colliding : bool = character.raycast_component.any_top_colliding()
-	if colliding && character.velocity.y < 0.0 && character.character_data.can_slide():
+	if colliding && character.velocity.y < 0.0 && min_slide_velocity() && character.character_data.can_slide():
 		machine.transition("wall_slide")
 		return
 
@@ -27,16 +32,17 @@ func physics_process(_delta : float) -> void:
 		if character.burst_timer.is_stopped():
 			machine.transition("fall")
 			return
+		if min_burst_timer < 0.0 && !ib.actions.has(InputBucket.MOVES.BURSTING) && !ib.actions.has(InputBucket.MOVES.JUST_BURSTED):
+			machine.transition("fall")
+			return
 	else:
-		if min_burst_timer < 0.0:
-			if ib.actions.has(InputBucket.MOVES.MOVING):
-				machine.transition("run")
-				return
-			else:
-				machine.transition("idle")
-				return
+		if character.burst_timer.is_stopped():
+			machine.transition("idle")
+			return
+
+	if ib.actions.has(InputBucket.MOVES.JUST_JUMPED) && can_jump() && min_burst_timer < 0.0:
+		machine.transition("jump")
+		return
 
 func can_jump() -> bool:
-	if character.character_data.can_jump() && min_burst_timer < 0.0:
-		return true
-	return false
+	return character.character_data.can_jump()

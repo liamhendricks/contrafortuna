@@ -8,13 +8,17 @@ func enter(data : Dictionary = {}) -> void:
 	super(data)
 	coyote_timer = coyote_time
 	var ib : InputBucket = state_controller.get_input_bucket()
-	ib.intensity = InputBucket.BASE_INTENSITY
+	ib.jump_intensity = InputBucket.BASE_INTENSITY
+	set_anim("position/transition_request", "air")
 
 func process(delta : float) -> void:
 	coyote_timer -= delta
 
 func physics_process(_delta : float) -> void:
 	var ib : InputBucket = state_controller.get_input_bucket()
+	var val : float = get_anim("fall/blend_position")
+	var fval : float = lerp(val, ib.movement_intensity, ANIM_BLEND_WEIGHT)
+	set_anim("fall/blend_position", fval)
 	var colliding : bool = character.raycast_component.any_top_colliding()
 	if ib.actions.has(InputBucket.MOVES.JUST_BURSTED) && can_burst():
 		machine.transition("burst")
@@ -25,10 +29,10 @@ func physics_process(_delta : float) -> void:
 			machine.transition("run")
 			return
 		else:
-			machine.transition("idle")
+			machine.transition("idle", {"land": true})
 			return
 
-	if character.raycast_component.ledge_collision():
+	if character.raycast_component.ledge_collision() && min_slide_velocity():
 		machine.transition("hang")
 		return
 
@@ -37,7 +41,7 @@ func physics_process(_delta : float) -> void:
 			machine.transition("wall_kick")
 			return
 
-		if character.character_data.can_slide():
+		if character.character_data.can_slide() && min_slide_velocity():
 			machine.transition("wall_slide")
 			return
 

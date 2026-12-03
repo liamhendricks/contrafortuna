@@ -1,10 +1,17 @@
 extends State
 class_name MountState
 
-#TODO: await mount animation instead of timer
 func enter(_data : Dictionary = {}) -> void:
 	character.movement_component.freeze(true)
-	await character.get_tree().create_timer(0.2).timeout
+	set_anim("position/transition_request", "hang")
+	set_anim("hang_mount/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+	#character.model_provider_component.animation_provider_component.advance_anim()
+
+func exit() -> void:
 	character.movement_component.freeze(false)
-	machine.transition("idle")
-	return
+
+func physics_process(_delta : float) -> void:
+	var active : bool = get_anim("hang_mount/active")
+	if !active:
+		machine.transition("idle")
+		return

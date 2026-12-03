@@ -21,5 +21,11 @@ func enter(_data : Dictionary = {}) -> void:
 func exit() -> void:
 	pass
 
+func set_anim(key : String, value : Variant) -> void:
+	character.model_provider_component.animation_provider_component.set_anim_param(key, value)
+
+func get_anim(key : String) -> Variant:
+	return character.model_provider_component.animation_provider_component.get_anim_value(key)
+
 func get_log_info() -> String:
 	return "state = %s" % state_name

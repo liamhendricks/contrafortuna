@@ -23,7 +23,7 @@ func jump(height : float = 2.0) -> void:
 func burst(dir : Vector3, power : float) -> void:
 	var burst_power : float = sqrt(2.0 * power * power)
 	var burst_dir : Vector3 = dir * burst_power
-	velocity = burst_dir
+	velocity += burst_dir
 
 func freeze(f : bool) -> void:
 	frozen = f
@@ -46,16 +46,16 @@ func _physics_process(delta : float) -> void:
 	var horizontal_velocity : Vector3 = Vector3(velocity.x, 0.0, velocity.z)
 
 	# apply drag if no input
-	if input_bucket.input_direction.is_zero_approx() || input_bucket.input_direction == Vector2.ZERO:
+	if input_bucket.should_drag:
 		horizontal_velocity = horizontal_velocity.move_toward(Vector3.ZERO, drag * delta)
 	else:
 		horizontal_velocity = horizontal_velocity.move_toward(dir * max_speed, acceleration * delta)
 		if !rotation_locked:
-			face_dir(body_to_move.model_provider_component, -dir, delta)
+			face_dir(-dir, delta)
 
 	# re-apply vertical velocity
 	velocity = horizontal_velocity
-	var computed_gravity : float = max(0.0, gravity - input_bucket.intensity)
+	var computed_gravity : float = max(0.0, gravity - input_bucket.jump_intensity)
 	velocity.y = vertical_velocity - computed_gravity * delta
 
 	# apply movement to the character
@@ -63,7 +63,8 @@ func _physics_process(delta : float) -> void:
 	body_to_move.move_and_slide()
 	velocity = body_to_move.velocity
 
-func face_dir(from : Node3D, dir : Vector3, delta : float) -> void:
+func face_dir(dir : Vector3, delta : float) -> void:
+	var from : Node3D = body_to_move.model_provider_component
 	var target_angle : float = atan2(dir.x, dir.z)
 	from.rotation.y = lerp_angle(from.rotation.y, target_angle, rotation_speed * delta)
 

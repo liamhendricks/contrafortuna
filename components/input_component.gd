@@ -17,6 +17,7 @@ func set_input() -> void:
 	bucket.actions.clear()
 
 	bucket.input_direction = Input.get_vector("left", "right", "forward", "backward")
+	bucket.movement_intensity = bucket.input_direction.length()
 	var forward : Vector3 = -camera_component.global_transform.basis.z
 	forward.y = 0.0
 	forward = forward.normalized()
@@ -30,16 +31,24 @@ func set_input() -> void:
 
 	if Input.is_action_pressed("jump"):
 		bucket.actions.append(InputBucket.MOVES.JUMPING)
-		bucket.intensity = lerp(bucket.intensity, InputBucket.MAX_INTENSITY, 0.75)
+		bucket.jump_intensity = lerp(bucket.jump_intensity, InputBucket.MAX_JUMP_INTENSITY, 0.75)
 	else:
-		bucket.intensity = InputBucket.BASE_INTENSITY
+		bucket.jump_intensity = InputBucket.BASE_INTENSITY
 
 	if Input.is_action_just_pressed("jump"):
 		bucket.actions.append(InputBucket.MOVES.JUST_JUMPED)
 
 	if Input.is_action_pressed("burst"):
 		bucket.actions.append(InputBucket.MOVES.BURSTING)
+		bucket.burst_intensity = lerp(bucket.burst_intensity, InputBucket.MAX_BURST_INTENSITY, 0.75)
+	else:
+		bucket.burst_intensity = lerp(bucket.burst_intensity, InputBucket.BASE_INTENSITY, 0.75)
 
 	if Input.is_action_just_pressed("burst"):
 		bucket.actions.append(InputBucket.MOVES.JUST_BURSTED)
-		bucket.intensity = InputBucket.BASE_INTENSITY
+		bucket.jump_intensity = InputBucket.BASE_INTENSITY
+
+	if bucket.input_direction.is_zero_approx() || bucket.input_direction == Vector2.ZERO:
+		bucket.should_drag = true
+	else:
+		bucket.should_drag = false

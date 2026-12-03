@@ -2,14 +2,23 @@ extends MoveState
 class_name JumpState
 
 @export var jump_height : float = 5.0
-@export var min_velocity_to_rejump : float = 2.0
+@export var min_velocity_to_rejump : float = 2.
+@export var min_rejump_time : float = 0.2
 @export var max_velocity_to_fall : float = -1.0
+
+var min_rejump_timer : float = 0.0
 
 func enter(data : Dictionary = {}) -> void:
 	super(data)
 	character.movement_component.jump(jump_height)
 	character.character_data.active_jump += 1
 	character.character_data.active_slide = true
+	min_rejump_timer = min_rejump_time
+	set_anim("position/transition_request", "air")
+	set_anim("jump_fall/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+
+func process(delta : float) -> void:
+	min_rejump_timer -= delta
 
 func physics_process(_delta : float) -> void:
 	var ib : InputBucket = state_controller.get_input_bucket()
@@ -18,16 +27,16 @@ func physics_process(_delta : float) -> void:
 		machine.transition("burst")
 		return
 
-	if character.raycast_component.ledge_collision():
+	if character.raycast_component.ledge_collision() && min_slide_velocity():
 		machine.transition("hang")
 		return
 
-	if ib.actions.has(InputBucket.MOVES.JUST_JUMPED) && character.velocity.y < min_velocity_to_rejump && can_jump():
+	if ib.actions.has(InputBucket.MOVES.JUST_JUMPED) && character.velocity.y > min_velocity_to_rejump && min_rejump_timer < 0.0:
 		if colliding:
 			machine.transition("wall_kick")
 			return
 
-	if colliding && character.velocity.y < 0.0 && character.character_data.can_slide():
+	if colliding && character.velocity.y < 0.0 && min_slide_velocity() && character.character_data.can_slide():
 		machine.transition("wall_slide")
 		return
 
@@ -36,11 +45,11 @@ func physics_process(_delta : float) -> void:
 		return
 
 	if character.is_on_floor():
-		machine.transition("idle")
+		machine.transition("idle", {"land": true})
 		return
 
 func can_burst() -> bool:
 	return character.character_data.can_burst()
 
 func can_jump() -> bool:
-	return character.character_data.can_jump()
+	return min_rejump_timer < 0.0 && character.character_data.can_jump()

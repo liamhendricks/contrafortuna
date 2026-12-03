@@ -26,11 +26,15 @@
 [ext_resource type="Script" uid="uid://gxxpfsn8qn7x" path="res://components/state_machine/states/hang_state.gd" id="19_50fht"]
 [ext_resource type="Script" uid="uid://3hs0tbyix332" path="res://components/raycast_component.gd" id="20_mtric"]
 [ext_resource type="Script" uid="uid://djyiron7vim0i" path="res://components/state_machine/states/mount_state.gd" id="20_wuv6x"]
+[ext_resource type="PackedScene" uid="uid://0lpqy4lr7ump" path="res://assets/joanna.glb" id="23_24ehl"]
+[ext_resource type="AnimationNodeBlendTree" uid="uid://cfyagnvaeaoay" path="res://entities/player/joanna_animation_tree.tres" id="24_bwdx1"]
+[ext_resource type="Script" uid="uid://b1aa7tq2sl6s5" path="res://components/animation_provider_component.gd" id="25_vewsg"]
 [ext_resource type="PackedScene" uid="uid://daf3ca0k40lx" path="res://entities/misc/blob_shadow.tscn" id="27_qpopc"]
 [ext_resource type="PackedScene" uid="uid://bc3jjpr0qwalm" path="res://entities/misc/hurtbox.tscn" id="28_wq0jh"]
 [ext_resource type="Script" uid="uid://pawa04scojb4" path="res://components/combat_component.gd" id="29_gt4e4"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_symyc"]
+radius = 0.25
 
 [sub_resource type="Resource" id="Resource_8fjmc"]
 script = ExtResource("5_fkugw")
@@ -97,13 +101,6 @@ metadata/_custom_type_script = "uid://gxxpfsn8qn7x"
 script = ExtResource("20_wuv6x")
 state_name = "mount"
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_7thud"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_yqrof"]
-size = Vector3(0.2, 0.2, 2)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3wlsy"]
-
 [node name="Player" type="CharacterBody3D" unique_id=567340969 node_paths=PackedStringArray("raycast_component", "combat_component")]
 collision_layer = 2
 script = ExtResource("1_symyc")
@@ -123,41 +120,25 @@ state_controller = NodePath("../PlayerStateController")
 character = NodePath("..")
 metadata/_custom_type_script = "uid://dkd1wr1g6ah3d"
 
-[node name="ModelProviderComponent" type="Node3D" parent="." unique_id=1947420635]
+[node name="ModelProviderComponent" type="Node3D" parent="." unique_id=1947420635 node_paths=PackedStringArray("model", "animation_provider_component")]
 script = ExtResource("7_qiwj3")
+model = NodePath("joanna2")
+animation_provider_component = NodePath("AnimationProviderComponent")
 metadata/_custom_type_script = "uid://b3bxwqo0x6ewr"
 
-[node name="CSGMesh3D" type="CSGMesh3D" parent="ModelProviderComponent" unique_id=192051224]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-mesh = SubResource("CapsuleMesh_7thud")
-
-[node name="CSGMesh3D2" type="CSGMesh3D" parent="ModelProviderComponent" unique_id=970480135]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -1.2)
-mesh = SubResource("BoxMesh_yqrof")
-material = SubResource("StandardMaterial3D_3wlsy")
-
-[node name="RaycastComponent" type="Node3D" parent="ModelProviderComponent" unique_id=652001077 node_paths=PackedStringArray("top_container", "bot_container", "shadow_container", "ledge_ray")]
+[node name="RaycastComponent" type="Node3D" parent="ModelProviderComponent" unique_id=652001077 node_paths=PackedStringArray("top_container", "bot_container", "shadow_container", "ledge_container")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 script = ExtResource("20_mtric")
 top_container = NodePath("top")
 bot_container = NodePath("bot")
 shadow_container = NodePath("shadow")
-ledge_ray = NodePath("ledge/Down")
+ledge_container = NodePath("ledge")
 
 [node name="top" type="Node3D" parent="ModelProviderComponent/RaycastComponent" unique_id=95231176]
-
-[node name="Forward" type="RayCast3D" parent="ModelProviderComponent/RaycastComponent/top" unique_id=754240039]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.89976, 0)
-target_position = Vector3(0, 0, -1)
-hit_from_inside = true
 
 [node name="Right" type="RayCast3D" parent="ModelProviderComponent/RaycastComponent/top" unique_id=452234127]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.89976, 0)
 target_position = Vector3(1, 0, 0)
-hit_from_inside = true
-
-[node name="Right2" type="RayCast3D" parent="ModelProviderComponent/RaycastComponent/top" unique_id=776666821]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.89976, 0)
-target_position = Vector3(0.75, 0, -0.75)
 hit_from_inside = true
 
 [node name="Left" type="RayCast3D" parent="ModelProviderComponent/RaycastComponent/top" unique_id=1674428412]
@@ -165,26 +146,26 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.89976, 0)
 target_position = Vector3(-1, 0, 0)
 hit_from_inside = true
 
+[node name="Right2" type="RayCast3D" parent="ModelProviderComponent/RaycastComponent/top" unique_id=776666821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.89976, 0)
+target_position = Vector3(0.75, 0, -0.75)
+hit_from_inside = true
+
 [node name="Left2" type="RayCast3D" parent="ModelProviderComponent/RaycastComponent/top" unique_id=944525126]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.89976, 0)
 target_position = Vector3(-0.75, 0, -0.75)
 hit_from_inside = true
 
-[node name="bot" type="Node3D" parent="ModelProviderComponent/RaycastComponent" unique_id=822296843]
-
-[node name="BottomForward" type="RayCast3D" parent="ModelProviderComponent/RaycastComponent/bot" unique_id=1713753174]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1889668, 0)
-target_position = Vector3(0, 0, -0.75)
+[node name="Forward" type="RayCast3D" parent="ModelProviderComponent/RaycastComponent/top" unique_id=754240039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.89976, 0)
+target_position = Vector3(0, 0, -1)
 hit_from_inside = true
+
+[node name="bot" type="Node3D" parent="ModelProviderComponent/RaycastComponent" unique_id=822296843]
 
 [node name="BottomRight" type="RayCast3D" parent="ModelProviderComponent/RaycastComponent/bot" unique_id=369293521]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1889668, 0)
 target_position = Vector3(0.5, 0, 0)
-hit_from_inside = true
-
-[node name="BottomRight2" type="RayCast3D" parent="ModelProviderComponent/RaycastComponent/bot" unique_id=1182799647]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1889668, 0)
-target_position = Vector3(0.5, 0, -0.5)
 hit_from_inside = true
 
 [node name="BottomLeft" type="RayCast3D" parent="ModelProviderComponent/RaycastComponent/bot" unique_id=948146901]
@@ -192,9 +173,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1889668, 0)
 target_position = Vector3(-0.5, 0, 0)
 hit_from_inside = true
 
+[node name="BottomRight2" type="RayCast3D" parent="ModelProviderComponent/RaycastComponent/bot" unique_id=1182799647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1889668, 0)
+target_position = Vector3(0.5, 0, -0.5)
+hit_from_inside = true
+
 [node name="BottomLeft2" type="RayCast3D" parent="ModelProviderComponent/RaycastComponent/bot" unique_id=993697560]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1889668, 0)
 target_position = Vector3(-0.5, 0, -0.5)
+hit_from_inside = true
+
+[node name="BottomForward" type="RayCast3D" parent="ModelProviderComponent/RaycastComponent/bot" unique_id=1713753174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1889668, 0)
+target_position = Vector3(0, 0, -0.75)
 hit_from_inside = true
 
 [node name="ledge" type="Node3D" parent="ModelProviderComponent/RaycastComponent" unique_id=1021592136]
@@ -203,10 +194,97 @@ hit_from_inside = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -0.6619442)
 target_position = Vector3(0, -2, -0.25)
 
+[node name="Down2" type="RayCast3D" parent="ModelProviderComponent/RaycastComponent/ledge" unique_id=768840171]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2, -0.6619442)
+target_position = Vector3(0, -2, -0.25)
+
+[node name="Down3" type="RayCast3D" parent="ModelProviderComponent/RaycastComponent/ledge" unique_id=1553566931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2, -0.6619442)
+target_position = Vector3(0, -2, -0.25)
+
 [node name="shadow" type="Node3D" parent="ModelProviderComponent/RaycastComponent" unique_id=1973231054]
 
 [node name="Down" type="RayCast3D" parent="ModelProviderComponent/RaycastComponent/shadow" unique_id=819782546]
 target_position = Vector3(0, -20, 0)
+
+[node name="joanna2" parent="ModelProviderComponent" unique_id=1700357057 instance=ExtResource("23_24ehl")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Skeleton3D" parent="ModelProviderComponent/joanna2/Armature" parent_id_path=PackedInt32Array(1700357057, 1568945761) index="0" unique_id=1416692292]
+bones/0/position = Vector3(-5.8710575e-05, 0.0025903087, -0.0027283656)
+bones/1/position = Vector3(-0.049181286, 1.126461, -0.008053754)
+bones/1/rotation = Quaternion(0.00034686457, -0.03232684, 0.9994773, -0.00011232865)
+bones/2/rotation = Quaternion(0.9999529, 0.0026321723, 0.005377874, 0.0076490603)
+bones/3/rotation = Quaternion(0.05716112, 0.023594812, 0.07636076, 0.99516076)
+bones/4/rotation = Quaternion(-0.022650402, 0.011750253, -0.05983302, 0.99788225)
+bones/5/rotation = Quaternion(0.04140769, -0.037805974, -0.029896745, 0.9979791)
+bones/6/rotation = Quaternion(-0.13673274, -0.00026332954, -0.0053320453, 0.9905936)
+bones/7/position = Vector3(-0.10445475, 0.15025793, -0.018983519)
+bones/7/rotation = Quaternion(-0.60034996, 0.78318137, 0.101266615, -0.12630108)
+bones/8/rotation = Quaternion(0.17149153, 0.13827522, -0.7279542, 0.6492714)
+bones/8/scale = Vector3(1.0000026, 1.000002, 0.99999595)
+bones/9/rotation = Quaternion(0.06432192, 0.00045073064, 0.018885585, 0.99775046)
+bones/9/scale = Vector3(0.9999996, 0.9999999, 0.9999997)
+bones/10/rotation = Quaternion(-0.025118448, -0.006404505, -0.105078205, 0.9941261)
+bones/10/scale = Vector3(0.99999994, 1.0000005, 0.9999998)
+bones/11/rotation = Quaternion(0.03403544, -0.05024929, -0.485713, 0.872009)
+bones/12/position = Vector3(0.023892902, 0.22119057, -0.31257448)
+bones/13/position = Vector3(0.10537869, 0.15137304, -0.016542835)
+bones/13/rotation = Quaternion(0.5949617, 0.7848383, 0.10891195, 0.13486145)
+bones/14/rotation = Quaternion(0.11594404, -0.2011849, 0.72618896, 0.6470945)
+bones/15/rotation = Quaternion(0.22672482, -0.00043891446, -0.0665684, 0.97168124)
+bones/15/scale = Vector3(0.99999976, 1.0000001, 1.0000011)
+bones/16/rotation = Quaternion(0.026739553, 0.094917305, 0.14939635, 0.9838478)
+bones/16/scale = Vector3(1, 1.0000001, 0.9999994)
+bones/17/rotation = Quaternion(0.05330274, 0.08189644, 0.47868913, 0.87253)
+bones/18/position = Vector3(-0.032645777, 0.21607709, -0.30101326)
+bones/19/rotation = Quaternion(0.99222326, -0.072058566, -0.050291132, -0.088155985)
+bones/20/rotation = Quaternion(-0.11568808, 0.0004260181, -0.022871992, 0.9930222)
+bones/21/rotation = Quaternion(0.4974055, 0.045884114, -0.06176851, 0.86409897)
+bones/22/rotation = Quaternion(0.30503392, -1.286183e-07, 0.00939144, 0.9522952)
+bones/23/rotation = Quaternion(0.9934815, 0.023855112, -0.019009288, -0.10983705)
+bones/23/scale = Vector3(1.0000263, 1.0000013, 1.0000347)
+bones/24/rotation = Quaternion(-0.16935164, -0.00042150397, 0.03348345, 0.9849867)
+bones/24/scale = Vector3(1, 0.99999875, 0.9999971)
+bones/25/rotation = Quaternion(0.5269247, 0.00445384, -0.027614156, 0.84945166)
+bones/25/scale = Vector3(0.99999624, 1.0000038, 0.9999997)
+bones/26/rotation = Quaternion(0.30503687, -1.7455466e-06, -0.009394054, 0.95229423)
+bones/27/position = Vector3(0.15060762, 0.078371465, -0.024627171)
+bones/28/position = Vector3(-0.0056354036, -0.3068011, -0.4191258)
+bones/28/rotation = Quaternion(0.030777022, 0.01527152, 0.9994095, -0.00047037378)
+bones/29/position = Vector3(0.222188, 0.8585415, -0.016225426)
+bones/29/rotation = Quaternion(0.005244293, -0.014067266, -0.99914056, -0.038638417)
+bones/29/scale = Vector3(1.0000001, 0.99999994, 1)
+bones/30/position = Vector3(-0.15049016, 0.07837146, -0.02462724)
+bones/30/rotation = Quaternion(-0.02181948, -0.7051147, 0.70842475, 0.021717291)
+bones/31/position = Vector3(0.005635398, -0.30680087, -0.41912577)
+bones/32/position = Vector3(-0.30922094, 0.89104885, 0.022223677)
+bones/32/rotation = Quaternion(0.021436838, 0.15013361, 0.98730314, -0.047252707)
+
+[node name="AnimationTree" type="AnimationTree" parent="ModelProviderComponent" unique_id=556892321]
+root_node = NodePath("../joanna2")
+tree_root = ExtResource("24_bwdx1")
+anim_player = NodePath("../joanna2/AnimationPlayer")
+parameters/walk_blend/blend_amount = 1.0
+parameters/walk_run/blend_position = 0.0
+parameters/jump_fall/active = false
+parameters/jump_fall/internal_active = false
+parameters/jump_fall/request = 0
+parameters/fall/blend_position = 0.0
+parameters/land_fall/active = false
+parameters/land_fall/internal_active = false
+parameters/land_fall/request = 0
+parameters/hang_mount/active = false
+parameters/hang_mount/internal_active = false
+parameters/hang_mount/request = 0
+parameters/position/current_state = "ground"
+parameters/position/transition_request = ""
+parameters/position/current_index = 0
+parameters/wall_slide/blend_position = 1.0
+
+[node name="AnimationProviderComponent" type="Node" parent="ModelProviderComponent" unique_id=296732805 node_paths=PackedStringArray("animation_tree")]
+script = ExtResource("25_vewsg")
+animation_tree = NodePath("../AnimationTree")
 
 [node name="CameraComponent" parent="." unique_id=1349793780 instance=ExtResource("6_8fjmc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
@@ -239,3 +317,5 @@ character = NodePath("..")
 [node name="CombatComponent" type="Node" parent="." unique_id=1367140207 node_paths=PackedStringArray("character")]
 script = ExtResource("29_gt4e4")
 character = NodePath("..")
+
+[editable path="ModelProviderComponent/joanna2"]

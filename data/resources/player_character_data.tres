@@ -11,6 +11,7 @@ metadata/_custom_type_script = "uid://bl3lfafugbxgy"
 [resource]
 resource_local_to_scene = true
 script = ExtResource("1_o1ohe")
+total_jumps = 1
 burst_time = 0.5
 cname = "player"
 combat_data = SubResource("Resource_6kc5q")
