@@ -13,6 +13,10 @@ func enter(data : Dictionary = {}) -> void:
 	character.character_data.start_burst_timer()
 	character.character_data.active_burst += 1
 	set_anim("position/transition_request", "air")
+	set_anim("fall/blend_position", BURST_BLEND)
+
+func exit() -> void:
+	set_anim("fall/blend_position", FALL_B_BLEND)
 
 func process(delta : float) -> void:
 	min_burst_timer -= delta
@@ -43,6 +47,13 @@ func physics_process(_delta : float) -> void:
 	if ib.actions.has(InputBucket.MOVES.JUST_JUMPED) && can_jump() && min_burst_timer < 0.0:
 		machine.transition("jump")
 		return
+
+	if ib.actions.has(InputBucket.MOVES.JUST_SHIELDED) && can_shield():
+		machine.transition("shield")
+		return
+
+func can_shield() -> bool:
+	return character.character_data.can_shield()
 
 func can_jump() -> bool:
 	return character.character_data.can_jump()

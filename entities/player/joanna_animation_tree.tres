@@ -1,5 +1,7 @@
 [gd_resource type="AnimationNodeBlendTree" format=3 uid="uid://cfyagnvaeaoay"]
 
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_nxuvy"]
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vewsg"]
 animation = &"fall"
 
@@ -56,6 +58,9 @@ input_3/auto_advance = false
 input_3/break_loop_at_end = false
 input_3/reset = true
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_82ssk"]
+animation = &"shield"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nxuvy"]
 animation = &"stop"
 
@@ -86,34 +91,38 @@ blend_point_1/node = SubResource("AnimationNodeAnimation_a12tj")
 blend_point_1/pos = 0.2
 
 [resource]
-graph_offset = Vector2(-395.98285, 401.088)
+graph_offset = Vector2(-431.47308, 149.38467)
 nodes/output/position = Vector2(1100, 100)
 nodes/walk_blend/node = SubResource("AnimationNodeBlend3_ip4nt")
 nodes/walk_blend/position = Vector2(-380, 160)
 nodes/walk_run/node = SubResource("AnimationNodeBlendSpace1D_vewsg")
-nodes/walk_run/position = Vector2(-700, 200)
+nodes/walk_run/position = Vector2(-740, 380)
 nodes/idle/node = SubResource("AnimationNodeAnimation_0eo6o")
-nodes/idle/position = Vector2(-680, 400)
+nodes/idle/position = Vector2(-720, 200)
 nodes/jump_fall/node = SubResource("AnimationNodeOneShot_ttr27")
 nodes/jump_fall/position = Vector2(-140, 440)
 nodes/mount/node = SubResource("AnimationNodeAnimation_wy7bt")
-nodes/mount/position = Vector2(-20, 760)
+nodes/mount/position = Vector2(200, 760)
 nodes/fall/node = SubResource("AnimationNodeBlendSpace1D_8q4fm")
 nodes/fall/position = Vector2(-440, 500)
 nodes/jump/node = SubResource("AnimationNodeAnimation_8q4fm")
 nodes/jump/position = Vector2(-420, 740)
 nodes/land_fall/node = SubResource("AnimationNodeOneShot_0eo6o")
-nodes/land_fall/position = Vector2(140, 80)
+nodes/land_fall/position = Vector2(80, 0)
 nodes/land/node = SubResource("AnimationNodeAnimation_np63p")
-nodes/land/position = Vector2(-40, 260)
+nodes/land/position = Vector2(-140, 240)
 nodes/hang_mount/node = SubResource("AnimationNodeOneShot_13wue")
-nodes/hang_mount/position = Vector2(340, 340)
+nodes/hang_mount/position = Vector2(380, 360)
 nodes/hang/node = SubResource("AnimationNodeAnimation_ttr27")
-nodes/hang/position = Vector2(40, 540)
+nodes/hang/position = Vector2(180, 560)
 nodes/position/node = SubResource("AnimationNodeTransition_24ehl")
 nodes/position/position = Vector2(600, 40)
 nodes/stop/node = SubResource("AnimationNodeAnimation_nxuvy")
 nodes/stop/position = Vector2(-680, 20)
 nodes/wall_slide/node = SubResource("AnimationNodeBlendSpace1D_82ssk")
-nodes/wall_slide/position = Vector2(300, 660)
-node_connections = [&"output", 0, &"position", &"walk_blend", 0, &"stop", &"walk_blend", 1, &"walk_run", &"walk_blend", 2, &"idle", &"jump_fall", 0, &"fall", &"jump_fall", 1, &"jump", &"land_fall", 0, &"walk_blend", &"land_fall", 1, &"land", &"hang_mount", 0, &"hang", &"hang_mount", 1, &"mount", &"position", 0, &"land_fall", &"position", 1, &"jump_fall", &"position", 2, &"hang_mount", &"position", 3, &"wall_slide"]
+nodes/wall_slide/position = Vector2(380, 700)
+nodes/activate_shield/node = SubResource("AnimationNodeOneShot_nxuvy")
+nodes/activate_shield/position = Vector2(180, 260)
+nodes/shield/node = SubResource("AnimationNodeAnimation_82ssk")
+nodes/shield/position = Vector2(20, 520)
+node_connections = [&"output", 0, &"position", &"walk_blend", 0, &"stop", &"walk_blend", 1, &"idle", &"walk_blend", 2, &"walk_run", &"jump_fall", 0, &"fall", &"jump_fall", 1, &"jump", &"land_fall", 0, &"walk_blend", &"land_fall", 1, &"land", &"hang_mount", 0, &"hang", &"hang_mount", 1, &"mount", &"position", 0, &"land_fall", &"position", 1, &"activate_shield", &"position", 2, &"hang_mount", &"position", 3, &"wall_slide", &"activate_shield", 0, &"jump_fall", &"activate_shield", 1, &"shield"]

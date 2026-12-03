@@ -4,6 +4,7 @@ class_name CharacterData
 @export var total_jumps : int = 2
 @export var total_bursts : int = 1
 @export var burst_time : float = 0.75
+@export var shield_time : float = 1.5
 @export var cname : String
 @export var position : Vector3 = Vector3.ZERO
 @export var combat_data : CombatData
@@ -15,17 +16,25 @@ var active_slide : bool = false
 
 func init(_character : Character) -> void:
 	character = _character
+	character.burst_timer.wait_time = burst_time
+	character.shield_timer.wait_time = shield_time
 	if position != Vector3.ZERO:
 		character.movement_component.set_location(position)
 
 func can_jump() -> bool:
 	return active_jump < total_jumps
 
+func can_shield() -> bool:
+	return character.shield_timer.is_stopped()
+
 func can_burst() -> bool:
 	return character.burst_timer.is_stopped() && active_burst < total_bursts
 
 func start_burst_timer() -> void:
 	character.burst_timer.start()
+
+func start_shield_timer() -> void:
+	character.shield_timer.start()
 
 func can_slide() -> bool:
 	return active_slide

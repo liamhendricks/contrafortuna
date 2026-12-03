@@ -21,14 +21,10 @@ func physics_process(delta : float) -> void:
 	var ib : InputBucket = state_controller.get_input_bucket()
 	var colliding : bool = character.raycast_component.any_top_colliding()
 
-	if ib.actions.has(InputBucket.MOVES.JUST_JUMPED):
+	if ib.actions.has(InputBucket.MOVES.JUST_JUMPED) && character.velocity.y > -1.0:
 		if colliding:
 			machine.transition("wall_kick")
 			return
-		else:
-			if character.character_data.can_jump():
-				machine.transition("jump")
-				return
 
 	if character.is_on_floor():
 		machine.transition("idle")
@@ -48,7 +44,6 @@ func _calculate_slide_dot() -> float:
 
 func _handle_slide_dir() -> void:
 	var dot : float = _calculate_slide_dot()
-	print(dot)
 	var val : float = get_anim("wall_slide/blend_position")
 	var blend : float = lerp(val, dot, ANIM_BLEND_WEIGHT)
 	set_anim("wall_slide/blend_position", blend)

@@ -8,7 +8,7 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	bucket = InputBucket.new()
 
-func _input(_event : InputEvent) -> void:
+func _unhandled_input(_event : InputEvent) -> void:
 	set_input()
 	if Input.is_action_just_pressed("exit"):
 		get_tree().quit()
@@ -47,6 +47,13 @@ func set_input() -> void:
 	if Input.is_action_just_pressed("burst"):
 		bucket.actions.append(InputBucket.MOVES.JUST_BURSTED)
 		bucket.jump_intensity = InputBucket.BASE_INTENSITY
+
+
+	if Input.is_action_pressed("shield"):
+		bucket.actions.append(InputBucket.MOVES.SHIELDING)
+
+	if Input.is_action_just_pressed("shield"):
+		bucket.actions.append(InputBucket.MOVES.JUST_SHIELDED)
 
 	if bucket.input_direction.is_zero_approx() || bucket.input_direction == Vector2.ZERO:
 		bucket.should_drag = true

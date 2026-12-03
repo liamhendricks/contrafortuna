@@ -24,6 +24,10 @@ func physics_process(_delta : float) -> void:
 		machine.transition("burst")
 		return
 
+	if ib.actions.has(InputBucket.MOVES.JUST_SHIELDED):
+		machine.transition("shield")
+		return
+
 	if character.is_on_floor():
 		if ib.actions.has(InputBucket.MOVES.MOVING):
 			machine.transition("run")

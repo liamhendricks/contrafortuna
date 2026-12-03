@@ -2,8 +2,10 @@ extends JumpState
 class_name WallKickState
 
 @export var kick_power : float = 7.5
+@export var rotation_lock_time : float = 0.25
 
 var kick_normal : Vector3
+var rotation_lock_timer : float = 0.0
 
 func enter(data : Dictionary = {}) -> void:
 	kick_normal = character.raycast_component.get_top_collision_normal()
@@ -13,11 +15,19 @@ func enter(data : Dictionary = {}) -> void:
 
 	character.movement_component.burst(kick_normal, kick_power)
 	character.movement_component.rotation_lock(true)
+	rotation_lock_timer = rotation_lock_time
 	super(data)
 
 func exit() -> void:
 	character.movement_component.rotation_lock(false)
 
+func process(delta : float) -> void:
+	rotation_lock_timer -= delta
+
 func physics_process(delta : float) -> void:
 	super(delta)
-	character.movement_component.face_dir(-kick_normal, delta)
+	if rotation_lock_timer > 0.0:
+		character.movement_component.face_dir(-kick_normal, delta)
+	else:
+		if character.movement_component.rotation_locked:
+			character.movement_component.rotation_lock(false)

@@ -17,11 +17,12 @@ func enter(data : Dictionary = {}) -> void:
 	set_anim("fall/blend_position", FALL_B_BLEND)
 	set_anim("position/transition_request", "ground")
 
-	if character.velocity.length() >= 20.0:
+	if character.velocity.length() >= 18.0:
 		set_anim("walk_blend/blend_amount", STOP_BLEND)
 		min_stop_timer = min_stop_time
 	else:
 		min_stop_timer = -1
+
 	if "land" in data && data["land"] == true:
 		set_anim("land_fall/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 
