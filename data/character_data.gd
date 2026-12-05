@@ -3,6 +3,7 @@ class_name CharacterData
 
 @export var total_jumps : int = 2
 @export var total_bursts : int = 1
+@export var total_shields : int = 1
 @export var burst_time : float = 0.75
 @export var shield_time : float = 1.5
 @export var cname : String
@@ -12,7 +13,9 @@ class_name CharacterData
 var character : Character
 var active_jump : int = 0
 var active_burst : int = 0
+var active_shield : int = 0
 var active_slide : bool = false
+var active_wall_shape : int = -1
 
 func init(_character : Character) -> void:
 	character = _character
@@ -25,7 +28,7 @@ func can_jump() -> bool:
 	return active_jump < total_jumps
 
 func can_shield() -> bool:
-	return character.shield_timer.is_stopped()
+	return character.shield_timer.is_stopped() && active_shield < total_shields
 
 func can_burst() -> bool:
 	return character.burst_timer.is_stopped() && active_burst < total_bursts
@@ -40,6 +43,8 @@ func can_slide() -> bool:
 	return active_slide
 
 func to_save() -> Dictionary:
+	if character != null:
+		position = character.global_position
 	return {
 		"total_jumps": total_jumps,
 		"total_bursts": total_bursts,

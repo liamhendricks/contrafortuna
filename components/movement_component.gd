@@ -12,6 +12,7 @@ var drag : float = 75.0
 var velocity : Vector3 = Vector3.ZERO
 var frozen : bool = false
 var rotation_locked : bool = false
+var dragging : bool = false
 
 func _ready() -> void:
 	await body_to_move.ready
@@ -31,6 +32,9 @@ func freeze(f : bool) -> void:
 func rotation_lock(rl : bool) -> void:
 	rotation_locked = rl
 
+func should_drag(d : bool) -> void:
+	dragging = d
+
 func _physics_process(delta : float) -> void:
 	if frozen:
 		body_to_move.velocity = Vector3.ZERO
@@ -46,7 +50,7 @@ func _physics_process(delta : float) -> void:
 	var horizontal_velocity : Vector3 = Vector3(velocity.x, 0.0, velocity.z)
 
 	# apply drag if no input
-	if input_bucket.should_drag:
+	if input_bucket.should_drag || dragging:
 		horizontal_velocity = horizontal_velocity.move_toward(Vector3.ZERO, drag * delta)
 	else:
 		horizontal_velocity = horizontal_velocity.move_toward(dir * max_speed, acceleration * delta)

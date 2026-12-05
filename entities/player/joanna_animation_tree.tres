@@ -91,7 +91,6 @@ blend_point_1/node = SubResource("AnimationNodeAnimation_a12tj")
 blend_point_1/pos = 0.2
 
 [resource]
-graph_offset = Vector2(-431.47308, 149.38467)
 nodes/output/position = Vector2(1100, 100)
 nodes/walk_blend/node = SubResource("AnimationNodeBlend3_ip4nt")
 nodes/walk_blend/position = Vector2(-380, 160)

@@ -1,0 +1,18 @@
+// Game: Contrafortuna
+// Format: Valve
+// Generator: TrenchBroom 2026.2 (Build v2026.2 Release Linux)
+// entity 0
+{
+"mapversion" "220"
+"wad" ""
+"classname" "worldspawn"
+// brush 0
+{
+( -544 256 480 ) ( -544 257 480 ) ( -544 256 481 ) test/texture_01_white [ 0 -1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( -544 256 480 ) ( -544 256 481 ) ( -543 256 480 ) test/texture_01_white [ 1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( -544 256 480 ) ( -543 256 480 ) ( -544 257 480 ) test/texture_01_white [ -1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( -448 352 512 ) ( -448 353 512 ) ( -447 352 512 ) test/texture_01_white [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( -448 352 512 ) ( -447 352 512 ) ( -448 352 513 ) test/texture_01_white [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
+( -448 352 512 ) ( -448 352 513 ) ( -448 353 512 ) test/texture_01_white [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
+}
+}

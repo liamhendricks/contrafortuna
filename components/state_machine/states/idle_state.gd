@@ -9,8 +9,10 @@ func enter(data : Dictionary = {}) -> void:
 	super(data)
 
 	#reset
+	character.character_data.active_wall_shape = -1
 	character.character_data.active_jump = 0
 	character.character_data.active_burst = 0
+	character.character_data.active_shield = 0
 	var ib : InputBucket = state_controller.get_input_bucket()
 	ib.jump_intensity = InputBucket.BASE_INTENSITY
 	character.character_data.active_slide = true

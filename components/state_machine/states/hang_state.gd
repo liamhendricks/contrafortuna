@@ -29,3 +29,8 @@ func physics_process(delta : float) -> void:
 		character.movement_component.set_location(ledge_point)
 		machine.transition("mount")
 		return
+
+	if ib.input_direction == Vector2.DOWN:
+		character.raycast_component.set_pause_timer()
+		machine.transition("fall")
+		return

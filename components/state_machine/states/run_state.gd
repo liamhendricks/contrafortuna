@@ -18,6 +18,11 @@ func physics_process(_delta : float) -> void:
 	var wrblend : float = wrval
 	set_anim("walk_blend/blend_amount", lerp(wblend, WALK_BLEND, ANIM_BLEND_WEIGHT))
 	set_anim("walk_run/blend_position", lerp(wrblend, ib.movement_intensity, ANIM_BLEND_WEIGHT))
+
+	if !character.is_on_floor():
+		machine.transition("fall")
+		return
+
 	if ib.actions.has(InputBucket.MOVES.JUST_JUMPED) && character.character_data.can_jump():
 		machine.transition("jump")
 		return

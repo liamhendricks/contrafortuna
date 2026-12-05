@@ -1,0 +1,14 @@
+[remap]
+
+importer="func_godot.map"
+type="Resource"
+uid="uid://bw32v6rcvswv2"
+path="res://.godot/imported/test.map-a78420af97cecb4ce760dec709245434.tres"
+
+[deps]
+
+source_file="res://levels/maps/test.map"
+dest_files=["res://.godot/imported/test.map-a78420af97cecb4ce760dec709245434.tres"]
+
+[params]
+

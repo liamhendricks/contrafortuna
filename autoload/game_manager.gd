@@ -10,17 +10,27 @@ var level_map : Dictionary[String, String] = {
 	"test_arena": "res://levels/test_arena.tscn",
 }
 
-func load_game(save_name : String, level_key : String) -> void:
+func write_save_game() -> void:
+	save_game.save_game()
+
+func load_save_game(save_name : String, level_key : String) -> void:
 	if level_key not in level_map:
 		return
 
 	save_game.save_name = save_name
-	if save_name == "quicksave":
+	save_game.load_game()
+	save_game.current_level_key = level_key
+	if save_game.save_name == "quicksave" && save_game.version == 0:
 		save_game.player_data = load("res://data/resources/player_character_data.tres")
-	else:
-		save_game.load_game()
 
-	var level : PackedScene = load(level_map[level_key])
+	_load_current_level()
+
+func load_current_level() -> void:
+	save_game.load_game()
+	_load_current_level()
+
+func _load_current_level() -> void:
+	var level : PackedScene = load(level_map[save_game.current_level_key])
 	var res : Error = get_tree().change_scene_to_packed(level)
 	if res != OK:
 		return

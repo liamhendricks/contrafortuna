@@ -9,8 +9,11 @@ func enter(data : Dictionary = {}) -> void:
 	set_anim("position/transition_request", "air")
 	set_anim("activate_shield/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 	character.character_data.start_shield_timer()
+	character.character_data.active_shield += 1
+	character.movement_component.should_drag(true)
 
 func exit() -> void:
+	character.movement_component.should_drag(false)
 	set_anim("activate_shield/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT)
 
 func physics_process(_delta : float) -> void:

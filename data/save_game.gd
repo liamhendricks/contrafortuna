@@ -7,6 +7,7 @@ const SAVE_GAME_BASE : String = "user://%s.save"
 @export var player_data : CharacterData
 @export var level_data : Dictionary[String, LevelData]
 @export var current_level_key : String
+@export var version : int = 0
 
 func load_game() -> void:
 	var save_path : String = get_save_path(save_name)
@@ -26,12 +27,13 @@ func load_game() -> void:
 		var parsed_json : Dictionary = json.data
 		data.merge(parsed_json, true)
 
+	version = data["version"]
 	current_level_key = data["current_level_key"]
 	var pd : Dictionary = data["player_data"]
 	player_data = CharacterData.new()
 	player_data.to_load(pd)
 	level_data.clear()
-	var ld : Array[Dictionary] = data["level_data"]
+	var ld : Array = data["level_data"]
 	for sld : Dictionary in ld:
 		var new_level_data : LevelData = LevelData.new()
 		new_level_data.to_load(sld)
@@ -44,6 +46,8 @@ func save_game() -> void:
 	data["save_name"] = save_name
 	data["current_level_key"] = current_level_key
 	data["player_data"] =  player_data.to_save()
+	version += 1
+	data["version"] = version
 
 	var saved_level_data : Array[Dictionary]
 	for l_name : String in level_data.keys():

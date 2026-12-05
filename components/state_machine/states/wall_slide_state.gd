@@ -2,6 +2,7 @@ extends MoveState
 class_name WallSlideState
 
 @export var wall_slide_time : float = 0.5
+@export var max_velocity_to_fall : float = -4.0
 
 var wall_slide_timer : float = 0.0
 var wall_point : Vector3 = Vector3.ZERO
@@ -21,7 +22,7 @@ func physics_process(delta : float) -> void:
 	var ib : InputBucket = state_controller.get_input_bucket()
 	var colliding : bool = character.raycast_component.any_top_colliding()
 
-	if ib.actions.has(InputBucket.MOVES.JUST_JUMPED) && character.velocity.y > -1.0:
+	if ib.actions.has(InputBucket.MOVES.JUST_JUMPED) && character.velocity.y > max_velocity_to_fall:
 		if colliding:
 			machine.transition("wall_kick")
 			return

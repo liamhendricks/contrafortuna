@@ -1,0 +1,14 @@
+[remap]
+
+importer="func_godot.map"
+type="Resource"
+uid="uid://qwd5ormwq3g3"
+path="res://.godot/imported/test.8.map-083b5084d6117d0cd545f115487cceb1.tres"
+
+[deps]
+
+source_file="res://levels/maps/autosave/test.8.map"
+dest_files=["res://.godot/imported/test.8.map-083b5084d6117d0cd545f115487cceb1.tres"]
+
+[params]
+

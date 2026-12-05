@@ -24,7 +24,7 @@ func physics_process(_delta : float) -> void:
 		machine.transition("burst")
 		return
 
-	if ib.actions.has(InputBucket.MOVES.JUST_SHIELDED):
+	if ib.actions.has(InputBucket.MOVES.JUST_SHIELDED) && can_shield():
 		machine.transition("shield")
 		return
 
@@ -36,9 +36,10 @@ func physics_process(_delta : float) -> void:
 			machine.transition("idle", {"land": true})
 			return
 
-	if character.raycast_component.ledge_collision() && min_slide_velocity():
-		machine.transition("hang")
-		return
+	if character.raycast_component.ledge_collision():
+		if min_slide_velocity():
+			machine.transition("hang")
+			return
 
 	if colliding:
 		if ib.actions.has(InputBucket.MOVES.JUST_JUMPED) && can_jump():
@@ -48,13 +49,17 @@ func physics_process(_delta : float) -> void:
 		if character.character_data.can_slide() && min_slide_velocity():
 			machine.transition("wall_slide")
 			return
+	else:
+		if ib.actions.has(InputBucket.MOVES.JUST_JUMPED) && can_jump():
+			machine.transition("jump")
+
+func can_shield() -> bool:
+	return character.character_data.can_shield()
 
 func can_burst() -> bool:
 	return character.character_data.can_burst()
 
 func can_jump() -> bool:
-	if character.character_data.can_jump():
-		if coyote_timer > 0.0:
-			return true
-
+	if character.character_data.can_jump() && coyote_timer > 0.0:
+		return true
 	return false
