@@ -6,6 +6,7 @@ class_name Level
 @onready var start_location : Node3D = $StartLocation
 
 @export var level_data : LevelData
+@export var fgd_map : FuncGodotMap
 
 var player : Character
 
@@ -15,10 +16,13 @@ func _ready() -> void:
 func init(_player : Character) -> void:
 	player = _player
 	add_child(player)
-	if player.character_data.position == Vector3.ZERO:
-		player.movement_component.set_location(start_location.global_position)
+	on_load()
 
 	SignalBus.level_entered.emit(self)
+
+func on_load() -> void:
+	if player.character_data.position == Vector3.ZERO:
+		player.movement_component.set_location(start_location.global_position)
 
 func get_log_info() -> String:
 	return "level = %s" % level_data.level_name

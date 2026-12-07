@@ -72,6 +72,9 @@ func face_dir(dir : Vector3, delta : float) -> void:
 	var target_angle : float = atan2(dir.x, dir.z)
 	from.rotation.y = lerp_angle(from.rotation.y, target_angle, rotation_speed * delta)
 
+func face_dir_immediate(dir : Vector3) -> void:
+	var from : Node3D = body_to_move.model_provider_component
+	from.global_basis 
+
 func set_location(loc : Vector3) -> void:
 	body_to_move.global_transform.origin = loc
-	#body_to_move.global_transform.origin.y += -0.1

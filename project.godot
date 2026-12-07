@@ -41,6 +41,10 @@ window/stretch/mode="viewport"
 
 enabled=PackedStringArray("res://addons/func_godot/plugin.cfg")
 
+[global_group]
+
+to_save="SaveComponent nodes."
+
 [input]
 
 left={
@@ -101,6 +105,8 @@ quickload={
 3d_physics/layer_1="environment"
 2d_physics/layer_2="player"
 3d_physics/layer_2="hitboxes"
+3d_physics/layer_3="player"
+3d_physics/layer_4="interactable"
 
 [physics]
 
