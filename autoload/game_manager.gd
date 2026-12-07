@@ -1,6 +1,7 @@
 extends Node
 
 const PLAYER_SCENE : String = "res://entities/player/player.tscn"
+const SAVE_GROUP : String = "to_save"
 
 var save_game : SaveGame = SaveGame.new()
 var current_level : Level

@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://6vovtcb87m8s" path="res://entities/environment/portal.gd" id="1_40rfw"]
 [ext_resource type="Script" uid="uid://ip3l1hra3tbi" path="res://components/save_component.gd" id="2_0bx51"]
-[ext_resource type="Script" uid="uid://yqqm4lblonrd" path="res://components/fgd_entity_component.gd" id="3_ynpyx"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0bx51"]
 size = Vector3(1, 3, 1)
@@ -22,10 +21,6 @@ shape = SubResource("BoxShape3D_0bx51")
 [node name="SaveComponent" type="Node" parent="." unique_id=357853946 node_paths=PackedStringArray("node_to_save")]
 script = ExtResource("2_0bx51")
 node_to_save = NodePath("..")
-
-[node name="FGDEntityComponent" type="Node" parent="." unique_id=1548490926 node_paths=PackedStringArray("object")]
-script = ExtResource("3_ynpyx")
-object = NodePath("..")
 
 [connection signal="body_entered" from="Area3D" to="." method="_on_portal_entered"]
 [connection signal="body_exited" from="Area3D" to="." method="_on_portal_exited"]

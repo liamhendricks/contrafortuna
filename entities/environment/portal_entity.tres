@@ -13,6 +13,7 @@ classname = "Portal"
 class_properties = Dictionary[String, Variant]({
 "enabled": true,
 "portal_id": 0,
+"save_id": "",
 "target_id": 1
 })
 auto_apply_to_matching_node_properties = true

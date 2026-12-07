@@ -250,15 +250,18 @@
 // entity 1
 {
 "classname" "Portal"
-"origin" "328 184 8"
+"origin" "328 200 8"
 "enabled" "1"
 "portal_id" "0"
 "target_id" "1"
+"save_id" "start_portal"
 }
 // entity 2
 {
 "classname" "Portal"
-"origin" "-312 808 328"
+"origin" "-296 808 328"
 "portal_id" "1"
 "target_id" "0"
+"enabled" "1"
+"save_id" "arena_portal"
 }
