@@ -1,0 +1,10 @@
+extends Node
+class_name GatherComponent
+
+@export var character : Character
+
+func _ready() -> void:
+	SignalBus.gatherable_collected.connect(_on_gatherable_collected)
+
+func _on_gatherable_collected(data : GatherableData) -> void:
+	character.character_data.add_gatherable_value(data)

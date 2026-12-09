@@ -9,6 +9,7 @@ class_name CharacterData
 @export var cname : String
 @export var position : Vector3 = Vector3.ZERO
 @export var combat_data : CombatData
+@export var gatherable_data : Dictionary[String, GatherableData]
 
 var character : Character
 var active_jump : int = 0
@@ -42,9 +43,21 @@ func start_shield_timer() -> void:
 func can_slide() -> bool:
 	return active_slide
 
+func add_gatherable_value(data : GatherableData) -> void:
+	if data.gatherable_name not in gatherable_data:
+		gatherable_data[data.gatherable_name] = data
+	else:
+		gatherable_data[data.gatherable_name].value += data.value
+
 func to_save() -> Dictionary:
 	if character != null:
 		position = character.global_position
+
+	var gdata : Dictionary = {}
+	for k : String in gatherable_data.keys():
+		var d : GatherableData = gatherable_data[k]
+		gdata[k] = d.to_save()
+
 	return {
 		"total_jumps": total_jumps,
 		"total_bursts": total_bursts,
@@ -52,6 +65,7 @@ func to_save() -> Dictionary:
 		"cname": cname,
 		"position": GameManager.v_to_dict(position),
 		"combat_data": combat_data.to_save(),
+		"gatherable_data": gdata,
 	}
 
 func to_load(data : Dictionary) -> void:
@@ -64,3 +78,10 @@ func to_load(data : Dictionary) -> void:
 	combat_data.to_load(cd)
 	var dp : Dictionary = data["position"]
 	position = GameManager.dict_to_v(dp)
+	gatherable_data.clear()
+
+	for k : String in data["gatherable_data"]:
+		var gd : GatherableData = GatherableData.new()
+		var d : Dictionary = data["gatherable_data"][k]
+		gd.to_load(d)
+		gatherable_data[k] = gd

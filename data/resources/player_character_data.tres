@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://2rj5pw1gbobx" path="res://data/character_data.gd" id="1_o1ohe"]
 [ext_resource type="Script" uid="uid://bl3lfafugbxgy" path="res://data/combat_data.gd" id="1_pl3ft"]
+[ext_resource type="Script" uid="uid://b3pt7xv51fmta" path="res://data/gatherable_data.gd" id="2_6kc5q"]
 
 [sub_resource type="Resource" id="Resource_6kc5q"]
 script = ExtResource("1_pl3ft")

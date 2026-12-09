@@ -8,6 +8,7 @@ size = Vector3(1, 3, 1)
 
 [node name="Portal" type="Marker3D" unique_id=17107372 groups=["portals"]]
 script = ExtResource("1_40rfw")
+active = null
 
 [node name="Area3D" type="Area3D" parent="." unique_id=122086503]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

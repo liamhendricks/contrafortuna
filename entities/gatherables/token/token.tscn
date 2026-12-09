@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://de5f58bxndp8r"]
+
+[ext_resource type="Script" uid="uid://cgyml5qnt1xnn" path="res://entities/gatherables/gatherable.gd" id="1_fmoxx"]
+[ext_resource type="Resource" uid="uid://dwyn3d323w4ie" path="res://data/resources/token_gatherable_data.tres" id="3_ocp7k"]
+[ext_resource type="Script" uid="uid://ip3l1hra3tbi" path="res://components/save_component.gd" id="4_fmoxx"]
+[ext_resource type="Script" uid="uid://b2gtdh4r63mlm" path="res://components/tween_component.gd" id="5_73a3v"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_climi"]
+size = Vector3(0.5, 1, 0.2)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_i2b7g"]
+radius = 1.0
+
+[node name="Token" type="Marker3D" unique_id=1273471351 groups=["tokens"]]
+script = ExtResource("1_fmoxx")
+gatherable_data = ExtResource("3_ocp7k")
+
+[node name="token" type="Node3D" parent="." unique_id=2109314099]
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="token" unique_id=52985307]
+mesh = SubResource("BoxMesh_climi")
+
+[node name="Area3D" type="Area3D" parent="token" unique_id=1485471678]
+collision_layer = 8
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="token/Area3D" unique_id=1435266248]
+shape = SubResource("CapsuleShape3D_i2b7g")
+
+[node name="SaveComponent" type="Node" parent="." unique_id=1427424785 node_paths=PackedStringArray("node_to_save")]
+script = ExtResource("4_fmoxx")
+node_to_save = NodePath("..")
+metadata/_custom_type_script = "uid://ip3l1hra3tbi"
+
+[node name="TweenComponent" type="Node" parent="." unique_id=1739161279 node_paths=PackedStringArray("node")]
+script = ExtResource("5_73a3v")
+node = NodePath("../token")
+metadata/_custom_type_script = "uid://b2gtdh4r63mlm"
+
+[connection signal="body_entered" from="token/Area3D" to="." method="_on_body_entered"]

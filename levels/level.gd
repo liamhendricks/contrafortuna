@@ -6,23 +6,38 @@ class_name Level
 @onready var start_location : Node3D = $StartLocation
 
 @export var level_data : LevelData
-@export var fgd_map : FuncGodotMap
 
 var player : Character
 
 func _ready() -> void:
-	level_data.init(self)
+	pass
 
 func init(_player : Character) -> void:
 	player = _player
 	add_child(player)
-	on_load()
+	set_level_state()
 
 	SignalBus.level_entered.emit(self)
 
-func on_load() -> void:
+# saveable world entities are all loaded on start and then deleted based on save
+func set_level_state() -> void:
 	if player.character_data.position == Vector3.ZERO:
 		player.movement_component.set_location(start_location.global_position)
+
+	var saveable : Array[Node] = get_tree().get_nodes_in_group(GameManager.SAVE_GROUP)
+	for n : Node in saveable:
+		if n is not SaveComponent:
+			continue
+
+		var sc : SaveComponent = n
+		var id : String = sc.get_save_id()
+		if id not in level_data.saveable_node_data:
+			continue
+
+		var scdata : Dictionary = level_data.saveable_node_data[id]
+		sc.to_load(scdata)
+		if "enabled" in scdata && !scdata["enabled"]:
+			sc.delete()
 
 func get_log_info() -> String:
 	return "level = %s" % level_data.level_name

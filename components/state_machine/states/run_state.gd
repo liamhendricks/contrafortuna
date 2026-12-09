@@ -26,9 +26,11 @@ func physics_process(_delta : float) -> void:
 	if ib.actions.has(InputBucket.MOVES.JUST_JUMPED) && character.character_data.can_jump():
 		machine.transition("jump")
 		return
+
 	if ib.actions.has(InputBucket.MOVES.JUST_BURSTED) && character.character_data.can_burst():
 		machine.transition("burst")
 		return
+
 	if !ib.actions.has(InputBucket.MOVES.MOVING):
 		machine.transition("idle")
 		return

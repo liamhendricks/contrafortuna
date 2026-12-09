@@ -11,9 +11,9 @@ scene_file = ExtResource("2_8wg3t")
 script_class = ExtResource("4_mxe8t")
 classname = "Portal"
 class_properties = Dictionary[String, Variant]({
+"active": true,
 "enabled": true,
 "portal_id": 0,
-"save_id": "",
 "target_id": 1
 })
 auto_apply_to_matching_node_properties = true

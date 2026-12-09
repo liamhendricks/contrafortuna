@@ -1,16 +1,15 @@
 @tool
-extends Marker3D
+extends WorldEntity
 class_name Portal
 
-@export var save_id : String = ""
 @export var portal_id : int = 0
 @export var target_id : int = 1
-@export var enabled : bool = true
+@export var active : bool = true
 
 var transporting : bool = false
 
 func _on_portal_entered(body : Node3D) -> void:
-	if !enabled:
+	if !active:
 		return
 
 	if transporting:
@@ -33,7 +32,7 @@ func _on_portal_entered(body : Node3D) -> void:
 	if target == null:
 		return
 
-	if !target.enabled:
+	if !target.active:
 		return
 
 	SignalBus.portal_entered.emit(self, target)
@@ -42,12 +41,6 @@ func _on_portal_entered(body : Node3D) -> void:
 
 func _on_portal_exited(_body : Node3D) -> void:
 	transporting = false
-
-func _func_godot_apply_properties(properties: Dictionary) -> void:
-	portal_id = properties.get("portal_id", 0)
-	target_id = properties.get("target_id", 1)
-	enabled = properties.get("enabled", 0)
-	save_id = properties.get("save_id", "")
 
 func get_log_info() -> String:
 	return "portal = %d" % portal_id

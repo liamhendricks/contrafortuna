@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="GatherableData" format=3 uid="uid://dwyn3d323w4ie"]
+
+[ext_resource type="Script" uid="uid://b3pt7xv51fmta" path="res://data/gatherable_data.gd" id="1_iawhl"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("1_iawhl")
+gatherable_name = "token"
+metadata/_custom_type_script = "uid://b3pt7xv51fmta"
