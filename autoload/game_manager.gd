@@ -9,7 +9,11 @@ var player : Character
 
 var level_map : Dictionary[String, String] = {
 	"test_arena": "res://levels/test_arena.tscn",
+	"home": "res://levels/home_level.tscn"
 }
+
+func _ready() -> void:
+	SignalBus.character_died.connect(_on_character_death)
 
 func write_save_game() -> void:
 	save_game.save_game()
@@ -53,6 +57,12 @@ func _finish_loading() -> void:
 		current_level.level_data = save_game.level_data[save_game.current_level_key]
 
 	current_level.init(player)
+
+func _on_character_death(character : Character) -> void:
+	if character.get_rid().get_id() == player.get_rid().get_id():
+		#game over
+		print("DEAD")
+		pass
 
 func v_to_dict(v : Vector3) -> Dictionary:
 	return {

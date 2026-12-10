@@ -19,7 +19,7 @@ func enter(data : Dictionary = {}) -> void:
 	set_anim("fall/blend_position", FALL_B_BLEND)
 	set_anim("position/transition_request", "ground")
 
-	if character.velocity.length() >= character.movement_component.max_speed - 1.5:
+	if character.velocity.length() > 5.0 && character.velocity.length() > character.character_data.speed - 2.0:
 		set_anim("walk_blend/blend_amount", STOP_BLEND)
 		min_stop_timer = min_stop_time
 	else:

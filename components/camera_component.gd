@@ -19,3 +19,6 @@ func _physics_process(delta: float) -> void:
 	rotation.y += -_camera_input_direction.x * delta
 
 	_camera_input_direction = Vector2.ZERO
+
+func set_camera_dir(dir : Vector3) -> void:
+	basis = Basis.looking_at(dir, Vector3.UP)

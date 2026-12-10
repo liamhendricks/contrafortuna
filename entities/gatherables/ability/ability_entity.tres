@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDPointClass" format=3 uid="uid://d05d8iu0yw33y"]
+
+[ext_resource type="Script" uid="uid://d1nwwgcrner8b" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_xeemg"]
+[ext_resource type="PackedScene" uid="uid://ciyam31ne1pcj" path="res://entities/gatherables/ability/character_ability_gather.tscn" id="2_ogu3v"]
+[ext_resource type="Script" uid="uid://cxsqwtsqd8w33" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class.gd" id="3_ecd47"]
+[ext_resource type="Script" uid="uid://dq3xutbor3lrd" path="res://entities/gatherables/ability/character_ability_gatherable.gd" id="4_s4r6h"]
+
+[resource]
+script = ExtResource("3_ecd47")
+scene_file = ExtResource("2_ogu3v")
+script_class = ExtResource("4_s4r6h")
+classname = "Ability"
+class_properties = Dictionary[String, Variant]({
+"enabled": true,
+"speed": 0,
+"total_bursts": 0,
+"total_jumps": 0,
+"total_shields": 0,
+"value": 1
+})
+meta_properties = Dictionary[String, Variant]({
+"color": Color(0.8, 0.8, 0.8, 1),
+"size": AABB(-16, -16, -16, 16, 16, 16)
+})
+metadata/_custom_type_script = "uid://cxsqwtsqd8w33"

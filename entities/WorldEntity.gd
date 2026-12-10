@@ -11,3 +11,6 @@ func _func_godot_apply_properties(properties : Dictionary) -> void:
 
 func _func_godot_build_complete() -> void:
 	save_id = "%s_%d_%d_%d" % ["WorldEntity", transform.origin.x, transform.origin.y, transform.origin.z]
+
+func get_log_info() -> String:
+	return "WorldEntity save_id = %s" % save_id

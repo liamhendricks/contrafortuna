@@ -6,7 +6,9 @@ class_name CharacterData
 @export var total_shields : int = 1
 @export var burst_time : float = 0.75
 @export var shield_time : float = 1.5
+@export var speed : float = 15.0
 @export var cname : String
+@export var dead : bool
 @export var position : Vector3 = Vector3.ZERO
 @export var combat_data : CombatData
 @export var gatherable_data : Dictionary[String, GatherableData]
@@ -49,6 +51,12 @@ func add_gatherable_value(data : GatherableData) -> void:
 	else:
 		gatherable_data[data.gatherable_name].value += data.value
 
+func add_ability_value(data : CharacterData) -> void:
+	total_bursts += data.total_bursts
+	total_jumps += data.total_jumps
+	total_shields += data.total_shields
+	speed += data.speed
+
 func to_save() -> Dictionary:
 	if character != null:
 		position = character.global_position
@@ -63,9 +71,11 @@ func to_save() -> Dictionary:
 		"total_bursts": total_bursts,
 		"burst_time": burst_time,
 		"cname": cname,
+		"dead": dead,
 		"position": GameManager.v_to_dict(position),
 		"combat_data": combat_data.to_save(),
 		"gatherable_data": gdata,
+		"speed": speed,
 	}
 
 func to_load(data : Dictionary) -> void:
@@ -73,6 +83,8 @@ func to_load(data : Dictionary) -> void:
 	total_bursts = data["total_bursts"]
 	burst_time = data["burst_time"]
 	cname = data["cname"]
+	dead = data["dead"]
+	speed = data["speed"]
 	combat_data = CombatData.new()
 	var cd : Dictionary = data["combat_data"]
 	combat_data.to_load(cd)

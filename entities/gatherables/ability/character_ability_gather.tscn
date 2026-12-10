@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://ciyam31ne1pcj"]
+
+[ext_resource type="Script" uid="uid://dq3xutbor3lrd" path="res://entities/gatherables/ability/character_ability_gatherable.gd" id="1_m41r6"]
+[ext_resource type="Script" uid="uid://bl3lfafugbxgy" path="res://data/combat_data.gd" id="2_1rej6"]
+[ext_resource type="Script" uid="uid://b3pt7xv51fmta" path="res://data/gatherable_data.gd" id="2_3gfoj"]
+[ext_resource type="Script" uid="uid://2rj5pw1gbobx" path="res://data/character_data.gd" id="3_q88qw"]
+[ext_resource type="Script" uid="uid://ip3l1hra3tbi" path="res://components/save_component.gd" id="5_wlais"]
+[ext_resource type="Script" uid="uid://b2gtdh4r63mlm" path="res://components/tween_component.gd" id="6_1c1cn"]
+
+[sub_resource type="Resource" id="Resource_wlais"]
+script = ExtResource("2_1rej6")
+health = 0
+max_health = 0
+damage = 0
+metadata/_custom_type_script = "uid://bl3lfafugbxgy"
+
+[sub_resource type="Resource" id="Resource_1rej6"]
+resource_local_to_scene = true
+script = ExtResource("3_q88qw")
+total_jumps = 0
+total_bursts = 0
+total_shields = 0
+burst_time = 0.0
+shield_time = 0.0
+speed = 0.0
+combat_data = SubResource("Resource_wlais")
+metadata/_custom_type_script = "uid://2rj5pw1gbobx"
+
+[sub_resource type="Resource" id="Resource_q88qw"]
+resource_local_to_scene = true
+script = ExtResource("2_3gfoj")
+gatherable_name = "character_ability"
+metadata/_custom_type_script = "uid://b3pt7xv51fmta"
+
+[sub_resource type="BoxMesh" id="BoxMesh_7sl6o"]
+size = Vector3(1, 0.2, 0.5)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1c1cn"]
+custom_solver_bias = 1.0
+radius = 1.0
+
+[node name="CharacterAbilityGather" type="Marker3D" unique_id=449162792]
+script = ExtResource("1_m41r6")
+character_data = SubResource("Resource_1rej6")
+gatherable_data = SubResource("Resource_q88qw")
+
+[node name="ability" type="Node3D" parent="." unique_id=193825895]
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="ability" unique_id=76784034]
+mesh = SubResource("BoxMesh_7sl6o")
+
+[node name="Area3D" type="Area3D" parent="ability" unique_id=2106914810]
+collision_layer = 8
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ability/Area3D" unique_id=693556031]
+shape = SubResource("SphereShape3D_1c1cn")
+
+[node name="SaveComponent" type="Node" parent="." unique_id=633318971 node_paths=PackedStringArray("node_to_save")]
+script = ExtResource("5_wlais")
+node_to_save = NodePath("..")
+metadata/_custom_type_script = "uid://ip3l1hra3tbi"
+
+[node name="TweenComponent" type="Node" parent="." unique_id=1430592474 node_paths=PackedStringArray("node")]
+script = ExtResource("6_1c1cn")
+node = NodePath("../ability")
+position_tween_dist = 0.2
+position_tween_len = 1.3
+metadata/_custom_type_script = "uid://b2gtdh4r63mlm"
+
+[connection signal="body_entered" from="ability/Area3D" to="." method="_on_body_entered"]

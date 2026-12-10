@@ -53,7 +53,8 @@ func _physics_process(delta : float) -> void:
 	if input_bucket.should_drag || dragging:
 		horizontal_velocity = horizontal_velocity.move_toward(Vector3.ZERO, drag * delta)
 	else:
-		horizontal_velocity = horizontal_velocity.move_toward(dir * max_speed, acceleration * delta)
+		var s : float = clamp(body_to_move.character_data.speed, 0.0, max_speed)
+		horizontal_velocity = horizontal_velocity.move_toward(dir * s, acceleration * delta)
 		if !rotation_locked:
 			face_dir(-dir, delta)
 
@@ -73,8 +74,7 @@ func face_dir(dir : Vector3, delta : float) -> void:
 	from.rotation.y = lerp_angle(from.rotation.y, target_angle, rotation_speed * delta)
 
 func face_dir_immediate(dir : Vector3) -> void:
-	var from : Node3D = body_to_move.model_provider_component
-	from.global_basis 
+	body_to_move.model_provider_component.basis = Basis.looking_at(dir, Vector3.UP)
 
 func set_location(loc : Vector3) -> void:
 	body_to_move.global_transform.origin = loc
