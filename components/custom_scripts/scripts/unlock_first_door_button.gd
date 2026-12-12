@@ -16,6 +16,7 @@ func execute() -> void:
 	for node : Node in nodes:
 		if node is not WorldButton:
 			continue
+
 		var button : WorldButton = node
 		if button.save_id == BUTTON_SAVE_ID:
 			button.locked = false

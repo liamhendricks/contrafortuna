@@ -485,5 +485,5 @@
 {
 "classname" "CustomScript"
 "origin" "0 592 16"
-"script_name" "unlock_first_door"
+"script_name" "unlock_first_door_button"
 }
