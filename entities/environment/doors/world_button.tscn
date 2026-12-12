@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://cjr8kovguy5bg"]
+
+[ext_resource type="Script" uid="uid://cl3rmswqwila" path="res://entities/environment/doors/world_button.gd" id="1_pi6tn"]
+[ext_resource type="Script" uid="uid://ip3l1hra3tbi" path="res://components/save_component.gd" id="2_qmyx1"]
+[ext_resource type="Script" uid="uid://dfwvf7b0ywag6" path="res://entities/environment/doors/interactable_area.gd" id="3_8w5h5"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_qmyx1"]
+radius = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_qmyx1"]
+size = Vector3(0.5, 0.5, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8w5h5"]
+
+[node name="WorldButton" type="Marker3D" unique_id=927919933 groups=["buttons"]]
+script = ExtResource("1_pi6tn")
+locked = null
+activated = null
+
+[node name="SaveComponent" type="Node" parent="." unique_id=173459040 node_paths=PackedStringArray("node_to_save")]
+script = ExtResource("2_qmyx1")
+node_to_save = NodePath("..")
+metadata/_custom_type_script = "uid://ip3l1hra3tbi"
+
+[node name="InteractableArea" type="Area3D" parent="." unique_id=1682124563 node_paths=PackedStringArray("button")]
+collision_layer = 8
+collision_mask = 8
+monitoring = false
+script = ExtResource("3_8w5h5")
+button = NodePath("..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractableArea" unique_id=284663590]
+shape = SubResource("SphereShape3D_qmyx1")
+
+[node name="switch" type="Node3D" parent="." unique_id=504149205]
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="switch" unique_id=1112881838]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0.3)
+mesh = SubResource("BoxMesh_qmyx1")
+
+[node name="CSGMesh3D2" type="CSGMesh3D" parent="switch" unique_id=1174916836]
+transform = Transform3D(1, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0)
+mesh = SubResource("BoxMesh_8w5h5")
+
+[node name="Debounce" type="Timer" parent="." unique_id=383516498]
+one_shot = true

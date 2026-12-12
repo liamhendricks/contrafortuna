@@ -37,6 +37,8 @@ metadata/_custom_type_script = "uid://ip3l1hra3tbi"
 script = ExtResource("5_73a3v")
 node = NodePath("../token")
 position_tween_dist = 0.2
+relative = true
+bounce = true
 metadata/_custom_type_script = "uid://b2gtdh4r63mlm"
 
 [connection signal="body_entered" from="token/Area3D" to="." method="_on_body_entered"]

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://ced60wyekyh6n"]
+
+[ext_resource type="Script" uid="uid://b23anxp361rnv" path="res://entities/environment/doors/door.gd" id="1_nsbjb"]
+
+[node name="Door" type="AnimatableBody3D" unique_id=1742748743]
+script = ExtResource("1_nsbjb")
+door_id = null
+open_time = null
+can_close = null

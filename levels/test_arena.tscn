@@ -8,7 +8,7 @@
 [ext_resource type="Material" uid="uid://dm1aec6s418sa" path="res://assets/environment/test/texture_01_green.tres" id="6_01c6v"]
 [ext_resource type="Material" uid="uid://bfrewdntjwnyj" path="res://assets/environment/test/texture_01_orange.tres" id="7_bmym3"]
 [ext_resource type="Material" uid="uid://by0f1jsyn3asa" path="res://assets/environment/test/texture_01_red.tres" id="7_j81kv"]
-[ext_resource type="PackedScene" uid="uid://dfw57i5xwx1bd" path="res://entities/environment/portal.tscn" id="10_oauba"]
+[ext_resource type="PackedScene" uid="uid://dfw57i5xwx1bd" path="res://entities/environment/portal/portal.tscn" id="10_oauba"]
 [ext_resource type="PackedScene" uid="uid://de5f58bxndp8r" path="res://entities/gatherables/token/token.tscn" id="10_pmjgx"]
 [ext_resource type="Script" uid="uid://b3pt7xv51fmta" path="res://data/gatherable_data.gd" id="11_pmjgx"]
 [ext_resource type="Script" uid="uid://drl7wkxqtdchc" path="res://components/falling_death_component.gd" id="12_alubn"]

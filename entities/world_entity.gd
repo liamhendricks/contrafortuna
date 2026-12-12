@@ -5,6 +5,9 @@ class_name WorldEntity
 @export var save_id : String = ""
 @export var enabled : bool = true
 
+func post_load() -> void:
+	pass
+
 func _func_godot_apply_properties(properties : Dictionary) -> void:
 	for k : String in properties.keys():
 		set(k, properties.get(k))

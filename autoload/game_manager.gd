@@ -2,6 +2,8 @@ extends Node
 
 const PLAYER_SCENE : String = "res://entities/player/player.tscn"
 const SAVE_GROUP : String = "to_save"
+const DOOR_GROUP : String = "doors"
+const CUSTOM_SCRIPT_GROUP : String = "custom_script"
 
 var save_game : SaveGame = SaveGame.new()
 var current_level : Level
@@ -63,6 +65,9 @@ func _on_character_death(character : Character) -> void:
 		#game over
 		print("DEAD")
 		pass
+
+func get_nodes_in_group(group_name : String) -> Array[Node]:
+	return get_tree().get_nodes_in_group(group_name)
 
 func v_to_dict(v : Vector3) -> Dictionary:
 	return {

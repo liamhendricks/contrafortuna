@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dfw57i5xwx1bd"]
 
-[ext_resource type="Script" uid="uid://6vovtcb87m8s" path="res://entities/environment/portal.gd" id="1_40rfw"]
+[ext_resource type="Script" uid="uid://6vovtcb87m8s" path="res://entities/environment/portal/portal.gd" id="1_40rfw"]
 [ext_resource type="Script" uid="uid://ip3l1hra3tbi" path="res://components/save_component.gd" id="2_0bx51"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0bx51"]

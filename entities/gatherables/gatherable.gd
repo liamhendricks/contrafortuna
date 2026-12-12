@@ -10,5 +10,8 @@ func _func_godot_apply_properties(properties : Dictionary) -> void:
 
 func _on_body_entered(_body : Node3D) -> void:
 	enabled = false
-	SignalBus.gatherable_collected.emit(gatherable_data)
+	SignalBus.gatherable_collected.emit(self)
 	queue_free()
+
+func get_log_info() -> String:
+	return "Gatherable name = %s, save_id = %s" % [gatherable_data.gatherable_name, save_id]

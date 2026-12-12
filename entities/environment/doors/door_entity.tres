@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDSolidClass" format=3 uid="uid://ctgmym1ollg8o"]
+
+[ext_resource type="Script" uid="uid://5cow84q03m6a" path="res://addons/func_godot/src/fgd/func_godot_fgd_solid_class.gd" id="1_37imh"]
+[ext_resource type="Script" uid="uid://b23anxp361rnv" path="res://entities/environment/doors/door.gd" id="2_dsf58"]
+
+[resource]
+script = ExtResource("1_37imh")
+collision_layer = 9
+collision_mask = 9
+script_class = ExtResource("2_dsf58")
+classname = "Door"
+class_properties = Dictionary[String, Variant]({
+"can_close": false,
+"door_id": "",
+"locked": false,
+"open": false,
+"open_dir": Vector3i(0, 1, 0),
+"open_time": 1.0
+})
+node_class = "Door"
+metadata/_custom_type_script = "uid://5cow84q03m6a"

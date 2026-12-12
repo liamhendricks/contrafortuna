@@ -7,8 +7,8 @@ func _ready() -> void:
 	SignalBus.gatherable_collected.connect(_on_gatherable_collected)
 	SignalBus.ability_collected.connect(_on_ability_collected)
 
-func _on_gatherable_collected(data : GatherableData) -> void:
-	character.character_data.add_gatherable_value(data)
+func _on_gatherable_collected(gatherable : Gatherable) -> void:
+	character.character_data.add_gatherable_value(gatherable.gatherable_data)
 
 func _on_ability_collected(data : CharacterData) -> void:
 	character.character_data.add_ability_value(data)

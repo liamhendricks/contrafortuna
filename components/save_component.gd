@@ -59,7 +59,13 @@ func to_load(data : Dictionary) -> void:
 		else:
 			node_to_save.set(n, data[n])
 
+	if node_to_save.has_method("post_load"):
+		node_to_save.call("post_load")
+
 func _on_save_node_exited() -> void:
+	if Engine.is_editor_hint():
+		return
+
 	if !GameManager.current_level.is_inside_tree():
 		return
 
