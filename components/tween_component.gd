@@ -10,6 +10,8 @@ class_name TweenComponent
 @export var bounce : bool = false
 
 func _ready() -> void:
+	await get_tree().create_timer(GameManager.rng.randf_range(0.0, 1.0)).timeout
+
 	var tween : Tween = create_tween()
 	if relative:
 		tween.tween_property(node, prop, position_tween_dist, position_tween_len).as_relative()

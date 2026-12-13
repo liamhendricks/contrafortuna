@@ -4,6 +4,3 @@
 
 [node name="Door" type="AnimatableBody3D" unique_id=1742748743]
 script = ExtResource("1_nsbjb")
-door_id = null
-open_time = null
-can_close = null

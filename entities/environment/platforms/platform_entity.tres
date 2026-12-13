@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDSolidClass" format=3 uid="uid://byr1soc2gi8rl"]
+
+[ext_resource type="Script" uid="uid://5cow84q03m6a" path="res://addons/func_godot/src/fgd/func_godot_fgd_solid_class.gd" id="1_idspb"]
+[ext_resource type="Script" uid="uid://btvysrc6aejv1" path="res://entities/environment/platforms/platform.gd" id="2_6owi5"]
+
+[resource]
+script = ExtResource("1_idspb")
+script_class = ExtResource("2_6owi5")
+classname = "Platform"
+class_properties = Dictionary[String, Variant]({
+"bounce": 0.2,
+"bounce_time": 1.0,
+"moving": true
+})
+auto_apply_to_matching_node_properties = true
+node_class = "Platform"
+metadata/_custom_type_script = "uid://5cow84q03m6a"

@@ -8,6 +8,7 @@ const CUSTOM_SCRIPT_GROUP : String = "custom_script"
 var save_game : SaveGame = SaveGame.new()
 var current_level : Level
 var player : Character
+var rng : RandomNumberGenerator
 
 var level_map : Dictionary[String, String] = {
 	"test_arena": "res://levels/test_arena.tscn",
@@ -16,6 +17,8 @@ var level_map : Dictionary[String, String] = {
 
 func _ready() -> void:
 	SignalBus.character_died.connect(_on_character_death)
+	rng = RandomNumberGenerator.new()
+	rng.seed = randi_range(100000000000, 999999999999)
 
 func write_save_game() -> void:
 	save_game.save_game()

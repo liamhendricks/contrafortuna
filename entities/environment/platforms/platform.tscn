@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://2j1d0gewb1p2"]
+
+[ext_resource type="Script" uid="uid://btvysrc6aejv1" path="res://entities/environment/platforms/platform.gd" id="1_m7pjx"]
+
+[node name="Platform" type="AnimatableBody3D" unique_id=1380924630]
+script = ExtResource("1_m7pjx")
