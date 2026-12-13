@@ -34,7 +34,7 @@ func physics_process(_delta : float) -> void:
 			return
 
 	if character.is_on_floor():
-		machine.transition("idle")
+		machine.transition("idle", {"land": true})
 		return
 	else:
 		if character.shield_timer.is_stopped():

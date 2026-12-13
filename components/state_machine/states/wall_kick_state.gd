@@ -27,6 +27,7 @@ func exit() -> void:
 	character.movement_component.rotation_lock(false)
 
 func process(delta : float) -> void:
+	super(delta)
 	rotation_lock_timer -= delta
 
 func physics_process(delta : float) -> void:

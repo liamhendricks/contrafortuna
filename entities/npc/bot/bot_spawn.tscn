@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bnn6pdmxwp2ci"]
+
+[ext_resource type="Script" uid="uid://jvv82ijondrc" path="res://entities/npc/npc_spawn.gd" id="1_nu4l3"]
+[ext_resource type="Script" uid="uid://cjso0mkrjq1x" path="res://entities/character.gd" id="2_h3upv"]
+[ext_resource type="Script" uid="uid://bl3lfafugbxgy" path="res://data/combat_data.gd" id="3_h7e3f"]
+[ext_resource type="Script" uid="uid://b3pt7xv51fmta" path="res://data/gatherable_data.gd" id="4_fh6j6"]
+[ext_resource type="Script" uid="uid://2rj5pw1gbobx" path="res://data/character_data.gd" id="5_4tyrv"]
+[ext_resource type="Script" uid="uid://pawa04scojb4" path="res://components/combat_component.gd" id="6_ptvty"]
+[ext_resource type="Script" uid="uid://dkd1wr1g6ah3d" path="res://components/state_machine/state_machine.gd" id="7_h7e3f"]
+
+[sub_resource type="Resource" id="Resource_jsevs"]
+script = ExtResource("3_h7e3f")
+metadata/_custom_type_script = "uid://bl3lfafugbxgy"
+
+[sub_resource type="Resource" id="Resource_hmcd5"]
+script = ExtResource("5_4tyrv")
+total_jumps = 0
+total_bursts = 0
+burst_time = 0.0
+speed = 5.0
+combat_data = SubResource("Resource_jsevs")
+metadata/_custom_type_script = "uid://2rj5pw1gbobx"
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_h7e3f"]
+
+[node name="BotSpawn" type="Marker3D" unique_id=1498403197]
+script = ExtResource("1_nu4l3")
+
+[node name="Character" type="CharacterBody3D" parent="." unique_id=1467361133]
+script = ExtResource("2_h3upv")
+character_data = SubResource("Resource_hmcd5")
+metadata/_custom_type_script = "uid://cjso0mkrjq1x"
+
+[node name="CombatComponent" type="Node" parent="Character" unique_id=1586423023 node_paths=PackedStringArray("character")]
+script = ExtResource("6_ptvty")
+character = NodePath("..")
+metadata/_custom_type_script = "uid://pawa04scojb4"
+
+[node name="StateMachine" type="Node" parent="Character" unique_id=1965357236 node_paths=PackedStringArray("character")]
+script = ExtResource("7_h7e3f")
+character = NodePath("..")
+metadata/_custom_type_script = "uid://dkd1wr1g6ah3d"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Character" unique_id=555957388]
+shape = SubResource("CapsuleShape3D_h7e3f")

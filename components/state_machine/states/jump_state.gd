@@ -2,7 +2,7 @@ extends MoveState
 class_name JumpState
 
 @export var jump_height : float = 5.0
-@export var min_velocity_to_rejump : float = 2.
+@export var min_velocity_to_rejump : float = 2.0
 @export var min_rejump_time : float = 0.2
 @export var max_velocity_to_fall : float = -1.0
 
@@ -10,7 +10,12 @@ var min_rejump_timer : float = 0.0
 
 func enter(data : Dictionary = {}) -> void:
 	super(data)
-	character.movement_component.jump(jump_height)
+	var jump_height_final : float = jump_height
+	if "height_mult" in data:
+		var height_mult : float = data["height_mult"]
+		jump_height_final *= height_mult
+
+	character.movement_component.jump(jump_height_final)
 	character.character_data.active_jump += 1
 	character.character_data.active_slide = true
 	min_rejump_timer = min_rejump_time
@@ -21,6 +26,9 @@ func process(delta : float) -> void:
 	min_rejump_timer -= delta
 
 func physics_process(_delta : float) -> void:
+	if  min_rejump_timer > 0.0:
+		return
+
 	var ib : InputBucket = state_controller.get_input_bucket()
 	var colliding : bool = character.raycast_component.any_top_colliding()
 	if ib.actions.has(InputBucket.MOVES.JUST_BURSTED) && can_burst():
@@ -35,7 +43,7 @@ func physics_process(_delta : float) -> void:
 		machine.transition("hang")
 		return
 
-	if ib.actions.has(InputBucket.MOVES.JUST_JUMPED) && character.velocity.y > min_velocity_to_rejump && min_rejump_timer < 0.0:
+	if ib.actions.has(InputBucket.MOVES.JUST_JUMPED) && character.velocity.y > min_velocity_to_rejump:
 		if colliding:
 			machine.transition("wall_kick")
 			return

@@ -6,6 +6,7 @@ class_name WallSlideState
 
 var wall_slide_timer : float = 0.0
 var wall_point : Vector3 = Vector3.ZERO
+var blend_dot : float = 0.0
 
 func enter(data : Dictionary = {}) -> void:
 	super(data)
@@ -13,8 +14,8 @@ func enter(data : Dictionary = {}) -> void:
 	character.character_data.active_slide = false
 	set_anim("position/transition_request", "wall")
 	wall_point = character.raycast_component.get_top_collision_point()
-	var dot : float = _calculate_slide_dot()
-	set_anim("wall_slide/blend_position", dot)
+	blend_dot = _calculate_slide_dot()
+	set_anim("wall_slide/blend_position", lerp(0.0, blend_dot, ANIM_BLEND_WEIGHT))
 
 func physics_process(delta : float) -> void:
 	wall_slide_timer -= delta
@@ -28,7 +29,7 @@ func physics_process(delta : float) -> void:
 			return
 
 	if character.is_on_floor():
-		machine.transition("idle")
+		machine.transition("idle", {"land": true})
 		return
 
 	if !colliding || wall_slide_timer < 0.0:
@@ -44,7 +45,7 @@ func _calculate_slide_dot() -> float:
 	return fw.cross(diff).dot(Vector3.UP)
 
 func _handle_slide_dir() -> void:
-	var dot : float = _calculate_slide_dot()
+	blend_dot = _calculate_slide_dot()
 	var val : float = get_anim("wall_slide/blend_position")
-	var blend : float = lerp(val, dot, ANIM_BLEND_WEIGHT)
+	var blend : float = lerp(val, blend_dot, ANIM_BLEND_WEIGHT)
 	set_anim("wall_slide/blend_position", blend)
