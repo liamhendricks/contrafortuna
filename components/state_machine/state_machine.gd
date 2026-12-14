@@ -53,3 +53,6 @@ func _input(event : InputEvent) -> void:
 		return
 
 	_current_state.input(event)
+
+func _handle_outside_transition(to : String, data : Dictionary) -> void:
+	pass

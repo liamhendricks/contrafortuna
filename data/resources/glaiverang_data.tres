@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://b8q12m5ln2y8b"]
+
+[ext_resource type="Script" uid="uid://mjwedv06p28f" path="res://data/equipment_data.gd" id="1_fb25y"]
+
+[resource]
+script = ExtResource("1_fb25y")
+equipment_name = "glaiverang"
+equipment_scene_path = "res://entities/weapons/glaiverang.tscn"
+metadata/_custom_type_script = "uid://mjwedv06p28f"

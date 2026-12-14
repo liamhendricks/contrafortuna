@@ -34,6 +34,12 @@ func physics_process(_delta : float) -> void:
 		machine.transition("burst")
 		return
 
+	if abs(character.velocity.length()) > character.movement_component.max_speed / 4.0:
+		var angle : float = rad_to_deg(ib.move_direction.angle_to(character.velocity.normalized()))
+		if angle > 90.0:
+			machine.transition("brake")
+			return
+
 	if !ib.actions.has(InputBucket.MOVES.MOVING):
 		machine.transition("idle")
 		return

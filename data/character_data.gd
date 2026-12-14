@@ -12,6 +12,8 @@ class_name CharacterData
 @export var position : Vector3 = Vector3.ZERO
 @export var combat_data : CombatData
 @export var gatherable_data : Dictionary[String, GatherableData]
+@export var available_equipment : Dictionary[String, EquipmentData]
+@export var equipped_weapon : String
 
 var character : Character
 var active_jump : int = 0
@@ -57,6 +59,10 @@ func add_ability_value(data : CharacterData) -> void:
 	total_shields += data.total_shields
 	speed += data.speed
 
+func add_equipment_value(data : EquipmentData) -> void:
+	if data.equipment_name not in available_equipment:
+		available_equipment[data.equipment_name] = data
+
 func to_save() -> Dictionary:
 	if character != null:
 		position = character.global_position
@@ -66,7 +72,12 @@ func to_save() -> Dictionary:
 		var d : GatherableData = gatherable_data[k]
 		gdata[k] = d.to_save()
 
-	return {
+	var edata : Dictionary = {}
+	for k : String in available_equipment.keys():
+		var e : EquipmentData = available_equipment[k]
+		edata[k] = e.to_save()
+
+	var data : Dictionary = {
 		"total_jumps": total_jumps,
 		"total_bursts": total_bursts,
 		"burst_time": burst_time,
@@ -75,10 +86,15 @@ func to_save() -> Dictionary:
 		"position": GameManager.v_to_dict(position),
 		"combat_data": combat_data.to_save(),
 		"gatherable_data": gdata,
+		"available_equipment": edata,
 		"speed": speed,
+		"equipped_weapon": equipped_weapon,
 	}
 
+	return data
+
 func to_load(data : Dictionary) -> void:
+	equipped_weapon = data["equipped_weapon"]
 	total_jumps = data["total_jumps"]
 	total_bursts = data["total_bursts"]
 	burst_time = data["burst_time"]
@@ -97,3 +113,9 @@ func to_load(data : Dictionary) -> void:
 		var d : Dictionary = data["gatherable_data"][k]
 		gd.to_load(d)
 		gatherable_data[k] = gd
+
+	for k : String in data["available_equipment"]:
+		var ed : EquipmentData = EquipmentData.new()
+		var d : Dictionary = data["available_equipment"][k]
+		ed.to_load(d)
+		available_equipment[k] = ed

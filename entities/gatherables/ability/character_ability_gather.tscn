@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dq3xutbor3lrd" path="res://entities/gatherables/ability/character_ability_gatherable.gd" id="1_m41r6"]
 [ext_resource type="Script" uid="uid://bl3lfafugbxgy" path="res://data/combat_data.gd" id="2_1rej6"]
 [ext_resource type="Script" uid="uid://b3pt7xv51fmta" path="res://data/gatherable_data.gd" id="2_3gfoj"]
+[ext_resource type="Script" uid="uid://mjwedv06p28f" path="res://data/equipment_data.gd" id="2_7sl6o"]
 [ext_resource type="Script" uid="uid://2rj5pw1gbobx" path="res://data/character_data.gd" id="3_q88qw"]
 [ext_resource type="Script" uid="uid://ip3l1hra3tbi" path="res://components/save_component.gd" id="5_wlais"]
 [ext_resource type="Script" uid="uid://b2gtdh4r63mlm" path="res://components/tween_component.gd" id="6_1c1cn"]

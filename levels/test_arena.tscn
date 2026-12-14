@@ -238,7 +238,7 @@ points = PackedVector3Array(108, 32, -64, 108, 20, -64, 104, 32, -64, 104, 20, -
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_2lcm3"]
 points = PackedVector3Array(108, 30.999998, -24, 103.99999, 30.999998, -24, 108, 20, -24, 104, 20, -24, 108, 32, -25, 103.99999, 32, -25, 108, 32, -28, 108, 20, -28, 104, 32, -28, 104, 20, -28)
 
-[sub_resource type="Resource" id="Resource_sip6v"]
+[sub_resource type="Resource" id="Resource_alubn"]
 resource_local_to_scene = true
 script = ExtResource("11_pmjgx")
 value = 3
@@ -451,7 +451,7 @@ save_id = "WorldEntity_-47_74_-138"
 
 [node name="entity_5_Token" parent="FuncGodotMap" unique_id=1273471351 instance=ExtResource("10_pmjgx")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 8.5, 2.5, -6.5)
-gatherable_data = SubResource("Resource_sip6v")
+gatherable_data = SubResource("Resource_alubn")
 save_id = "WorldEntity_8_2_-6"
 
 [node name="labels" type="Node3D" parent="." unique_id=525647264]

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://dchqs6mrrk0dm"]
+
+[ext_resource type="Script" uid="uid://mjwedv06p28f" path="res://data/equipment_data.gd" id="1_2xjvs"]
+[ext_resource type="Script" uid="uid://bl3lfafugbxgy" path="res://data/combat_data.gd" id="2_467ti"]
+[ext_resource type="Script" uid="uid://b3pt7xv51fmta" path="res://data/gatherable_data.gd" id="3_wkwyq"]
+[ext_resource type="Script" uid="uid://2rj5pw1gbobx" path="res://data/character_data.gd" id="4_ydo47"]
+
+[sub_resource type="Resource" id="Resource_6kc5q"]
+script = ExtResource("2_467ti")
+health = 3
+metadata/_custom_type_script = "uid://bl3lfafugbxgy"
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("4_ydo47")
+total_jumps = 1
+burst_time = 0.5
+cname = "player"
+combat_data = SubResource("Resource_6kc5q")
+metadata/_custom_type_script = "uid://2rj5pw1gbobx"

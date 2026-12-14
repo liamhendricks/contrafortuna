@@ -31,7 +31,7 @@ func load_save_game(save_name : String, level_key : String) -> void:
 	save_game.load_game()
 	save_game.current_level_key = level_key
 	if save_game.save_name == "quicksave" && save_game.version == 0:
-		save_game.player_data = load("res://data/resources/player_character_data.tres")
+		save_game.player_data = load("res://data/resources/player_full_character_data.tres")
 
 	_load_current_level()
 

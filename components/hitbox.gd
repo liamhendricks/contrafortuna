@@ -42,3 +42,4 @@ func _physics_process(_delta : float) -> void:
 
 func handle_collision(hb : Hurtbox) -> void:
 	hit_targets[hb.get_rid().get_id()] = true
+	hb.handle_collision(self)

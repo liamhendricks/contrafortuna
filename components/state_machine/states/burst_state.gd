@@ -10,6 +10,7 @@ func enter(data : Dictionary = {}) -> void:
 	super(data)
 	character.movement_component.burst(-character.model_provider_component.basis.z, burst_power)
 	min_burst_timer = min_burst_time
+	#character.model_provider_component.tween_model_flip_rotation(1, 0.4, "z")
 	character.character_data.start_burst_timer()
 	character.character_data.active_burst += 1
 	set_anim("position/transition_request", "air")

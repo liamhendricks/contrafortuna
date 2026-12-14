@@ -12,13 +12,17 @@ func enter(data : Dictionary = {}) -> void:
 	var ib : InputBucket = state_controller.get_input_bucket()
 	ib.jump_intensity = InputBucket.BASE_INTENSITY
 	character.character_data.active_slide = true
+	character.movement_component.rotation_lock(true)
 
 	set_anim("fall/blend_position", FALL_B_BLEND)
 	set_anim("position/transition_request", "ground")
-	
+
 	if "land" in data && data["land"] == true:
 		set_anim("idle_land/blend_position", LAND_BLEND)
 		set_anim("walk_blend/blend_amount", IDLE_BLEND)
+
+func exit() -> void:
+	character.movement_component.rotation_lock(false)
 
 func physics_process(_delta : float) -> void:
 	var ib : InputBucket = state_controller.get_input_bucket()

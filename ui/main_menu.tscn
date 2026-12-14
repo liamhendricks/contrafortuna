@@ -51,6 +51,12 @@ size_flags_horizontal = 4
 size_flags_vertical = 6
 text = "TEST"
 
+[node name="Button2" type="Button" parent="MarginContainer/GridContainer/Control/VBoxContainer" unique_id=47723566]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+text = "START"
+
 [node name="Control2" type="Control" parent="MarginContainer/GridContainer" unique_id=1611824763]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -89,3 +95,4 @@ grow_vertical = 2
 mouse_filter = 2
 
 [connection signal="pressed" from="MarginContainer/GridContainer/Control/VBoxContainer/Button" to="." method="_on_test_button_pressed"]
+[connection signal="pressed" from="MarginContainer/GridContainer/Control/VBoxContainer/Button2" to="." method="_on_start_button_pressed"]
