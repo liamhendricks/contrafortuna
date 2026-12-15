@@ -21,6 +21,7 @@ var active_burst : int = 0
 var active_shield : int = 0
 var active_slide : bool = false
 var active_wall_shape : int = -1
+var active_wall_normal : Vector3
 
 func init(_character : Character) -> void:
 	character = _character

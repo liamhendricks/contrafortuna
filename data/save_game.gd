@@ -45,7 +45,7 @@ func save_game() -> void:
 
 	data["save_name"] = save_name
 	data["current_level_key"] = current_level_key
-	data["player_data"] =  player_data.to_save()
+	data["player_data"] = player_data.to_save()
 	version += 1
 	data["version"] = version
 

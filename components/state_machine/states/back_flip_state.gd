@@ -2,9 +2,10 @@ extends JumpState
 class_name BackFlipState
 
 @export var flip_power : float = 1.0
+var burst_dir : Vector3
 
 func enter(data : Dictionary = {}) -> void:
-	var burst_dir : Vector3 = character.model_provider_component.basis.z
+	burst_dir = character.model_provider_component.basis.z
 	if "dir" in data:
 		burst_dir = data["dir"]
 	character.movement_component.burst(burst_dir, flip_power)
@@ -17,3 +18,4 @@ func exit() -> void:
 
 func physics_process(delta : float) -> void:
 	super(delta)
+	character.movement_component.face_dir(burst_dir, delta)

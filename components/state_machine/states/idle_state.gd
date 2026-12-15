@@ -6,6 +6,7 @@ func enter(data : Dictionary = {}) -> void:
 
 	#reset
 	character.character_data.active_wall_shape = -1
+	character.character_data.active_wall_normal = Vector3.ZERO
 	character.character_data.active_jump = 0
 	character.character_data.active_burst = 0
 	character.character_data.active_shield = 0

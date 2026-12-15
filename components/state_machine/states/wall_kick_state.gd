@@ -12,12 +12,20 @@ func enter(data : Dictionary = {}) -> void:
 	if kick_normal == Vector3.ZERO:
 		machine.transition("wall_slide")
 		return
+
 	var shape : int = character.raycast_component.get_top_collision_shape()
 	if character.character_data.active_wall_shape >= 0 && shape == character.character_data.active_wall_shape:
 		machine.transition("wall_slide")
 		return
 
+	if character.character_data.active_wall_normal == kick_normal:
+		machine.transition("wall_slide")
+		return
+
+	print("kick_normal ",kick_normal)
+	print("active_wall_normal ",character.character_data.active_wall_normal)
 	character.character_data.active_wall_shape = shape
+	character.character_data.active_wall_normal = kick_normal
 	character.movement_component.burst(kick_normal, kick_power)
 	character.movement_component.rotation_lock(true)
 	rotation_lock_timer = rotation_lock_time

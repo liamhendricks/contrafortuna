@@ -11,8 +11,7 @@ func enter(data : Dictionary = {}) -> void:
 	super(data)
 	brake_timer = brake_time
 	var ib : InputBucket = state_controller.get_input_bucket()
-	var id : Vector2 = ib.input_direction.normalized()
-	locked_dir = Vector3(id.x, 0.0, id.y)
+	locked_dir = ib.move_direction.normalized()
 	set_anim("walk_blend/blend_amount", STOP_BLEND)
 	character.movement_component.rotation_lock(true)
 
