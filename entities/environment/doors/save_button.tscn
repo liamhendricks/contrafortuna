@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://krrjtaabhi1a"]
+
+[ext_resource type="Script" uid="uid://bwcvc1ini7nf" path="res://entities/environment/doors/save_button.gd" id="1_rf6dh"]
+[ext_resource type="Script" uid="uid://dfwvf7b0ywag6" path="res://entities/environment/doors/interactable_area.gd" id="2_dc0aw"]
+[ext_resource type="PackedScene" uid="uid://d1my0urunafu5" path="res://assets/effect1.glb" id="3_2ctb2"]
+[ext_resource type="PackedScene" uid="uid://bpqjhjskgkva6" path="res://assets/effect2.glb" id="4_6r8l8"]
+[ext_resource type="Script" uid="uid://cpfd0w50ip5fw" path="res://components/tween_vector_component.gd" id="5_vn3u7"]
+[ext_resource type="Script" uid="uid://brm5skumkhsoo" path="res://components/color_change_component.gd" id="6_dc0aw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_te4gb"]
+size = Vector3(1, 3, 1)
+
+[node name="SaveButton" type="Marker3D" unique_id=1234869206]
+script = ExtResource("1_rf6dh")
+
+[node name="InteractableArea" type="Area3D" parent="." unique_id=1952478988 node_paths=PackedStringArray("button")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+collision_layer = 8
+collision_mask = 8
+monitoring = false
+script = ExtResource("2_dc0aw")
+button = NodePath("..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractableArea" unique_id=236353502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_te4gb")
+
+[node name="effect12" parent="." unique_id=1569890412 instance=ExtResource("3_2ctb2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24744326, 0)
+
+[node name="effect22" parent="." unique_id=1114851441 instance=ExtResource("4_6r8l8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08870335, 0)
+
+[node name="TweenVectorComponent" type="Node" parent="." unique_id=2051218213 node_paths=PackedStringArray("node")]
+script = ExtResource("5_vn3u7")
+prop_x = true
+prop_y = true
+prop_z = true
+node = NodePath("../effect12")
+prop_start = 2.0
+prop_end = 1.5
+prop = "scale"
+bounce = true
+metadata/_custom_type_script = "uid://cpfd0w50ip5fw"
+
+[node name="TweenVectorComponent2" type="Node" parent="." unique_id=1909276789 node_paths=PackedStringArray("node")]
+script = ExtResource("5_vn3u7")
+prop_x = true
+prop_y = true
+prop_z = true
+node = NodePath("../effect22")
+prop_start = 2.0
+prop_end = 1.5
+prop = "scale"
+bounce = true
+metadata/_custom_type_script = "uid://cpfd0w50ip5fw"
+
+[node name="TweenVectorComponent3" type="Node" parent="." unique_id=2061487347 node_paths=PackedStringArray("node")]
+script = ExtResource("5_vn3u7")
+prop_y = true
+node = NodePath("../effect12")
+prop_start = 360.0
+prop = "rotation_degrees"
+one_shot = true
+relative = true
+on_ready = false
+metadata/_custom_type_script = "uid://cpfd0w50ip5fw"
+
+[node name="Debounce" type="Timer" parent="." unique_id=195810550]
+one_shot = true
+
+[node name="ColorChangeComponent" type="Node" parent="." unique_id=347767573 node_paths=PackedStringArray("meshes")]
+script = ExtResource("6_dc0aw")
+meshes = [NodePath("../effect12/effect1"), NodePath("../effect22/effect2")]
+color = Color(0.5471175, 0.90307474, 0.9554214, 1)
+loops = 5
+time = 0.5
+
+[editable path="effect12"]
+[editable path="effect22"]

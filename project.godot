@@ -17,10 +17,12 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+UserInterface="*uid://cri4upp3k60e5"
 SignalBus="*uid://5tyosuphly2l"
 LogManager="*uid://bpe2co0x8i2jx"
 GameManager="*uid://dl1auon13nmpc"
 CustomScriptManager="*uid://giwncg13wama"
+MessageManager="*uid://dft8dfg7vjd5e"
 
 [debug]
 
@@ -107,12 +109,11 @@ interact={
 
 [layer_names]
 
-2d_physics/layer_1="environment"
 3d_physics/layer_1="environment"
-2d_physics/layer_2="player"
 3d_physics/layer_2="hitboxes"
 3d_physics/layer_3="player"
 3d_physics/layer_4="interactable"
+3d_physics/layer_5="environment_hitboxes"
 
 [physics]
 

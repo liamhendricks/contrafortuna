@@ -54,5 +54,5 @@ func _input(event : InputEvent) -> void:
 
 	_current_state.input(event)
 
-func _handle_outside_transition(to : String, data : Dictionary) -> void:
+func _handle_outside_transition(_to : String, _data : Dictionary) -> void:
 	pass

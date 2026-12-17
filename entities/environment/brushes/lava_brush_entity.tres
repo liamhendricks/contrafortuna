@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDSolidClass" format=3 uid="uid://cv5bxo58udc4x"]
+
+[ext_resource type="Script" uid="uid://5cow84q03m6a" path="res://addons/func_godot/src/fgd/func_godot_fgd_solid_class.gd" id="1_jgxs8"]
+[ext_resource type="Script" uid="uid://thps3sf6rkca" path="res://entities/environment/brushes/lava.gd" id="2_4hn6f"]
+
+[resource]
+script = ExtResource("1_jgxs8")
+collision_layer = 16
+collision_mask = 16
+script_class = ExtResource("2_4hn6f")
+classname = "Lava"
+node_class = "Lava"
+metadata/_custom_type_script = "uid://5cow84q03m6a"

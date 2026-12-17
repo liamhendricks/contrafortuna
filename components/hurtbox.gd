@@ -14,3 +14,7 @@ func _ready() -> void:
 func handle_collision(hb : Hitbox) -> void:
 	hurtbox_damaged.emit()
 	character.combat_component.calculate_damage(hb.character.character_data.combat_data)
+
+func handle_environment_damage() -> void:
+	hurtbox_damaged.emit()
+	character.combat_component.die()

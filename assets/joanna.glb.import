@@ -22655,6 +22655,28 @@ _subresources={
 "slice_99/start_frame": 0,
 "slices/amount": 0
 }
+},
+"materials": {
+"face": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/face.tres",
+"use_external/path": "uid://c5gpkmnl24y1a"
+},
+"hair": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/hair.tres",
+"use_external/path": "uid://cdpdkclffrv56"
+},
+"owl": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/owl.tres",
+"use_external/path": "uid://dsndkt17osuyx"
+},
+"texture": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/texture.tres",
+"use_external/path": "uid://cy45guierfby7"
+}
 }
 }
 gltf/naming_version=2

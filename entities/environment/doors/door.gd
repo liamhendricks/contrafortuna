@@ -4,7 +4,6 @@ class_name Door
 
 @export var save_id : String = ""
 @export var door_id : String = ""
-@export var locked : bool = false
 @export var open : bool = false
 @export var open_dir : Vector3i = Vector3i.UP
 @export var open_time : float = 1.0

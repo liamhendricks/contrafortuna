@@ -12,7 +12,6 @@ classname = "Door"
 class_properties = Dictionary[String, Variant]({
 "can_close": false,
 "door_id": "",
-"locked": false,
 "open": false,
 "open_dir": Vector3i(0, 1, 0),
 "open_time": 1.0

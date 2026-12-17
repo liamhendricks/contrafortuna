@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDPointClass" format=3 uid="uid://lb2nmg6tt32s"]
+
+[ext_resource type="Script" uid="uid://d1nwwgcrner8b" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_14g0f"]
+[ext_resource type="PackedScene" uid="uid://cut3pytl54n50" path="res://entities/gatherables/key/key.tscn" id="2_fmswv"]
+[ext_resource type="Script" uid="uid://cxsqwtsqd8w33" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class.gd" id="3_n3tps"]
+[ext_resource type="Script" uid="uid://cgyml5qnt1xnn" path="res://entities/gatherables/gatherable.gd" id="4_bc4q4"]
+
+[resource]
+script = ExtResource("3_n3tps")
+scene_file = ExtResource("2_fmswv")
+script_class = ExtResource("4_bc4q4")
+classname = "Key"
+class_properties = Dictionary[String, Variant]({
+"enabled": true,
+"value": 1
+})
+metadata/_custom_type_script = "uid://cxsqwtsqd8w33"

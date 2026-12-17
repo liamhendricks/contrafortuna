@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c5gpkmnl24y1a"]
+
+[ext_resource type="Texture2D" uid="uid://d2hnlvotgvh0f" path="res://assets/joanna_HeadFemaleElf1-2.png" id="1_bs6wj"]
+
+[resource]
+resource_name = "face"
+cull_mode = 2
+albedo_texture = ExtResource("1_bs6wj")

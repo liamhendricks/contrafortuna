@@ -20,6 +20,7 @@ func post_load() -> void:
 func _on_script_executed(success : bool) -> void:
 	executed = success
 	if executed:
+		SignalBus.custom_script_executed.emit(self)
 		enabled = false
 		queue_free()
 

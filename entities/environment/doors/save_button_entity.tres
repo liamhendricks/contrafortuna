@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDPointClass" format=3 uid="uid://dkolt467al8o"]
+
+[ext_resource type="Script" uid="uid://d1nwwgcrner8b" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_eljiw"]
+[ext_resource type="PackedScene" uid="uid://krrjtaabhi1a" path="res://entities/environment/doors/save_button.tscn" id="2_r7twa"]
+[ext_resource type="Script" uid="uid://cxsqwtsqd8w33" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class.gd" id="3_rh5gx"]
+[ext_resource type="Script" uid="uid://bwcvc1ini7nf" path="res://entities/environment/doors/save_button.gd" id="4_77ax8"]
+
+[resource]
+script = ExtResource("3_rh5gx")
+scene_file = ExtResource("2_r7twa")
+script_class = ExtResource("4_77ax8")
+classname = "SaveButton"
+class_properties = Dictionary[String, Variant]({
+"enabled": true
+})
+auto_apply_to_matching_node_properties = true
+metadata/_custom_type_script = "uid://cxsqwtsqd8w33"

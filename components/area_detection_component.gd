@@ -9,6 +9,7 @@ var closest_interaction : InteractableArea
 func _ready() -> void:
 	interactions.clear()
 	area_3D.area_entered.connect(_on_area_entered)
+	area_3D.area_exited.connect(_on_area_exited)
 
 func _on_area_entered(area : Area3D) -> void:
 	if area is not InteractableArea:

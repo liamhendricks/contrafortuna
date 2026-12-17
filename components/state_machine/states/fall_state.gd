@@ -46,7 +46,7 @@ func physics_process(_delta : float) -> void:
 			machine.transition("wall_kick")
 			return
 
-		if character.character_data.can_slide() && min_slide_velocity():
+		if character.character_data.can_slide() && min_slide_velocity() && character.velocity.y < 0.0:
 			machine.transition("wall_slide")
 			return
 	else:

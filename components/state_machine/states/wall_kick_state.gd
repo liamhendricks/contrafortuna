@@ -22,17 +22,17 @@ func enter(data : Dictionary = {}) -> void:
 		machine.transition("wall_slide")
 		return
 
-	print("kick_normal ",kick_normal)
-	print("active_wall_normal ",character.character_data.active_wall_normal)
 	character.character_data.active_wall_shape = shape
 	character.character_data.active_wall_normal = kick_normal
 	character.movement_component.burst(kick_normal, kick_power)
 	character.movement_component.rotation_lock(true)
+	character.movement_component.should_drag(true)
 	rotation_lock_timer = rotation_lock_time
 	super(data)
 
 func exit() -> void:
 	character.movement_component.rotation_lock(false)
+	character.movement_component.should_drag(false)
 
 func process(delta : float) -> void:
 	super(delta)

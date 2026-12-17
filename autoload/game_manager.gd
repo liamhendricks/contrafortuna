@@ -20,8 +20,16 @@ func _ready() -> void:
 	rng = RandomNumberGenerator.new()
 	rng.seed = randi_range(100000000000, 999999999999)
 
+func pause_game(pause : bool) -> void:
+	get_tree().paused = pause
+	if pause:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	else:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
 func write_save_game() -> void:
 	save_game.save_game()
+	SignalBus.game_saved.emit()
 
 func load_save_game(save_name : String, level_key : String) -> void:
 	if level_key not in level_map:

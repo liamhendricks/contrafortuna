@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dl08ieu26ed54"]
+
+[ext_resource type="Script" uid="uid://thps3sf6rkca" path="res://entities/environment/brushes/lava.gd" id="1_j35wd"]
+
+[node name="Lava" type="Area3D" unique_id=1234488014]
+collision_layer = 16
+collision_mask = 16
+monitorable = false
+script = ExtResource("1_j35wd")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

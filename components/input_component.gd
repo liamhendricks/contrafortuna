@@ -2,6 +2,7 @@ class_name InputComponent extends Node
 
 @export var camera_component : CameraComponent
 @export var area_detection_component : AreaDetectionComponent
+@export var character : Character
 
 var bucket : InputBucket
 
@@ -21,7 +22,7 @@ func _unhandled_input(_event : InputEvent) -> void:
 		return
 	if Input.is_action_just_pressed("interact"):
 		if area_detection_component.closest_interaction != null:
-			area_detection_component.closest_interaction.button.toggle()
+			area_detection_component.closest_interaction.button.toggle(character.character_data)
 		return
 
 func _physics_process(_delta: float) -> void:
