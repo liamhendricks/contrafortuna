@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dkqogtlecpwm3"]
+
+[ext_resource type="Texture2D" uid="uid://tkaeymsiwo3l" path="res://assets/environment/phase.png" id="1_inx51"]
+
+[resource]
+transparency = 1
+blend_mode = 1
+albedo_texture = ExtResource("1_inx51")
+metallic_specular = 0.0
+texture_filter = 2

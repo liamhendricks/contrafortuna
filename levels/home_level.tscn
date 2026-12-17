@@ -360,7 +360,7 @@ max_health = 0
 damage = 0
 metadata/_custom_type_script = "uid://bl3lfafugbxgy"
 
-[sub_resource type="Resource" id="Resource_ca57s"]
+[sub_resource type="Resource" id="Resource_66jf6"]
 resource_local_to_scene = true
 script = ExtResource("9_wxsmv")
 total_jumps = 0
@@ -372,31 +372,31 @@ speed = 7.0
 combat_data = SubResource("Resource_wlais")
 metadata/_custom_type_script = "uid://2rj5pw1gbobx"
 
-[sub_resource type="Resource" id="Resource_by0f0"]
+[sub_resource type="Resource" id="Resource_72q2c"]
 resource_local_to_scene = true
 script = ExtResource("8_v1ieb")
 gatherable_name = "character_ability"
 metadata/_custom_type_script = "uid://b3pt7xv51fmta"
 
-[sub_resource type="Resource" id="Resource_qbv0p"]
+[sub_resource type="Resource" id="Resource_vwx6v"]
 resource_local_to_scene = true
 script = ExtResource("8_v1ieb")
 gatherable_name = "token"
 metadata/_custom_type_script = "uid://b3pt7xv51fmta"
 
-[sub_resource type="Resource" id="Resource_1m7pk"]
+[sub_resource type="Resource" id="Resource_4y1a3"]
 resource_local_to_scene = true
 script = ExtResource("8_v1ieb")
 gatherable_name = "token"
 metadata/_custom_type_script = "uid://b3pt7xv51fmta"
 
-[sub_resource type="Resource" id="Resource_jebuu"]
+[sub_resource type="Resource" id="Resource_8e574"]
 resource_local_to_scene = true
 script = ExtResource("8_v1ieb")
 gatherable_name = "token"
 metadata/_custom_type_script = "uid://b3pt7xv51fmta"
 
-[sub_resource type="Resource" id="Resource_2184k"]
+[sub_resource type="Resource" id="Resource_i6huf"]
 resource_local_to_scene = true
 script = ExtResource("8_v1ieb")
 gatherable_name = "token"
@@ -483,7 +483,7 @@ _surfaces = [{
 "vertex_data": PackedByteArray("AADgQQAA6kIAAIDAAADgwQAA6kIAAIDAAADgwQAA6sIAAIDAAADgQQAA6sIAAIDAAADgwQAA6sIAAIBAAADgwQAA6sIAAIDAAADgwQAA6kIAAIDAAADgwQAA6kIAAIBAAADgwQAA6sIAAIBAAADgQQAA6sIAAIBAAADgQQAA6sIAAIDAAADgwQAA6sIAAIDAAADgwQAA6kIAAIBAAADgwQAA6kIAAIDAAADgQQAA6kIAAIDAAADgQQAA6kIAAIBAAADgQQAA6kIAAIBAAADgQQAA6kIAAIDAAADgQQAA6sIAAIDAAADgQQAA6sIAAIBAAADgQQAA6sIAAIBAAADgwQAA6sIAAIBAAADgwQAA6kIAAIBAAADgQQAA6kIAAIBA/////wAA/7//////AAD/v/////8AAP+//////wAA/78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//v/9/AAD//////38AAP//////fwAA//////9/AAD//////3////9//7//f////3//v/9/////f/+//3////9//7////9//////////3//////////f/////////9///////9//3////+//3//f////7//f/9/////v/9//3////+/")
 }]
 
-[sub_resource type="Resource" id="Resource_wjth4"]
+[sub_resource type="Resource" id="Resource_4kptj"]
 resource_local_to_scene = true
 script = ExtResource("9_wxsmv")
 total_jumps = 1
@@ -495,7 +495,7 @@ speed = 0.0
 combat_data = SubResource("Resource_wlais")
 metadata/_custom_type_script = "uid://2rj5pw1gbobx"
 
-[sub_resource type="Resource" id="Resource_rv762"]
+[sub_resource type="Resource" id="Resource_nk4oa"]
 resource_local_to_scene = true
 script = ExtResource("8_v1ieb")
 gatherable_name = "character_ability"
@@ -540,19 +540,19 @@ _surfaces = [{
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_6nceo"]
 points = PackedVector3Array(76.5, 2, 30, 76.5, -2, 30, -76.5, 2, 30, -76.5, -2, 30, 76.5, 2, -30, 76.5, -2, -30, -76.5, 2, -30, -76.5, -2, -30)
 
-[sub_resource type="Resource" id="Resource_skr8k"]
+[sub_resource type="Resource" id="Resource_3o1k5"]
 resource_local_to_scene = true
 script = ExtResource("8_v1ieb")
 gatherable_name = "token"
 metadata/_custom_type_script = "uid://b3pt7xv51fmta"
 
-[sub_resource type="Resource" id="Resource_juwdc"]
+[sub_resource type="Resource" id="Resource_tm5sa"]
 resource_local_to_scene = true
 script = ExtResource("8_v1ieb")
 gatherable_name = "token"
 metadata/_custom_type_script = "uid://b3pt7xv51fmta"
 
-[sub_resource type="Resource" id="Resource_imrrj"]
+[sub_resource type="Resource" id="Resource_emrc2"]
 resource_local_to_scene = true
 script = ExtResource("8_v1ieb")
 gatherable_name = "token"
@@ -861,28 +861,28 @@ shape = SubResource("ConvexPolygonShape3D_cgn8t")
 
 [node name="entity_1_Ability" parent="FuncGodotMap" unique_id=449162792 instance=ExtResource("6_2rs62")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3, 1, 0)
-character_data = SubResource("Resource_ca57s")
-gatherable_data = SubResource("Resource_by0f0")
+character_data = SubResource("Resource_66jf6")
+gatherable_data = SubResource("Resource_72q2c")
 save_id = "WorldEntity_-3_1_0"
 
 [node name="entity_2_Token" parent="FuncGodotMap" unique_id=1273471351 instance=ExtResource("10_xqjf2")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 61.5, 3.5, 0.5)
-gatherable_data = SubResource("Resource_qbv0p")
+gatherable_data = SubResource("Resource_vwx6v")
 save_id = "WorldEntity_61_3_0"
 
 [node name="entity_3_Token" parent="FuncGodotMap" unique_id=885743111 instance=ExtResource("10_xqjf2")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 64.5, 3.5, 0.5)
-gatherable_data = SubResource("Resource_1m7pk")
+gatherable_data = SubResource("Resource_4y1a3")
 save_id = "WorldEntity_64_3_0"
 
 [node name="entity_4_Token" parent="FuncGodotMap" unique_id=2064845788 instance=ExtResource("10_xqjf2")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 67.5, 3.5, 0.5)
-gatherable_data = SubResource("Resource_jebuu")
+gatherable_data = SubResource("Resource_8e574")
 save_id = "WorldEntity_67_3_0"
 
 [node name="entity_5_Token" parent="FuncGodotMap" unique_id=247110325 instance=ExtResource("10_xqjf2")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 31.5, 1.5, 0.5)
-gatherable_data = SubResource("Resource_2184k")
+gatherable_data = SubResource("Resource_i6huf")
 save_id = "WorldEntity_31_1_0"
 
 [node name="entity_6_func_detail_illusionary" type="Node3D" parent="FuncGodotMap" unique_id=1999483209]
@@ -933,8 +933,8 @@ mesh = SubResource("ArrayMesh_ryxjr")
 
 [node name="entity_12_Ability" parent="FuncGodotMap" unique_id=953343049 instance=ExtResource("6_2rs62")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 116, 9, -4)
-character_data = SubResource("Resource_wjth4")
-gatherable_data = SubResource("Resource_rv762")
+character_data = SubResource("Resource_4kptj")
+gatherable_data = SubResource("Resource_nk4oa")
 save_id = "WorldEntity_116_9_-4"
 
 [node name="entity_13_Door" type="AnimatableBody3D" parent="FuncGodotMap" unique_id=860785661]
@@ -988,17 +988,17 @@ save_id = "WorldEntity_172_4_34"
 
 [node name="entity_19_Token" parent="FuncGodotMap" unique_id=256247031 instance=ExtResource("10_xqjf2")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 136.5, 13.5, 57.5)
-gatherable_data = SubResource("Resource_skr8k")
+gatherable_data = SubResource("Resource_3o1k5")
 save_id = "WorldEntity_136_13_57"
 
 [node name="entity_20_Token" parent="FuncGodotMap" unique_id=1782901017 instance=ExtResource("10_xqjf2")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 136.5, 13.5, 54.5)
-gatherable_data = SubResource("Resource_juwdc")
+gatherable_data = SubResource("Resource_tm5sa")
 save_id = "WorldEntity_136_13_54"
 
 [node name="entity_21_Token" parent="FuncGodotMap" unique_id=209025553 instance=ExtResource("10_xqjf2")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 136.5, 13.5, 51.5)
-gatherable_data = SubResource("Resource_imrrj")
+gatherable_data = SubResource("Resource_emrc2")
 save_id = "WorldEntity_136_13_51"
 
 [node name="FallingDeathArea" type="Area3D" parent="." unique_id=724996886]

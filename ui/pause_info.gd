@@ -8,7 +8,6 @@ func open_menu(data : Dictionary) -> void:
 		return
 
 	label.text = data["message"]
-	
 	GameManager.pause_game(true)
 
 func _on_button_pressed() -> void:

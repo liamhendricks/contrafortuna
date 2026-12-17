@@ -28,6 +28,7 @@ func enter(data : Dictionary = {}) -> void:
 	character.movement_component.rotation_lock(true)
 	character.movement_component.should_drag(true)
 	rotation_lock_timer = rotation_lock_time
+
 	super(data)
 
 func exit() -> void:

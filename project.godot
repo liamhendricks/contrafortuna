@@ -114,6 +114,9 @@ interact={
 3d_physics/layer_3="player"
 3d_physics/layer_4="interactable"
 3d_physics/layer_5="environment_hitboxes"
+3d_physics/layer_10="phase_red"
+3d_physics/layer_11="phase_green"
+3d_physics/layer_12="phase_blue"
 
 [physics]
 

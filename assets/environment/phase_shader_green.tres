@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dko4a32kagr38"]
+
+[ext_resource type="Shader" uid="uid://d5wyg8ei155h" path="res://assets/environment/phase_shader.gdshader" id="1_klqa0"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_27keb"]
+frequency = 0.0479
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_y48ll"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_27keb")
+seamless = true
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_klqa0")
+shader_parameter/color = Color(0.24763486, 0.71653813, 0.44769633, 1)
+shader_parameter/tex = SubResource("NoiseTexture2D_y48ll")

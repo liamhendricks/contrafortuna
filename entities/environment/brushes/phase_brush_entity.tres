@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDSolidClass" format=3 uid="uid://doab7i0346qcb"]
+
+[ext_resource type="Script" uid="uid://5cow84q03m6a" path="res://addons/func_godot/src/fgd/func_godot_fgd_solid_class.gd" id="1_cuaou"]
+[ext_resource type="Script" uid="uid://bf0fccerksd6v" path="res://entities/environment/brushes/phase_brush.gd" id="2_cuaou"]
+
+[resource]
+script = ExtResource("1_cuaou")
+collision_layer = 0
+collision_mask = 0
+script_class = ExtResource("2_cuaou")
+classname = "Phase"
+node_class = "PhaseBrush"
+metadata/_custom_type_script = "uid://5cow84q03m6a"

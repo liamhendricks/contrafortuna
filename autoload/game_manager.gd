@@ -82,6 +82,37 @@ func _on_character_death(character : Character) -> void:
 func get_nodes_in_group(group_name : String) -> Array[Node]:
 	return get_tree().get_nodes_in_group(group_name)
 
+func set_phase(phase : CharacterData.PHASES, object : PhysicsBody3D) -> void:
+	match(phase):
+		CharacterData.PHASES.NONE:
+			object.set_collision_layer_value(10, true)
+			object.set_collision_layer_value(11, true)
+			object.set_collision_layer_value(12, true)
+			object.set_collision_mask_value(10, true)
+			object.set_collision_mask_value(11, true)
+			object.set_collision_mask_value(12, true)
+		CharacterData.PHASES.RED:
+			object.set_collision_layer_value(10, false)
+			object.set_collision_layer_value(11, true)
+			object.set_collision_layer_value(12, true)
+			object.set_collision_mask_value(10, false)
+			object.set_collision_mask_value(11, true)
+			object.set_collision_mask_value(12, true)
+		CharacterData.PHASES.GREEN:
+			object.set_collision_layer_value(10, true)
+			object.set_collision_layer_value(11, false)
+			object.set_collision_layer_value(12, true)
+			object.set_collision_mask_value(10, true)
+			object.set_collision_mask_value(11, false)
+			object.set_collision_mask_value(12, true)
+		CharacterData.PHASES.BLUE:
+			object.set_collision_layer_value(10, true)
+			object.set_collision_layer_value(11, true)
+			object.set_collision_layer_value(12, false)
+			object.set_collision_mask_value(10, true)
+			object.set_collision_mask_value(11, true)
+			object.set_collision_mask_value(12, false)
+
 func v_to_dict(v : Vector3) -> Dictionary:
 	return {
 		"x": v.x,

@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cdxgabtwrpeaa"]
+
+[ext_resource type="Script" uid="uid://bf0fccerksd6v" path="res://entities/environment/brushes/phase_brush.gd" id="1_p0w18"]
+
+[node name="PhaseBrush" type="StaticBody3D" unique_id=1789517820]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_p0w18")

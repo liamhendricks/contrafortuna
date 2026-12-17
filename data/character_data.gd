@@ -1,6 +1,8 @@
 extends SaveData
 class_name CharacterData
 
+enum PHASES {NONE, RED, GREEN, BLUE}
+
 @export var total_jumps : int = 2
 @export var total_bursts : int = 1
 @export var total_shields : int = 1
@@ -14,6 +16,7 @@ class_name CharacterData
 @export var gatherable_data : Dictionary[String, GatherableData]
 @export var available_equipment : Dictionary[String, EquipmentData]
 @export var equipped_weapon : String
+@export var current_phase : PHASES = PHASES.NONE
 
 var character : Character
 var active_jump : int = 0
@@ -27,6 +30,7 @@ func init(_character : Character) -> void:
 	character = _character
 	character.burst_timer.wait_time = burst_time
 	character.shield_timer.wait_time = shield_time
+	set_phase(current_phase)
 	if position != Vector3.ZERO:
 		character.movement_component.set_location(position)
 
@@ -64,6 +68,10 @@ func add_equipment_value(data : EquipmentData) -> void:
 	if data.equipment_name not in available_equipment:
 		available_equipment[data.equipment_name] = data
 
+func set_phase(phase : PHASES) -> void:
+	current_phase = phase
+	GameManager.set_phase(current_phase, character)
+
 func to_save() -> Dictionary:
 	if character != null:
 		position = character.global_position
@@ -90,6 +98,7 @@ func to_save() -> Dictionary:
 		"available_equipment": edata,
 		"speed": speed,
 		"equipped_weapon": equipped_weapon,
+		"current_phase": current_phase,
 	}
 
 	return data
@@ -99,6 +108,7 @@ func to_load(data : Dictionary) -> void:
 	total_jumps = data["total_jumps"]
 	total_bursts = data["total_bursts"]
 	burst_time = data["burst_time"]
+	current_phase = data["current_phase"]
 	cname = data["cname"]
 	dead = data["dead"]
 	speed = data["speed"]
