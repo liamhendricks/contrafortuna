@@ -19,6 +19,7 @@ func enter(data : Dictionary = {}) -> void:
 	character.character_data.active_jump += 1
 	character.character_data.active_slide = true
 	min_rejump_timer = min_rejump_time
+	character.model_provider_component.jump_particles.restart()
 	set_anim("position/transition_request", "air")
 	set_anim("jump_fall/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 

@@ -21,6 +21,7 @@ func enter(data : Dictionary = {}) -> void:
 	if "land" in data && data["land"] == true:
 		set_anim("idle_land/blend_position", LAND_BLEND)
 		set_anim("walk_blend/blend_amount", IDLE_BLEND)
+		character.model_provider_component.jump_particles.restart()
 
 func exit() -> void:
 	character.movement_component.rotation_lock(false)

@@ -8,7 +8,11 @@ func enter(data : Dictionary = {}) -> void:
 	var ib : InputBucket = state_controller.get_input_bucket()
 	ib.jump_intensity = InputBucket.BASE_INTENSITY
 	character.character_data.active_slide = true
+	character.model_provider_component.run_particles.emitting = true
 	set_anim("position/transition_request", "ground")
+
+func exit() -> void:
+	character.model_provider_component.run_particles.emitting = false
 
 func physics_process(_delta : float) -> void:
 	var ib : InputBucket = state_controller.get_input_bucket()

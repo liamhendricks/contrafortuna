@@ -17,5 +17,12 @@ func exit() -> void:
 	character.movement_component.rotation_lock(false)
 
 func physics_process(delta : float) -> void:
-	super(delta)
 	character.movement_component.face_dir(burst_dir, delta)
+
+	if character.velocity.y < max_velocity_to_fall:
+		machine.transition("fall")
+		return
+
+	if character.is_on_floor():
+		machine.transition("idle", {"land": true})
+		return

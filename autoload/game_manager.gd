@@ -3,6 +3,7 @@ extends Node
 const PLAYER_SCENE : String = "res://entities/player/player.tscn"
 const SAVE_GROUP : String = "to_save"
 const DOOR_GROUP : String = "doors"
+const GENERIC_ENTITY_GROUP : String = "entities"
 const CUSTOM_SCRIPT_GROUP : String = "custom_script"
 
 var save_game : SaveGame = SaveGame.new()

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDSolidClass" format=3 uid="uid://hmximhp3p6w6"]
+
+[ext_resource type="Script" uid="uid://5cow84q03m6a" path="res://addons/func_godot/src/fgd/func_godot_fgd_solid_class.gd" id="1_ixd76"]
+[ext_resource type="Script" uid="uid://25gbx22a2lv4" path="res://entities/environment/platforms/toggle_platform.gd" id="2_ixd76"]
+
+[resource]
+script = ExtResource("1_ixd76")
+script_class = ExtResource("2_ixd76")
+classname = "TogglePlatform"
+class_properties = Dictionary[String, Variant]({
+"move_time": 0.0,
+"move_to": Vector3i(0, 0, 0),
+"toggled": false
+})
+auto_apply_to_matching_node_properties = true
+node_class = "TogglePlatform"
+metadata/_custom_type_script = "uid://5cow84q03m6a"

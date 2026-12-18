@@ -3,13 +3,17 @@
 [ext_resource type="Script" uid="uid://bsvabiksolffd" path="res://components/camera_component.gd" id="1_w06pb"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_w06pb"]
+radius = 0.25
 
 [node name="CameraComponent" type="Node3D" unique_id=1349793780 node_paths=PackedStringArray("camera")]
 script = ExtResource("1_w06pb")
 camera = NodePath("SpringArm3D/Camera3D")
 
 [node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=935423840]
+collision_mask = 5
 shape = SubResource("SphereShape3D_w06pb")
 spring_length = 5.0
+margin = 0.5
 
 [node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=349946022]
+near = 0.1

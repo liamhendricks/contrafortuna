@@ -3,7 +3,6 @@ extends WorldButton
 class_name DoorButton
 
 @export var door_id : String = ""
-@export var activated : bool = false
 @export var locked : bool = false
 
 func toggle(cdata : CharacterData) -> void:

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDPointClass" format=3 uid="uid://uaoxam3v73i"]
+
+[ext_resource type="Script" uid="uid://d1nwwgcrner8b" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_wpxc1"]
+[ext_resource type="PackedScene" uid="uid://qa2mt0jiv00l" path="res://entities/environment/doors/trigger_button.tscn" id="2_ssom0"]
+[ext_resource type="Script" uid="uid://cxsqwtsqd8w33" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class.gd" id="3_shlwf"]
+[ext_resource type="Script" uid="uid://b30dofrv7ylto" path="res://entities/environment/doors/trigger_button.gd" id="4_ssom0"]
+
+[resource]
+script = ExtResource("3_shlwf")
+scene_file = ExtResource("2_ssom0")
+script_class = ExtResource("4_ssom0")
+classname = "TriggerButton"
+class_properties = Dictionary[String, Variant]({
+"activated": false,
+"target_save_id": ""
+})
+metadata/_custom_type_script = "uid://cxsqwtsqd8w33"
