@@ -30,7 +30,7 @@ func physics_process(_delta : float) -> void:
 		machine.transition("fall")
 		return
 
-	if ib.actions.has(InputBucket.MOVES.JUST_ATTACKED):
+	if ib.actions.has(InputBucket.MOVES.JUST_ATTACKED) && can_attack():
 		machine.transition("attack")
 		return
 

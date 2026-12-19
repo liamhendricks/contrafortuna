@@ -19,8 +19,6 @@ burst_time = 0.5
 speed = 12.0
 cname = "player"
 combat_data = SubResource("Resource_6kc5q")
-available_equipment = Dictionary[String, ExtResource("1_2xjvs")]({
-"glaiverang": ExtResource("2_wkwyq")
-})
+available_equipment = Array[ExtResource("1_2xjvs")]([ExtResource("2_wkwyq")])
 equipped_weapon = "glaiverang"
 metadata/_custom_type_script = "uid://2rj5pw1gbobx"

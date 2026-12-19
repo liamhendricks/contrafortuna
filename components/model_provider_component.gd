@@ -1,6 +1,8 @@
 extends Node3D
 class_name ModelProviderComponent
 
+@onready var projectile_launch_point : Node3D = $Projectile
+
 @export var model : Node3D
 @export var animation_provider_component : AnimationProviderComponent
 @export var hand_r_attachment : BoneAttachment3D

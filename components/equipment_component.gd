@@ -13,22 +13,22 @@ func _on_ability_collected(data : CharacterData) -> void:
 	if data.available_equipment.is_empty():
 		return
 
-	for k : String in data.available_equipment.keys():
-		equip_weapon(data.available_equipment[k])
-		character.character_data.equipped_weapon = data.available_equipment[k].equipment_scene_path
+	for ed : EquipmentData in data.available_equipment:
+		equip_weapon(ed)
+		character.character_data.equipped_weapon = ed.equipment_scene_path
 
 func _on_level_entered(_level : Level) -> void:
-	if character.character_data.equipped_weapon == "":
+	if character.character_data.equipped_weapon == "" || character.character_data.available_equipment.is_empty():
 		return
 
-	equip_weapon(character.character_data.available_equipment[character.character_data.equipped_weapon])
+	equip_weapon(character.character_data.available_equipment[0])
 
 func switch_weapon(weapon_name : String) -> void:
-	if weapon_name not in character.character_data.available_equipment:
+	if !character.character_data.has_equipment_of_name(weapon_name):
 		return
 
 	character.character_data.equipped_weapon = weapon_name
-	equip_weapon(character.character_data.available_equipment[character.character_data.equipped_weapon])
+	equip_weapon(character.character_data.available_equipment[0])
 
 func equip_weapon(ed : EquipmentData) -> void:
 	for node : Node in character.model_provider_component.chest_attachment.get_children():
@@ -42,3 +42,6 @@ func equip_weapon(ed : EquipmentData) -> void:
 	weapon.character = character
 	character.model_provider_component.hand_r_attachment.add_child(weapon)
 	active_weapon = weapon
+
+func can_attack() -> bool:
+	return active_weapon != null && !active_weapon.active

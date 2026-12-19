@@ -41,7 +41,7 @@ func process(delta : float) -> void:
 
 func physics_process(delta : float) -> void:
 	var ib : InputBucket = state_controller.get_input_bucket()
-	if ib.actions.has(InputBucket.MOVES.JUST_ATTACKED):
+	if ib.actions.has(InputBucket.MOVES.JUST_ATTACKED) && can_attack():
 		machine.transition("attack")
 		return
 

@@ -21,7 +21,7 @@ func on_weapon_attack() -> void:
 	reset_timer.start()
 	projectile = projectile_scene.instantiate()
 	GameManager.current_level.add_child(projectile)
-	projectile.global_position = weapon.character.global_position
+	projectile.global_position = weapon.character.model_provider_component.projectile_launch_point.global_position
 	projectile.init(weapon.character, weapon.weapon_model.instantiate() as Node3D)
 	projectile.projectile_collision.connect(_on_projectile_collision)
 	projectile.projectile_finished.connect(_on_projectile_finished)

@@ -24,7 +24,7 @@ exrot = Vector3(-3.7, -9.4, 104.8)
 [node name="ProjectileAttack" type="Node" parent="." unique_id=636519572 node_paths=PackedStringArray("weapon")]
 script = ExtResource("4_2jq2d")
 projectile_scene = ExtResource("5_l7xl3")
-reset_time = 4.0
+reset_time = 5.0
 weapon = NodePath("..")
 
 [connection signal="attack_finished" from="ProjectileAttack" to="." method="_on_projectile_attack_finished"]

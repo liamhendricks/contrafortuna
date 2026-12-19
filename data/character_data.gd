@@ -14,7 +14,7 @@ enum PHASES {NONE, RED, GREEN, BLUE}
 @export var position : Vector3 = Vector3.ZERO
 @export var combat_data : CombatData
 @export var gatherable_data : Dictionary[String, GatherableData]
-@export var available_equipment : Dictionary[String, EquipmentData]
+@export var available_equipment : Array[EquipmentData]
 @export var equipped_weapon : String
 @export var current_phase : PHASES = PHASES.NONE
 
@@ -64,13 +64,28 @@ func add_ability_value(data : CharacterData) -> void:
 	total_shields += data.total_shields
 	speed += data.speed
 
+func has_equipment_of_name(n : String) -> bool:
+	for ed : EquipmentData in available_equipment:
+		if ed.equipment_name == n:
+			return true
+
+	return false
+
 func add_equipment_value(data : EquipmentData) -> void:
-	if data.equipment_name not in available_equipment:
-		available_equipment[data.equipment_name] = data
+	if !has_equipment_of_name(data.equipment_name):
+		available_equipment.append(data)
 
 func set_phase(phase : PHASES) -> void:
 	current_phase = phase
 	GameManager.set_phase(current_phase, character)
+
+func reset_actives() -> void:
+	character.character_data.active_wall_shape = -1
+	character.character_data.active_wall_normal = Vector3.ZERO
+	character.character_data.active_jump = 0
+	character.character_data.active_burst = 0
+	character.character_data.active_shield = 0
+	character.character_data.active_slide = true
 
 func to_save() -> Dictionary:
 	if character != null:
@@ -81,10 +96,9 @@ func to_save() -> Dictionary:
 		var d : GatherableData = gatherable_data[k]
 		gdata[k] = d.to_save()
 
-	var edata : Dictionary = {}
-	for k : String in available_equipment.keys():
-		var e : EquipmentData = available_equipment[k]
-		edata[k] = e.to_save()
+	var edata : Array = []
+	for ed : EquipmentData in available_equipment:
+		edata.append(ed.to_save())
 
 	var data : Dictionary = {
 		"total_jumps": total_jumps,
@@ -125,8 +139,7 @@ func to_load(data : Dictionary) -> void:
 		gd.to_load(d)
 		gatherable_data[k] = gd
 
-	for k : String in data["available_equipment"]:
+	for dd : Dictionary in data["available_equipment"]:
 		var ed : EquipmentData = EquipmentData.new()
-		var d : Dictionary = data["available_equipment"][k]
-		ed.to_load(d)
-		available_equipment[k] = ed
+		ed.to_load(dd)
+		available_equipment.append(ed)

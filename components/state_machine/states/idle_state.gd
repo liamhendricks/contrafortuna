@@ -5,14 +5,9 @@ func enter(data : Dictionary = {}) -> void:
 	super(data)
 
 	#reset
-	character.character_data.active_wall_shape = -1
-	character.character_data.active_wall_normal = Vector3.ZERO
-	character.character_data.active_jump = 0
-	character.character_data.active_burst = 0
-	character.character_data.active_shield = 0
+	character.character_data.reset_actives()
 	var ib : InputBucket = state_controller.get_input_bucket()
 	ib.jump_intensity = InputBucket.BASE_INTENSITY
-	character.character_data.active_slide = true
 	character.movement_component.rotation_lock(true)
 
 	set_anim("fall/blend_position", FALL_B_BLEND)
@@ -35,7 +30,7 @@ func physics_process(_delta : float) -> void:
 	set_anim("walk_blend/blend_amount", lerp(wblend, IDLE_BLEND, ANIM_BLEND_WEIGHT))
 	set_anim("idle_land/blend_position", lerp(ilblend, IDLE_BLEND, ANIM_BLEND_WEIGHT / 1.5))
 
-	if ib.actions.has(InputBucket.MOVES.JUST_ATTACKED):
+	if ib.actions.has(InputBucket.MOVES.JUST_ATTACKED) && can_attack():
 		machine.transition("attack")
 		return
 

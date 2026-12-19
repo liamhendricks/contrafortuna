@@ -25,7 +25,13 @@ burst_time = 0.0
 shield_time = 0.0
 speed = 0.0
 combat_data = SubResource("Resource_wlais")
+available_equipment = Array[ExtResource("2_7sl6o")]([])
 metadata/_custom_type_script = "uid://2rj5pw1gbobx"
+
+[sub_resource type="Resource" id="Resource_7sl6o"]
+resource_local_to_scene = true
+script = ExtResource("2_7sl6o")
+metadata/_custom_type_script = "uid://mjwedv06p28f"
 
 [sub_resource type="Resource" id="Resource_q88qw"]
 resource_local_to_scene = true
@@ -43,6 +49,7 @@ radius = 1.0
 [node name="CharacterAbilityGather" type="Marker3D" unique_id=449162792]
 script = ExtResource("1_m41r6")
 character_data = SubResource("Resource_1rej6")
+equipment_data = SubResource("Resource_7sl6o")
 gatherable_data = SubResource("Resource_q88qw")
 
 [node name="ability" type="Node3D" parent="." unique_id=193825895]
@@ -66,8 +73,6 @@ metadata/_custom_type_script = "uid://ip3l1hra3tbi"
 [node name="TweenComponent" type="Node" parent="." unique_id=1430592474 node_paths=PackedStringArray("node")]
 script = ExtResource("6_1c1cn")
 node = NodePath("../ability")
-position_tween_dist = 0.2
-position_tween_len = 1.3
 metadata/_custom_type_script = "uid://b2gtdh4r63mlm"
 
 [connection signal="body_entered" from="ability/Area3D" to="." method="_on_body_entered"]

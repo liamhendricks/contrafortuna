@@ -24,17 +24,17 @@ func _ready() -> void:
 
 func post_load() -> void:
 	if open:
-		var endpoint : float = mesh_instance.get_aabb().size.y
-		position.y = endpoint
+		var endpoint : float = mesh_instance.get_aabb().end.y
+		position.y += endpoint
 
 func open_door() -> void:
 	if mesh_instance == null || open:
 		return
 
 	open = true
-	var endpoint : float = mesh_instance.get_aabb().size.y
+	var endpoint : float = mesh_instance.get_aabb().end.y
 	var tween : Tween = get_tree().create_tween()
-	tween.tween_property(self, "position:y", endpoint, open_time)
+	tween.tween_property(self, "position:y", endpoint + position.y, open_time)
 	SignalBus.door_opened.emit(self)
 
 func close_door() -> void:
@@ -42,9 +42,9 @@ func close_door() -> void:
 		return
 
 	open = false
-	var endpoint : float = mesh_instance.get_aabb().size.y
+	var endpoint : float = mesh_instance.get_aabb().position.y
 	var tween : Tween = get_tree().create_tween()
-	tween.tween_property(self, "position:y", endpoint / 2, open_time)
+	tween.tween_property(self, "position:y", endpoint + position.y, open_time)
 	SignalBus.door_closed.emit(self)
 
 func _func_godot_build_complete() -> void:

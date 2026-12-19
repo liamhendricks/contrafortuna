@@ -3,6 +3,14 @@ extends Gatherable
 class_name CharacterAbilityGatherable
 
 @export var character_data : CharacterData
+@export var equipment_data : EquipmentData
+
+func _ready() -> void:
+
+	pass
+
+func post_load() -> void:
+	pass
 
 func _func_godot_apply_properties(properties : Dictionary) -> void:
 	super(properties)
@@ -13,10 +21,14 @@ func _func_godot_apply_properties(properties : Dictionary) -> void:
 	var en : String = properties.get("equipment_name", "")
 	var esp : String = properties.get("equipment_scene_path", "")
 	if en != "" && esp != "":
-		var ed : EquipmentData = EquipmentData.new()
-		ed.equipment_scene_path = esp
-		character_data.available_equipment[en] = ed
+		equipment_data.equipment_scene_path = esp
+		equipment_data.equipment_name = en
+	else:
+		equipment_data = null
 
 func _on_body_entered(body : Node3D) -> void:
+	if equipment_data != null && equipment_data.equipment_name != "":
+		character_data.available_equipment.clear()
+		character_data.available_equipment.append(equipment_data)
 	SignalBus.ability_collected.emit(character_data)
 	super(body)

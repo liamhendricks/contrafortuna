@@ -12,3 +12,6 @@ func _on_gatherable_collected(gatherable : Gatherable) -> void:
 
 func _on_ability_collected(data : CharacterData) -> void:
 	character.character_data.add_ability_value(data)
+	if !data.available_equipment.is_empty():
+		for ed : EquipmentData in data.available_equipment:
+			character.character_data.add_equipment_value(ed)

@@ -11,8 +11,9 @@ func enter(data : Dictionary = {}) -> void:
 	character.movement_component.should_drag(true)
 	if !character.is_on_floor():
 		character.movement_component.jump(air_bump_height)
+
 	character.model_provider_component.animation_provider_component.advance_anim()
-	character.equipment_component.active_weapon.on_attack()
+	character.equipment_component.active_weapon.attack()
 
 func exit() -> void:
 	character.movement_component.should_drag(false)
@@ -28,9 +29,13 @@ func physics_process(_delta : float) -> void:
 	set_anim("walk_blend/blend_amount", IDLE_BLEND)
 	if wblend < end_blend:
 		set_anim("throw/blend_amount", THROW_BLEND)
-		if character.is_on_floor():
-			machine.transition("idle")
-			return
+		if !character.equipment_component.active_weapon.active:
+			if character.is_on_floor():
+				machine.transition("idle")
+				return
+			else:
+				machine.transition("fall")
+				return
 		else:
-			machine.transition("fall")
+			machine.transition("float")
 			return

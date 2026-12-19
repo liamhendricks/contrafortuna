@@ -22,9 +22,11 @@ func _ready() -> void:
 	model = weapon_model.instantiate()
 	add_child(model)
 
-func on_attack() -> void:
+func attack() -> void:
+	active = true
 	model.hide()
 	weapon_attack.on_weapon_attack()
 
 func _on_projectile_attack_finished() -> void:
+	active = false
 	model.show()
