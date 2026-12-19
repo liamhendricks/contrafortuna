@@ -14,9 +14,6 @@ func _unhandled_input(_event : InputEvent) -> void:
 	if Input.is_action_just_pressed("exit"):
 		get_tree().quit()
 		return
-	if Input.is_action_just_pressed("quicksave"):
-		GameManager.write_save_game()
-		return
 	if Input.is_action_just_pressed("quickload"):
 		GameManager.load_current_level()
 		return
@@ -67,6 +64,9 @@ func set_input() -> void:
 
 	if Input.is_action_just_pressed("shield"):
 		bucket.actions.append(InputBucket.MOVES.JUST_SHIELDED)
+
+	if Input.is_action_just_pressed("attack"):
+		bucket.actions.append(InputBucket.MOVES.JUST_ATTACKED)
 
 	if bucket.input_direction.is_zero_approx() || bucket.input_direction == Vector2.ZERO:
 		bucket.should_drag = true

@@ -40,6 +40,11 @@ func process(delta : float) -> void:
 	rotation_lock_timer -= delta
 
 func physics_process(delta : float) -> void:
+	var ib : InputBucket = state_controller.get_input_bucket()
+	if ib.actions.has(InputBucket.MOVES.JUST_ATTACKED):
+		machine.transition("attack")
+		return
+
 	super(delta)
 	if rotation_lock_timer > 0.0:
 		character.movement_component.face_dir(-kick_normal, delta)

@@ -12,6 +12,7 @@ class_name Character
 @export var raycast_component : RaycastComponent
 @export var combat_component : CombatComponent
 @export var camera_component : CameraComponent
+@export var equipment_component : EquipmentComponent
 
 func _ready() -> void:
 	character_data.init(self)

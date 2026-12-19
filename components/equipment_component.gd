@@ -40,5 +40,5 @@ func equip_weapon(ed : EquipmentData) -> void:
 	var weapon_scene : PackedScene = load(ed.equipment_scene_path)
 	var weapon : Weapon = weapon_scene.instantiate()
 	weapon.character = character
-	character.model_provider_component.chest_attachment.add_child(weapon)
+	character.model_provider_component.hand_r_attachment.add_child(weapon)
 	active_weapon = weapon

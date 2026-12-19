@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://b4r03m6fnskuo"]
+
+[ext_resource type="Script" uid="uid://c4rfxrs56onht" path="res://entities/weapons/projectile.gd" id="1_hbb4x"]
+[ext_resource type="Script" uid="uid://cpfd0w50ip5fw" path="res://components/tween_vector_component.gd" id="3_k57dc"]
+[ext_resource type="Script" uid="uid://c8wquqhlokr4e" path="res://components/hitbox.gd" id="4_dnkfp"]
+[ext_resource type="ArrayMesh" uid="uid://dwvpbuyno5chq" path="res://assets/effect5_mesh.res" id="4_kyxc2"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_hbb4x"]
+radius = 0.25
+
+[sub_resource type="Curve" id="Curve_kyxc2"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.6197184, 0.7742402), 0.0, 0.0, 0, 0, Vector2(0.98591554, 0.28509402), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_dnkfp"]
+curve = SubResource("Curve_kyxc2")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_k57dc"]
+gravity = Vector3(0, -1, -5)
+scale_curve = SubResource("CurveTexture_dnkfp")
+
+[node name="Projectile" type="CharacterBody3D" unique_id=357372713 node_paths=PackedStringArray("hitbox", "particles", "tweens")]
+script = ExtResource("1_hbb4x")
+hitbox = NodePath("Hitbox")
+particles = NodePath("GPUParticles3D")
+gravity = 10.0
+tweens = [NodePath("TweenVectorComponent")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=496509176]
+shape = SubResource("SphereShape3D_hbb4x")
+
+[node name="TweenVectorComponent" type="Node" parent="." unique_id=435797685 node_paths=PackedStringArray("node")]
+script = ExtResource("3_k57dc")
+prop_y = true
+node = NodePath("")
+prop_start = 360.0
+prop_len = 0.1
+prop = "rotation_degrees"
+relative = true
+on_ready = false
+metadata/_custom_type_script = "uid://cpfd0w50ip5fw"
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1364692793]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+amount = 3
+lifetime = 0.5
+process_material = SubResource("ParticleProcessMaterial_k57dc")
+draw_pass_1 = ExtResource("4_kyxc2")
+
+[node name="Hitbox" type="Area3D" parent="." unique_id=364276512]
+script = ExtResource("4_dnkfp")
+metadata/_custom_type_script = "uid://c8wquqhlokr4e"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" unique_id=877181613]
+shape = SubResource("SphereShape3D_hbb4x")

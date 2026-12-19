@@ -4,6 +4,7 @@ class_name MoveState
 const STOP_BLEND : float = -1.0
 const WALK_BLEND : float = 1.0
 const IDLE_BLEND : float = 0.0
+const THROW_BLEND : float = 0.0
 const LAND_BLEND : float = -1.0
 const FALL_F_BLEND : float = 1.0
 const FALL_B_BLEND : float = 0.0

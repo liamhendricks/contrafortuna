@@ -65,8 +65,18 @@ input_3/reset = true
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_82ssk"]
 animation = &"shield"
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_214qx"]
+animation = &"combat_idle_unarmed"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nxuvy"]
 animation = &"stop"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_hkrbx"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vuous"]
+animation = &"swing_r3"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_ufw6v"]
 
 [sub_resource type="AnimationNodeBlend3" id="AnimationNodeBlend3_ip4nt"]
 
@@ -100,8 +110,7 @@ blend_point_2/node = SubResource("AnimationNodeAnimation_rouit")
 blend_point_2/pos = 0.0
 
 [resource]
-graph_offset = Vector2(-836.0909, 63.45453)
-nodes/output/position = Vector2(1100, 100)
+nodes/output/position = Vector2(1600, 120)
 nodes/walk_blend/node = SubResource("AnimationNodeBlend3_ip4nt")
 nodes/walk_blend/position = Vector2(-380, 160)
 nodes/walk_run/node = SubResource("AnimationNodeBlendSpace1D_vewsg")
@@ -130,4 +139,12 @@ nodes/stop/node = SubResource("AnimationNodeAnimation_nxuvy")
 nodes/stop/position = Vector2(-680, 20)
 nodes/wall_slide/node = SubResource("AnimationNodeBlendSpace1D_82ssk")
 nodes/wall_slide/position = Vector2(380, 700)
-node_connections = [&"output", 0, &"position", &"walk_blend", 0, &"stop", &"walk_blend", 1, &"idle_land", &"walk_blend", 2, &"walk_run", &"jump_fall", 0, &"fall", &"jump_fall", 1, &"jump", &"activate_shield", 0, &"jump_fall", &"activate_shield", 1, &"shield", &"hang_mount", 0, &"hang", &"hang_mount", 1, &"mount", &"position", 0, &"walk_blend", &"position", 1, &"activate_shield", &"position", 2, &"hang_mount", &"position", 3, &"wall_slide"]
+nodes/throw/node = SubResource("AnimationNodeBlend2_ufw6v")
+nodes/throw/position = Vector2(1240, 140)
+nodes/swing/node = SubResource("AnimationNodeOneShot_hkrbx")
+nodes/swing/position = Vector2(980, 300)
+nodes/swingr3/node = SubResource("AnimationNodeAnimation_vuous")
+nodes/swingr3/position = Vector2(780, 560)
+nodes/sidle/node = SubResource("AnimationNodeAnimation_214qx")
+nodes/sidle/position = Vector2(640, 360)
+node_connections = [&"output", 0, &"throw", &"walk_blend", 0, &"stop", &"walk_blend", 1, &"idle_land", &"walk_blend", 2, &"walk_run", &"jump_fall", 0, &"fall", &"jump_fall", 1, &"jump", &"activate_shield", 0, &"jump_fall", &"activate_shield", 1, &"shield", &"hang_mount", 0, &"hang", &"hang_mount", 1, &"mount", &"position", 0, &"walk_blend", &"position", 1, &"activate_shield", &"position", 2, &"hang_mount", &"position", 3, &"wall_slide", &"throw", 0, &"position", &"throw", 1, &"swing", &"swing", 0, &"sidle", &"swing", 1, &"swingr3"]

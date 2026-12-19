@@ -35,6 +35,10 @@ func physics_process(_delta : float) -> void:
 	set_anim("walk_blend/blend_amount", lerp(wblend, IDLE_BLEND, ANIM_BLEND_WEIGHT))
 	set_anim("idle_land/blend_position", lerp(ilblend, IDLE_BLEND, ANIM_BLEND_WEIGHT / 1.5))
 
+	if ib.actions.has(InputBucket.MOVES.JUST_ATTACKED):
+		machine.transition("attack")
+		return
+
 	if ib.actions.has(InputBucket.MOVES.JUST_JUMPED) && character.character_data.can_jump():
 		machine.transition("jump")
 		return
