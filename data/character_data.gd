@@ -17,6 +17,7 @@ enum PHASES {NONE, RED, GREEN, BLUE}
 @export var available_equipment : Array[EquipmentData]
 @export var equipped_weapon : String
 @export var current_phase : PHASES = PHASES.NONE
+@export var message_info : String
 
 var character : Character
 var active_jump : int = 0
@@ -77,7 +78,35 @@ func add_equipment_value(data : EquipmentData) -> void:
 
 func set_phase(phase : PHASES) -> void:
 	current_phase = phase
-	GameManager.set_phase(current_phase, character)
+	match(phase):
+		CharacterData.PHASES.NONE:
+			character.set_collision_layer_value(10, true)
+			character.set_collision_layer_value(11, true)
+			character.set_collision_layer_value(12, true)
+			character.set_collision_mask_value(10, true)
+			character.set_collision_mask_value(11, true)
+			character.set_collision_mask_value(12, true)
+		CharacterData.PHASES.RED:
+			character.set_collision_layer_value(10, false)
+			character.set_collision_layer_value(11, true)
+			character.set_collision_layer_value(12, true)
+			character.set_collision_mask_value(10, false)
+			character.set_collision_mask_value(11, true)
+			character.set_collision_mask_value(12, true)
+		CharacterData.PHASES.GREEN:
+			character.set_collision_layer_value(10, true)
+			character.set_collision_layer_value(11, false)
+			character.set_collision_layer_value(12, true)
+			character.set_collision_mask_value(10, true)
+			character.set_collision_mask_value(11, false)
+			character.set_collision_mask_value(12, true)
+		CharacterData.PHASES.BLUE:
+			character.set_collision_layer_value(10, true)
+			character.set_collision_layer_value(11, true)
+			character.set_collision_layer_value(12, false)
+			character.set_collision_mask_value(10, true)
+			character.set_collision_mask_value(11, true)
+			character.set_collision_mask_value(12, false)
 
 func reset_actives() -> void:
 	character.character_data.active_wall_shape = -1
@@ -143,3 +172,6 @@ func to_load(data : Dictionary) -> void:
 		var ed : EquipmentData = EquipmentData.new()
 		ed.to_load(dd)
 		available_equipment.append(ed)
+
+func get_message_info() -> String:
+	return "ability unlocked: %s" % message_info

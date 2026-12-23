@@ -1,4 +1,4 @@
-// Game: Contrafortuna
+// Game: contrafortuna
 // Format: Valve
 // Generator: TrenchBroom 2026.2 (Build v2026.2 Release Linux)
 // entity 0
@@ -1738,12 +1738,31 @@
 ( 1200 2560 -400 ) ( 1200 2560 -464 ) ( 1328 2560 -464 ) test/texture_01_black [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
 ( 1456 3776 -192 ) ( 1456 3776 -191 ) ( 1456 3777 -192 ) test/texture_01_black [ 2.220446049250313e-16 0 1 0 ] [ 0 -1 0 0 ] 0 1 1
 }
+// brush 194
+{
+( 3024 1536 640 ) ( 3024 1408 640 ) ( 3024 1408 368 ) test/texture_01_purple [ 0 -1 0 0 ] [ 0 0 -1 16 ] 270 1 1
+( 3024 1408 640 ) ( 3088 1344 704 ) ( 3088 1344 368 ) test/texture_01_purple [ 1 0 0 0 ] [ 0 0 -1 16 ] 180 1 1
+( 3088 1600 368 ) ( 3088 1600 704 ) ( 3024 1536 640 ) test/texture_01_purple [ -1 0 0 0 ] [ 0 0 -1 16 ] 270 1 1
+( 3024 1536 640 ) ( 3088 1600 704 ) ( 3088 1344 704 ) test/texture_01_purple [ 1 0 0 0 ] [ 0 -1 0 0 ] 90 1 1
+( 3088 1344 368 ) ( 3088 1600 368 ) ( 3024 1536 368 ) test/texture_01_purple [ -1 0 0 0 ] [ 0 -1 0 0 ] 270 1 1
+( 3088 1344 704 ) ( 3088 1600 704 ) ( 3088 1600 368 ) test/texture_01_purple [ 0 1 0 0 ] [ 0 0 -1 16 ] 270 1 1
+}
+// brush 195
+{
+( 3088 1360 464 ) ( 3088 1361 464 ) ( 3088 1360 465 ) test/texture_01_black [ 0 -1 0 0 ] [ 0 0 -1 0 ] 270 1 1
+( 3088 16 464 ) ( 3088 16 465 ) ( 3089 16 464 ) test/texture_01_black [ 1 0 0 0 ] [ 0 0 -1 0 ] 90 1 1
+( 3088 1728 -256 ) ( 3216 1760 -256 ) ( 3088 1760 -256 ) test/texture_01_black [ -1 0 0 0 ] [ 0 -1 0 0 ] 180 1 1
+( 3200 1456 1104 ) ( 3200 1457 1104 ) ( 3201 1456 1104 ) test/texture_01_black [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 3200 2976 480 ) ( 3201 2976 480 ) ( 3200 2976 481 ) test/texture_01_black [ -1 0 0 0 ] [ 0 0 -1 0 ] 90 1 1
+( 4272 1456 480 ) ( 4272 1456 481 ) ( 4272 1457 480 ) test/texture_01_black [ 0 1 0 0 ] [ 0 0 -1 0 ] 180 1 1
+}
 }
 // entity 1
 {
 "classname" "Ability"
-"origin" "0 -48 16"
+"origin" "0 -32 16"
 "speed" "7"
+"message_info" "running. You will unlock many abilities and equipment that will help you on your journey."
 }
 // entity 2
 {
@@ -1861,6 +1880,7 @@
 "classname" "Ability"
 "origin" "-64 1856 144"
 "total_jumps" "1"
+"message_info" "jumping. You can jump over stuff now."
 }
 // entity 14
 {
@@ -2050,6 +2070,7 @@
 "origin" "1280 1472 400"
 "equipment_name" "glaiverang"
 "equipment_scene_path" "res://entities/weapons/glaiverang.tscn"
+"message_info" "Throw it to attack enemies or bounce off stuff. It will always come back to you <3."
 }
 // entity 31
 {
@@ -2073,4 +2094,29 @@
 ( 1280 2560 -976 ) ( 1280 2560 -832 ) ( 1152 2560 -832 ) test/texture_01_black [ -1 0 0 0 ] [ 0 0 -1 0 ] 0 1 1
 ( 1456 2272 -832 ) ( 1456 3168 -832 ) ( 1456 3168 -976 ) test/texture_01_black [ 0 1 0 0 ] [ 0 0 -1 0 ] 0 1 1
 }
+}
+// entity 34
+{
+"classname" "CustomScript"
+"origin" "-32 528 16"
+"script_name" "first_token_collected"
+}
+// entity 35
+{
+"classname" "func_detail_illusionary"
+// brush 0
+{
+( 3088 1360 464 ) ( 3088 1361 464 ) ( 3088 1360 465 ) test/texture_01_black [ 0 -1 0 0 ] [ 0 0 -1 0 ] 270 1 1
+( 3088 16 464 ) ( 3088 16 465 ) ( 3089 16 464 ) test/texture_01_black [ 1 0 0 0 ] [ 0 0 -1 0 ] 90 1 1
+( 3088 1360 -12080 ) ( 3089 1360 -12080 ) ( 3088 1361 -12080 ) test/texture_01_black [ -1 0 0 0 ] [ 0 -1 0 0 ] 180 1 1
+( 3088 1728 -256 ) ( 3088 1760 -256 ) ( 3216 1760 -256 ) test/texture_01_black [ 1 0 0 0 ] [ 0 -1 0 0 ] 0 1 1
+( 3200 2976 480 ) ( 3201 2976 480 ) ( 3200 2976 481 ) test/texture_01_black [ -1 0 0 0 ] [ 0 0 -1 0 ] 90 1 1
+( 4272 1456 480 ) ( 4272 1456 481 ) ( 4272 1457 480 ) test/texture_01_black [ 0 1 0 0 ] [ 0 0 -1 0 ] 180 1 1
+}
+}
+// entity 36
+{
+"classname" "LevelPortal"
+"origin" "2992 1472 400"
+"level_name" "research_campus"
 }

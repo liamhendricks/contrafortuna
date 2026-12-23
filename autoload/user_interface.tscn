@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cri4upp3k60e5"]
 
 [ext_resource type="Script" uid="uid://dm8pmmgngtlm3" path="res://autoload/user_interface.gd" id="1_jekrs"]
-[ext_resource type="PackedScene" uid="uid://bhdpgsjt4k3ai" path="res://autoload/message.tscn" id="2_pjpiv"]
-[ext_resource type="PackedScene" uid="uid://bhieassg6gv2s" path="res://autoload/pause_info.tscn" id="3_h1gkh"]
+[ext_resource type="PackedScene" uid="uid://bhdpgsjt4k3ai" path="res://ui/message.tscn" id="2_pjpiv"]
+[ext_resource type="PackedScene" uid="uid://bhieassg6gv2s" path="res://ui/pause_info.tscn" id="3_h1gkh"]
 
 [node name="UserInterface" type="CanvasLayer" unique_id=953456395]
 process_mode = 3

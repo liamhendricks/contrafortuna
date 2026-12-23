@@ -6,16 +6,12 @@ class_name EquipmentComponent
 var active_weapon : Weapon = null
 
 func _ready() -> void:
-	SignalBus.ability_collected.connect(_on_ability_collected)
+	SignalBus.equipment_collected.connect(_on_equipment_collected)
 	SignalBus.level_entered.connect(_on_level_entered)
 
-func _on_ability_collected(data : CharacterData) -> void:
-	if data.available_equipment.is_empty():
-		return
-
-	for ed : EquipmentData in data.available_equipment:
-		equip_weapon(ed)
-		character.character_data.equipped_weapon = ed.equipment_scene_path
+func _on_equipment_collected(data : EquipmentData) -> void:
+	equip_weapon(data)
+	character.character_data.equipped_weapon = data.equipment_name
 
 func _on_level_entered(_level : Level) -> void:
 	if character.character_data.equipped_weapon == "" || character.character_data.available_equipment.is_empty():

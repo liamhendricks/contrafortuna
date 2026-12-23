@@ -14,6 +14,7 @@ class_properties = Dictionary[String, Variant]({
 "enabled": true,
 "equipment_name": "",
 "equipment_scene_path": "",
+"message_info": "",
 "speed": 0,
 "total_bursts": 0,
 "total_jumps": 0,

@@ -53,9 +53,11 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="Label" type="Label" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=1930008084]
+custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
 size_flags_vertical = 3
-text = "this is a message of great importance"
+text = "ability unlocked: running. You will unlock many abilities and equipment that will help you on your journey."
+autowrap_mode = 2
 
 [node name="Button" type="Button" parent="MarginContainer/PanelContainer/VBoxContainer" unique_id=1472805206]
 layout_mode = 2

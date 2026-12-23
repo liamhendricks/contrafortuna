@@ -1,0 +1,14 @@
+[remap]
+
+importer="func_godot.map"
+type="Resource"
+uid="uid://ctybptfl6qtkk"
+path="res://.godot/imported/research_campus.map-12d99adf75ea5dba84e9d73044a71bb3.tres"
+
+[deps]
+
+source_file="res://levels/maps/research_campus.map"
+dest_files=["res://.godot/imported/research_campus.map-12d99adf75ea5dba84e9d73044a71bb3.tres"]
+
+[params]
+

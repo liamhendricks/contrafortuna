@@ -1,0 +1,58 @@
+[gd_scene format=4 uid="uid://bhj0ahsvn76ol"]
+
+[ext_resource type="Script" uid="uid://3uamqge0kqjh" path="res://levels/level.gd" id="1_2uvdu"]
+[ext_resource type="Script" uid="uid://c6025mda50dl2" path="res://data/level_data.gd" id="2_8xqxl"]
+[ext_resource type="Script" uid="uid://cwu5cf7a0awcd" path="res://addons/func_godot/src/map/func_godot_map.gd" id="3_l8b3s"]
+[ext_resource type="Resource" uid="uid://bkhxcqsquw1yg" path="res://addons/func_godot/func_godot_default_map_settings.tres" id="4_fauik"]
+[ext_resource type="Texture2D" uid="uid://cyg2snr1w5xw5" path="res://addons/func_godot/textures/default_texture.png" id="5_fauik"]
+
+[sub_resource type="Resource" id="Resource_l8b3s"]
+script = ExtResource("2_8xqxl")
+level_name = "research-campus"
+readable_name = "Research Campus"
+metadata/_custom_type_script = "uid://c6025mda50dl2"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ggrvx"]
+albedo_texture = ExtResource("5_fauik")
+metallic_specular = 0.0
+texture_filter = 2
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_dfrci"]
+_surfaces = [{
+"aabb": AABB(-8, -2, -8, 8, 2, 8),
+"attribute_data": PackedByteArray("AAAAAAAAAAAAAABAAAAAAAAAAEAAAAA/AAAAAAAAAD8AAAAAAAAAPwAAAMAAAAA/AAAAwAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAABAAAAAAAAAAEAAAABAAAAAAAAAAEAAAADAAAAAQAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAQAAAAD8AAAAAAAAAPwAAAAAAAAA/AAAAwAAAAD8AAADAAAAAAAAAAAAAAAAA"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAACAAMABAAFAAYABAAGAAcACAAJAAoACAAKAAsADAANAA4ADAAOAA8AEAARABIAEAASABMAFAAVABYAFAAWABcA"),
+"material": SubResource("StandardMaterial3D_ggrvx"),
+"name": "__TB_empty",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAAAAAAAAAAAAADBAAAAwQAAAAAAAADBAAAAwQAAAMAAAADBAAAAAAAAAMAAAADBAAAAwQAAAMAAAAAAAAAAwQAAAMAAAADBAAAAwQAAAAAAAADBAAAAwQAAAAAAAAAAAAAAwQAAAMAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAMAAAADBAAAAwQAAAMAAAADBAAAAwQAAAAAAAAAAAAAAwQAAAAAAAADBAAAAAAAAAAAAAADBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADBAAAAAAAAAMAAAADBAAAAAAAAAMAAAAAAAAAAAAAAAMAAAAAAAAAAwQAAAMAAAAAAAAAAwQAAAAAAAAAAAAAAAAAAAAAAAAAA/////wAA/7//////AAD/v/////8AAP+//////wAA/78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//v/9/AAD//////38AAP//////fwAA//////9/AAD//////3////9//7//f////3//v/9/////f/+//3////9//7////9//////////3//////////f/////////9///////9//3////+//3//f////7//f/9/////v/9//3////+/")
+}]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_e6ajo"]
+points = PackedVector3Array(0, 0, 0, 0, -2, 0, -8, 0, 0, -8, -2, 0, 0, 0, -8, 0, -2, -8, -8, 0, -8, -8, -2, -8)
+
+[node name="ResearchCampus" type="Node3D" unique_id=1369958454]
+script = ExtResource("1_2uvdu")
+level_data = SubResource("Resource_l8b3s")
+
+[node name="FuncGodotMap" type="Node3D" parent="." unique_id=844197453]
+script = ExtResource("3_l8b3s")
+local_map_file = "uid://ctybptfl6qtkk"
+map_settings = ExtResource("4_fauik")
+metadata/_custom_type_script = "uid://cwu5cf7a0awcd"
+
+[node name="entity_0_worldspawn" type="StaticBody3D" parent="FuncGodotMap" unique_id=1857262830]
+collision_mask = 0
+
+[node name="entity_0_mesh_instance" type="MeshInstance3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=1124529994]
+mesh = SubResource("ArrayMesh_dfrci")
+
+[node name="entity_0_brush_0_collision_shape" type="CollisionShape3D" parent="FuncGodotMap/entity_0_worldspawn" unique_id=902749259]
+shape = SubResource("ConvexPolygonShape3D_e6ajo")
+
+[node name="StartLocation" type="Node3D" parent="." unique_id=1810032295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -4)
