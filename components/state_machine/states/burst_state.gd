@@ -29,7 +29,7 @@ func physics_process(_delta : float) -> void:
 	var blend : float = lerp(val, ival * -1.0, ANIM_BLEND_WEIGHT)
 	set_anim("fall/blend_position", clamp(blend, -1.0, 1.0))
 	var colliding : bool = character.raycast_component.any_top_colliding()
-	if colliding && character.velocity.y < 0.0 && min_slide_velocity() && character.character_data.can_slide():
+	if colliding && character.velocity.y < 0.0 && character.character_data.can_slide():
 		machine.transition("wall_slide")
 		return
 

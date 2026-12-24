@@ -40,12 +40,36 @@ func process(delta : float) -> void:
 	rotation_lock_timer -= delta
 
 func physics_process(delta : float) -> void:
+	var colliding : bool = character.raycast_component.any_top_colliding()
 	var ib : InputBucket = state_controller.get_input_bucket()
 	if ib.actions.has(InputBucket.MOVES.JUST_ATTACKED) && can_attack():
 		machine.transition("attack")
 		return
 
-	super(delta)
+	if ib.actions.has(InputBucket.MOVES.JUST_BURSTED) && can_burst():
+		machine.transition("burst")
+		return
+
+	if ib.actions.has(InputBucket.MOVES.JUST_SHIELDED) && can_shield():
+		machine.transition("shield")
+		return
+
+	if character.raycast_component.ledge_collision():
+		machine.transition("hang")
+		return
+
+
+	if character.velocity.y < max_velocity_to_fall:
+		machine.transition("fall")
+		return
+
+	if colliding && character.velocity.y < 0.0 && character.character_data.can_slide():
+		machine.transition("wall_slide")
+		return
+
+	if character.is_on_floor():
+		machine.transition("idle", {"land": true})
+		return
 	if rotation_lock_timer > 0.0:
 		character.movement_component.face_dir(-kick_normal, delta)
 	else:

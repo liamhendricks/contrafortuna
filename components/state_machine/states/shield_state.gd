@@ -23,7 +23,7 @@ func physics_process(_delta : float) -> void:
 		return
 
 	var colliding : bool = character.raycast_component.any_top_colliding()
-	if colliding && character.velocity.y < 0.0 && min_slide_velocity() && character.character_data.can_slide():
+	if colliding && character.velocity.y < 0.0 && character.character_data.can_slide():
 		machine.transition("wall_slide")
 		return
 

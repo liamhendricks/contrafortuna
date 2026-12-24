@@ -14,7 +14,7 @@ var rng : RandomNumberGenerator
 var level_map : Dictionary[String, String] = {
 	"test_arena": "res://levels/test_arena.tscn",
 	"tutorial": "res://levels/tutorial_level.tscn",
-	"research_campus": "res://levels/research_campus.tscn"
+	"research-campus": "res://levels/research_campus.tscn"
 }
 
 func _ready() -> void:
@@ -38,7 +38,8 @@ func load_save_game(save_name : String, level_key : String) -> void:
 
 	save_game.save_name = save_name
 	save_game.load_game()
-	save_game.current_level_key = level_key
+	if save_game.current_level_key == "":
+		save_game.current_level_key = level_key
 	if save_game.save_name == "quicksave" && save_game.version == 0:
 		save_game.player_data = load("res://data/resources/player_full_character_data.tres")
 	elif save_game.version == 0:
@@ -53,6 +54,7 @@ func load_current_level() -> void:
 func swap_level(level_key : String) -> void:
 	save_game.current_level_key = level_key
 	save_game.player_data.position = Vector3.ZERO
+	save_game.player_data.set_position = false
 	write_save_game()
 	call_deferred("_load_current_level")
 
@@ -79,6 +81,7 @@ func _finish_loading() -> void:
 		current_level.level_data = save_game.level_data[save_game.current_level_key]
 
 	current_level.init(player)
+	save_game.player_data.set_position = true
 
 func _on_character_death(character : Character) -> void:
 	if character.get_rid().get_id() == player.get_rid().get_id():

@@ -22,7 +22,7 @@ func _unhandled_input(_event : InputEvent) -> void:
 			area_detection_component.closest_interaction.button.toggle(character.character_data)
 		return
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(_delta : float) -> void:
 	set_input()
 
 func set_input() -> void:

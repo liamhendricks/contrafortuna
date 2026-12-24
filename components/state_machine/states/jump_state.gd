@@ -2,7 +2,6 @@ extends MoveState
 class_name JumpState
 
 @export var jump_height : float = 5.0
-@export var min_velocity_to_rejump : float = 2.0
 @export var min_rejump_time : float = 0.2
 @export var max_velocity_to_fall : float = -1.0
 
@@ -44,14 +43,18 @@ func physics_process(_delta : float) -> void:
 		machine.transition("shield")
 		return
 
-	if character.raycast_component.ledge_collision() && min_slide_velocity():
+	if character.raycast_component.ledge_collision():
 		machine.transition("hang")
 		return
 
-	if ib.actions.has(InputBucket.MOVES.JUST_JUMPED) && character.velocity.y > min_velocity_to_rejump:
-		if colliding:
+	if colliding:
+		if ib.actions.has(InputBucket.MOVES.JUST_JUMPED):
 			machine.transition("wall_kick")
 			return
+
+	if colliding && character.velocity.y < 0.0 && character.character_data.can_slide():
+		machine.transition("wall_slide")
+		return
 
 	if !ib.actions.has(InputBucket.MOVES.JUMPING):
 		machine.transition("fall")
@@ -59,10 +62,6 @@ func physics_process(_delta : float) -> void:
 
 	if character.velocity.y < max_velocity_to_fall:
 		machine.transition("fall")
-		return
-
-	if colliding && character.velocity.y < 0.0 && min_slide_velocity() && character.character_data.can_slide():
-		machine.transition("wall_slide")
 		return
 
 	if character.is_on_floor():

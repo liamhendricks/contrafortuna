@@ -3,8 +3,7 @@ class_name RunState
 
 func enter(data : Dictionary = {}) -> void:
 	super(data)
-	character.character_data.active_jump = 0
-	character.character_data.active_burst = 0
+	character.character_data.reset_actives()
 	var ib : InputBucket = state_controller.get_input_bucket()
 	ib.jump_intensity = InputBucket.BASE_INTENSITY
 	character.character_data.active_slide = true

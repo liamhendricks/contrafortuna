@@ -21,8 +21,5 @@ func enter(_data : Dictionary = {}) -> void:
 func handle_transitions(_input_bucket : InputBucket) -> void:
 	pass
 
-func min_slide_velocity() -> bool:
-	return character.velocity.length() < movement_data.min_velocity_len_to_slide
-
 func can_attack() -> bool:
 	return character.equipment_component.can_attack()

@@ -18,6 +18,7 @@ enum PHASES {NONE, RED, GREEN, BLUE}
 @export var equipped_weapon : String
 @export var current_phase : PHASES = PHASES.NONE
 @export var message_info : String
+@export var set_position : bool = false
 
 var character : Character
 var active_jump : int = 0
@@ -117,7 +118,7 @@ func reset_actives() -> void:
 	character.character_data.active_slide = true
 
 func to_save() -> Dictionary:
-	if character != null:
+	if character != null && set_position:
 		position = character.global_position
 
 	var gdata : Dictionary = {}
@@ -142,11 +143,13 @@ func to_save() -> Dictionary:
 		"speed": speed,
 		"equipped_weapon": equipped_weapon,
 		"current_phase": current_phase,
+		"set_position": set_position,
 	}
 
 	return data
 
 func to_load(data : Dictionary) -> void:
+	set_position = data["set_position"]
 	equipped_weapon = data["equipped_weapon"]
 	total_jumps = data["total_jumps"]
 	total_bursts = data["total_bursts"]
