@@ -31,7 +31,6 @@ func pause_game(pause : bool) -> void:
 
 func write_save_game() -> void:
 	save_game.save_game()
-	SignalBus.game_saved.emit()
 
 func load_save_game(save_name : String, level_key : String) -> void:
 	if level_key not in level_map:
@@ -53,8 +52,9 @@ func load_current_level() -> void:
 
 func swap_level(level_key : String) -> void:
 	save_game.current_level_key = level_key
+	save_game.player_data.position = Vector3.ZERO
 	write_save_game()
-	_load_current_level()
+	call_deferred("_load_current_level")
 
 func _load_current_level() -> void:
 	var level : PackedScene = load(level_map[save_game.current_level_key])

@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://cwu5cf7a0awcd" path="res://addons/func_godot/src/map/func_godot_map.gd" id="3_l8b3s"]
 [ext_resource type="Resource" uid="uid://bkhxcqsquw1yg" path="res://addons/func_godot/func_godot_default_map_settings.tres" id="4_fauik"]
 [ext_resource type="Texture2D" uid="uid://cyg2snr1w5xw5" path="res://addons/func_godot/textures/default_texture.png" id="5_fauik"]
+[ext_resource type="Script" uid="uid://drl7wkxqtdchc" path="res://components/falling_death_component.gd" id="6_ggrvx"]
 
 [sub_resource type="Resource" id="Resource_l8b3s"]
 script = ExtResource("2_8xqxl")
@@ -35,6 +36,33 @@ _surfaces = [{
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_e6ajo"]
 points = PackedVector3Array(0, 0, 0, 0, -2, 0, -8, 0, 0, -8, -2, 0, 0, 0, -8, 0, -2, -8, -8, 0, -8, -8, -2, -8)
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_fauik"]
+sky_top_color = Color(0.17848879, 0.34515297, 0.50392085, 1)
+sky_horizon_color = Color(0.2606357, 0.20270419, 0.33277866, 1)
+
+[sub_resource type="Sky" id="Sky_lquwl"]
+sky_material = SubResource("ProceduralSkyMaterial_fauik")
+
+[sub_resource type="Environment" id="Environment_ggrvx"]
+background_mode = 2
+sky = SubResource("Sky_lquwl")
+ambient_light_source = 3
+ambient_light_color = Color(0.5322168, 0.7016286, 0.6018578, 1)
+glow_enabled = true
+glow_intensity = 0.74
+glow_strength = 1.15
+glow_bloom = 0.15
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.39329326, 0.4985938, 0.6613538, 1)
+fog_light_energy = 0.41
+fog_density = 1.0
+fog_depth_curve = 0.7578584
+fog_depth_begin = 26.6
+fog_depth_end = 236.7
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dfrci"]
+
 [node name="ResearchCampus" type="Node3D" unique_id=1369958454]
 script = ExtResource("1_2uvdu")
 level_data = SubResource("Resource_l8b3s")
@@ -56,3 +84,21 @@ shape = SubResource("ConvexPolygonShape3D_e6ajo")
 
 [node name="StartLocation" type="Node3D" parent="." unique_id=1810032295]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -4)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=141805340]
+environment = SubResource("Environment_ggrvx")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1726468375]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+
+[node name="FallingDeathArea" type="Area3D" parent="." unique_id=2082089041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -34, 0)
+collision_layer = 2
+collision_mask = 2
+monitorable = false
+script = ExtResource("6_ggrvx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FallingDeathArea" unique_id=2135104499]
+shape = SubResource("BoxShape3D_dfrci")
+
+[connection signal="area_entered" from="FallingDeathArea" to="FallingDeathArea" method="_on_area_entered"]

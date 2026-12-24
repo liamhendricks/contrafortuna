@@ -13,3 +13,4 @@ func toggle(_cdata : CharacterData) -> void:
 	rotator.start()
 	debounce.start()
 	GameManager.write_save_game()
+	SignalBus.game_saved.emit()

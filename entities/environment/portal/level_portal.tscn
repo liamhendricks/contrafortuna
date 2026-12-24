@@ -19,4 +19,4 @@ shape = SubResource("SphereShape3D_lk6c1")
 [node name="effect12" parent="." unique_id=652905266 instance=ExtResource("2_4stih")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0.49284512, 0)
 
-[connection signal="area_entered" from="Area3D" to="." method="_on_area_entered"]
+[connection signal="body_entered" from="Area3D" to="." method="_on_portal_entered"]
