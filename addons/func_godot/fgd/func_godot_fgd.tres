@@ -23,7 +23,8 @@
 [ext_resource type="Resource" uid="uid://hmximhp3p6w6" path="res://entities/environment/platforms/toggle_platform_entity.tres" id="20_hq683"]
 [ext_resource type="Resource" uid="uid://uaoxam3v73i" path="res://entities/environment/doors/trigger_button_entity.tres" id="21_nj3kw"]
 [ext_resource type="Resource" uid="uid://bytfi2hemcyo6" path="res://entities/environment/portal/level_portal_entity.tres" id="22_ja7w1"]
+[ext_resource type="Resource" uid="uid://11fjnl07s7xw" path="res://entities/lights/light_omni_entity.tres" id="23_6g2iv"]
 
 [resource]
 script = ExtResource("1_axt3h")
-entity_definitions = Array[Resource]([ExtResource("1_ehab8"), ExtResource("2_7jebp"), ExtResource("3_h5cmk"), ExtResource("2_ri2rx"), ExtResource("3_7jigp"), ExtResource("3_fqfww"), ExtResource("5_b2q3p"), ExtResource("4_c4ucw"), ExtResource("9_7vn57"), ExtResource("10_a2pra"), ExtResource("11_7vn57"), ExtResource("12_5i82v"), ExtResource("13_l5gmx"), ExtResource("14_5i82v"), ExtResource("15_2evh0"), ExtResource("16_frtxl"), ExtResource("17_ol6o7"), ExtResource("18_kus1h"), ExtResource("19_tv1il"), ExtResource("20_hq683"), ExtResource("21_nj3kw"), ExtResource("22_ja7w1")])
+entity_definitions = Array[Resource]([ExtResource("1_ehab8"), ExtResource("2_7jebp"), ExtResource("3_h5cmk"), ExtResource("2_ri2rx"), ExtResource("3_7jigp"), ExtResource("3_fqfww"), ExtResource("5_b2q3p"), ExtResource("4_c4ucw"), ExtResource("9_7vn57"), ExtResource("10_a2pra"), ExtResource("11_7vn57"), ExtResource("12_5i82v"), ExtResource("13_l5gmx"), ExtResource("14_5i82v"), ExtResource("15_2evh0"), ExtResource("16_frtxl"), ExtResource("17_ol6o7"), ExtResource("18_kus1h"), ExtResource("19_tv1il"), ExtResource("20_hq683"), ExtResource("21_nj3kw"), ExtResource("22_ja7w1"), ExtResource("23_6g2iv")])

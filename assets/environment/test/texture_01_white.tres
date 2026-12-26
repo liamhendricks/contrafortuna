@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bhg68tqwp7f67" path="res://assets/environment/test/texture_01_white.png" id="1_b4pi2"]
 
 [resource]
+shading_mode = 2
 albedo_texture = ExtResource("1_b4pi2")
 metallic_specular = 0.0
 texture_filter = 2

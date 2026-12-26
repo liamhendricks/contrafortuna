@@ -33,8 +33,7 @@ func init(_character : Character) -> void:
 	character.burst_timer.wait_time = burst_time
 	character.shield_timer.wait_time = shield_time
 	set_phase(current_phase)
-	if position != Vector3.ZERO:
-		character.movement_component.set_location(position)
+	character.movement_component.set_location(position)
 
 func can_jump() -> bool:
 	return active_jump < total_jumps

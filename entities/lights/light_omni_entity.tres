@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="FuncGodotFGDPointClass" format=3 uid="uid://11fjnl07s7xw"]
+
+[ext_resource type="Script" uid="uid://d1nwwgcrner8b" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class_display_descriptor.gd" id="1_q3qkh"]
+[ext_resource type="Script" uid="uid://cxsqwtsqd8w33" path="res://addons/func_godot/src/fgd/func_godot_fgd_point_class.gd" id="3_i16yb"]
+
+[resource]
+script = ExtResource("3_i16yb")
+classname = "OmniLight"
+class_properties = Dictionary[String, Variant]({
+"distance_fade_begin": 40.0,
+"distance_fade_enabled": true,
+"distance_fade_length": 10.0,
+"light_bake_mode": 1,
+"light_color": Color(1, 1, 1, 1),
+"light_energy": 1.0,
+"light_size": 0.0,
+"omni_attenuation": 1.0,
+"omni_range": 5.0
+})
+auto_apply_to_matching_node_properties = true
+node_class = "OmniLight3D"
+metadata/_custom_type_script = "uid://cxsqwtsqd8w33"

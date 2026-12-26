@@ -22,6 +22,8 @@ func _ready() -> void:
 	rng = RandomNumberGenerator.new()
 	rng.seed = randi_range(100000000000, 999999999999)
 
+	#get_viewport().debug_draw = Viewport.DEBUG_DRAW_WIREFRAME
+
 func pause_game(pause : bool) -> void:
 	get_tree().paused = pause
 	if pause:

@@ -23,7 +23,7 @@ func init(_player : Character) -> void:
 
 # saveable world entities are all loaded on start and then deleted based on save
 func set_level_state() -> void:
-	if player.character_data.position == Vector3.ZERO:
+	if !player.character_data.set_position:
 		player.movement_component.set_location(start_location.global_position)
 		player.movement_component.face_dir_immediate(start_location.basis.z)
 		player.camera_component.set_camera_dir(-start_location.basis.z)

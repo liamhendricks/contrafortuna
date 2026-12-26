@@ -38,7 +38,7 @@ func physics_process(_delta : float) -> void:
 			machine.transition("idle")
 			return
 
-	if ib.actions.has(InputBucket.MOVES.JUMPING) && can_jump():
+	if ib.actions.has(InputBucket.MOVES.JUST_JUMPED) && can_jump():
 		machine.transition("backflip", {"dir": locked_dir})
 		return
 

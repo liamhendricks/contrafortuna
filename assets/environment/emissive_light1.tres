@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://243gt65xowmw"]
+
+[resource]
+metallic_specular = 0.0
+emission_enabled = true
+emission = Color(0.36752626, 0.6888662, 0.9159418, 1)
+emission_energy_multiplier = 3.0

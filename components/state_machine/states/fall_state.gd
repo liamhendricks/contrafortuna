@@ -1,6 +1,7 @@
 class_name FallState extends MoveState
 
 @export var coyote_time : float = 0.1
+@export var min_slide_velocity : float = -15.0
 
 var coyote_timer : float = 0.0
 
@@ -45,13 +46,14 @@ func physics_process(_delta : float) -> void:
 		return
 
 	if colliding:
-		if ib.actions.has(InputBucket.MOVES.JUST_JUMPED):
+		if ib.actions.has(InputBucket.MOVES.JUST_JUMPED) && character.velocity.y > 0.0:
 			machine.transition("wall_kick")
 			return
 
-		if character.character_data.can_slide() && character.velocity.y < 0.0:
+		if character.character_data.can_slide() && character.velocity.y < 0.0 && character.velocity.y > min_slide_velocity:
 			machine.transition("wall_slide")
 			return
+
 	else:
 		if ib.actions.has(InputBucket.MOVES.JUST_JUMPED) && can_jump():
 			machine.transition("jump")

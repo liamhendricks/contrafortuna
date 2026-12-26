@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://chwrxo5ang078"]
+
+[ext_resource type="Texture2D" uid="uid://d28t7m8elwetx" path="res://assets/environment/glass.png" id="1_n5ams"]
+
+[resource]
+blend_mode = 1
+shading_mode = 0
+diffuse_mode = 1
+albedo_color = Color(0.19700131, 0.20016441, 0.18433657, 1)
+albedo_texture = ExtResource("1_n5ams")
+texture_filter = 2

@@ -14,9 +14,7 @@ func enter(data : Dictionary = {}) -> void:
 		return
 
 	var shape : int = character.raycast_component.get_top_collision_shape()
-	if character.character_data.active_wall_shape >= 0 && shape == character.character_data.active_wall_shape:
-		machine.transition("wall_slide")
-		return
+
 
 	if character.character_data.active_wall_normal == kick_normal:
 		machine.transition("wall_slide")
@@ -58,7 +56,6 @@ func physics_process(delta : float) -> void:
 		machine.transition("hang")
 		return
 
-
 	if character.velocity.y < max_velocity_to_fall:
 		machine.transition("fall")
 		return
@@ -74,4 +71,5 @@ func physics_process(delta : float) -> void:
 		character.movement_component.face_dir(-kick_normal, delta)
 	else:
 		if character.movement_component.rotation_locked:
+			character.movement_component.should_drag(false)
 			character.movement_component.rotation_lock(false)

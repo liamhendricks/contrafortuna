@@ -41,6 +41,7 @@ func physics_process(_delta : float) -> void:
 		machine.transition("burst")
 		return
 
+	#TODO: FIX THIS, broken, running left always brakes
 	if abs(character.velocity.length()) > character.movement_component.max_speed / 3.5:
 		var angle : float = rad_to_deg(ib.move_direction.angle_to(character.velocity.normalized()))
 		if angle > 120.0:
