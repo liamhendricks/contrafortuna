@@ -14,6 +14,9 @@ func _unhandled_input(_event : InputEvent) -> void:
 	if Input.is_action_just_pressed("exit"):
 		get_tree().quit()
 		return
+	if Input.is_action_just_pressed("quicksave"):
+		GameManager.write_save_game()
+		return
 	if Input.is_action_just_pressed("quickload"):
 		GameManager.load_current_level()
 		return
