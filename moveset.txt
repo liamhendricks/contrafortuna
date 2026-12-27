@@ -1,0 +1,13 @@
+- run
+- jump (A)
+- attack (X)
+- throw glaive (R + X)
+    - float while waiting for glaive in air
+    - reset jumps on phase rebound
+- ground shield (L)
+    - shield time decrements until idle reset
+- air shield (L in air)
+    - slight jump
+- wall bounce (L + A in the air near wall)
+- burst jump (L + A when jump available)
+    - high jump

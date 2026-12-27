@@ -8,3 +8,4 @@ func open_menu(_data : Dictionary) -> void:
 
 func close_menu() -> void:
 	visible = false
+	SignalBus.menu_closed.emit(self)

@@ -5,7 +5,6 @@ enum PHASES {NONE, RED, GREEN, BLUE}
 
 @export var total_jumps : int = 2
 @export var total_bursts : int = 1
-@export var total_shields : int = 1
 @export var burst_time : float = 0.75
 @export var shield_time : float = 1.5
 @export var speed : float = 15.0
@@ -23,7 +22,7 @@ enum PHASES {NONE, RED, GREEN, BLUE}
 var character : Character
 var active_jump : int = 0
 var active_burst : int = 0
-var active_shield : int = 0
+var active_shield_timer : float = 0
 var active_slide : bool = false
 var active_wall_shape : int = -1
 var active_wall_normal : Vector3
@@ -31,7 +30,6 @@ var active_wall_normal : Vector3
 func init(_character : Character) -> void:
 	character = _character
 	character.burst_timer.wait_time = burst_time
-	character.shield_timer.wait_time = shield_time
 	set_phase(current_phase)
 	character.movement_component.set_location(position)
 
@@ -39,16 +37,13 @@ func can_jump() -> bool:
 	return active_jump < total_jumps
 
 func can_shield() -> bool:
-	return character.shield_timer.is_stopped() && active_shield < total_shields
+	return active_shield_timer > 0.0
 
 func can_burst() -> bool:
 	return character.burst_timer.is_stopped() && active_burst < total_bursts
 
 func start_burst_timer() -> void:
 	character.burst_timer.start()
-
-func start_shield_timer() -> void:
-	character.shield_timer.start()
 
 func can_slide() -> bool:
 	return active_slide
@@ -62,7 +57,7 @@ func add_gatherable_value(data : GatherableData) -> void:
 func add_ability_value(data : CharacterData) -> void:
 	total_bursts += data.total_bursts
 	total_jumps += data.total_jumps
-	total_shields += data.total_shields
+	shield_time += data.shield_time
 	speed += data.speed
 
 func has_equipment_of_name(n : String) -> bool:
@@ -109,12 +104,12 @@ func set_phase(phase : PHASES) -> void:
 			character.set_collision_mask_value(12, false)
 
 func reset_actives() -> void:
-	character.character_data.active_wall_shape = -1
-	character.character_data.active_wall_normal = Vector3.ZERO
-	character.character_data.active_jump = 0
-	character.character_data.active_burst = 0
-	character.character_data.active_shield = 0
-	character.character_data.active_slide = true
+	active_wall_shape = -1
+	active_wall_normal = Vector3.ZERO
+	active_jump = 0
+	active_burst = 0
+	active_shield_timer = shield_time
+	active_slide = true
 
 func to_save() -> Dictionary:
 	if character != null && set_position:

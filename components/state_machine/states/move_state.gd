@@ -9,6 +9,7 @@ const LAND_BLEND : float = -1.0
 const FALL_F_BLEND : float = 1.0
 const FALL_B_BLEND : float = 0.0
 const BURST_BLEND : float = -1.0
+const SHIELD_BLEND : float = 1.0
 const ANIM_BLEND_WEIGHT : float = 0.1
 
 @export var movement_data : MovementData

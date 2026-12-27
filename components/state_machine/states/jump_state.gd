@@ -47,11 +47,6 @@ func physics_process(_delta : float) -> void:
 		machine.transition("hang")
 		return
 
-	if colliding:
-		if ib.actions.has(InputBucket.MOVES.JUST_JUMPED):
-			machine.transition("wall_kick")
-			return
-
 	if colliding && character.velocity.y < 0.0 && character.character_data.can_slide():
 		machine.transition("wall_slide")
 		return

@@ -4,7 +4,6 @@ class_name Character
 @onready var model_provider_component : ModelProviderComponent = $ModelProviderComponent
 @onready var movement_component : MovementComponent = $MovementComponent
 @onready var burst_timer : Timer = $BurstTimer
-@onready var shield_timer : Timer = $ShieldTimer
 @onready var hurtbox : Hurtbox = $HurtBox
 @onready var state_machine : StateMachine = $StateMachine
 

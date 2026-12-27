@@ -15,7 +15,7 @@ func _func_godot_apply_properties(properties : Dictionary) -> void:
 	super(properties)
 	character_data.total_jumps += properties.get("total_jumps", character_data.total_jumps)
 	character_data.total_bursts += properties.get("total_bursts", character_data.total_bursts)
-	character_data.total_shields += properties.get("total_shields", character_data.total_shields)
+	character_data.shield_time += properties.get("shield_time", character_data.shield_time)
 	character_data.speed += properties.get("speed", character_data.speed)
 	character_data.message_info = properties.get("message_info", "a new ability")
 	var en : String = properties.get("equipment_name", "")

@@ -22,11 +22,6 @@ func physics_process(delta : float) -> void:
 	var ib : InputBucket = state_controller.get_input_bucket()
 	var colliding : bool = character.raycast_component.any_top_colliding()
 
-	if ib.actions.has(InputBucket.MOVES.JUST_JUMPED):
-		if colliding:
-			machine.transition("wall_kick")
-			return
-
 	if character.is_on_floor():
 		machine.transition("idle", {"land": true})
 		return

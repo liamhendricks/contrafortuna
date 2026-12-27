@@ -15,10 +15,10 @@ class_properties = Dictionary[String, Variant]({
 "equipment_name": "",
 "equipment_scene_path": "",
 "message_info": "",
+"shield_time": 0.0,
 "speed": 0,
 "total_bursts": 0,
 "total_jumps": 0,
-"total_shields": 0,
 "value": 1
 })
 meta_properties = Dictionary[String, Variant]({
