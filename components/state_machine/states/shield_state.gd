@@ -2,6 +2,7 @@ extends MoveState
 class_name ShieldState
 
 @export var bump_height : float = 1.0
+@export var high_jump_base_dec : float = 0.1
 
 func enter(data : Dictionary = {}) -> void:
 	super(data)
@@ -22,6 +23,7 @@ func physics_process(_delta : float) -> void:
 	var colliding : bool = character.raycast_component.any_top_colliding()
 	var ib : InputBucket = state_controller.get_input_bucket()
 	if ib.actions.has(InputBucket.MOVES.JUST_JUMPED):
+		character.character_data.active_shield_timer -= high_jump_base_dec
 		if colliding:
 			machine.transition("wall_kick")
 			return

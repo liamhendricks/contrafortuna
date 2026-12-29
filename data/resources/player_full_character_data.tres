@@ -8,7 +8,6 @@
 
 [sub_resource type="Resource" id="Resource_6kc5q"]
 script = ExtResource("2_467ti")
-health = 3
 metadata/_custom_type_script = "uid://bl3lfafugbxgy"
 
 [resource]
@@ -16,6 +15,7 @@ resource_local_to_scene = true
 script = ExtResource("4_ydo47")
 total_jumps = 1
 burst_time = 0.5
+shield_time = 1.0
 speed = 12.0
 cname = "player"
 combat_data = SubResource("Resource_6kc5q")

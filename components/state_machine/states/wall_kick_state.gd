@@ -15,7 +15,6 @@ func enter(data : Dictionary = {}) -> void:
 
 	var shape : int = character.raycast_component.get_top_collision_shape()
 
-
 	if character.character_data.active_wall_normal == kick_normal:
 		machine.transition("wall_slide")
 		return

@@ -29,6 +29,10 @@ func physics_process(_delta : float) -> void:
 		machine.transition("fall")
 		return
 
+	if ib.actions.has(InputBucket.MOVES.JUST_SHIELDED) && character.character_data.can_shield():
+		machine.transition("shield")
+		return
+
 	if ib.actions.has(InputBucket.MOVES.JUST_ATTACKED) && can_attack():
 		machine.transition("attack")
 		return
@@ -41,8 +45,7 @@ func physics_process(_delta : float) -> void:
 		machine.transition("burst")
 		return
 
-	#TODO: FIX THIS, broken, running left always brakes
-	if abs(character.velocity.length()) > character.movement_component.max_speed / 3.5:
+	if !ib.move_direction.is_zero_approx() && abs(character.velocity.length()) > character.movement_component.max_speed / 3.5:
 		var angle : float = rad_to_deg(ib.move_direction.angle_to(character.velocity.normalized()))
 		if angle > 120.0:
 			machine.transition("brake")

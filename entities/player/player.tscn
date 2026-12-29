@@ -127,9 +127,9 @@ state_name = "mount"
 
 [sub_resource type="Resource" id="Resource_ssgi7"]
 script = ExtResource("22_geky7")
-acceleration = 5.0
-gravity = 9.0
-drag = 20.0
+acceleration = 10.0
+gravity = 25.0
+drag = 10.0
 metadata/_custom_type_script = "uid://c7npvh8kjjpnv"
 
 [sub_resource type="Resource" id="Resource_8q4fm"]
@@ -349,57 +349,57 @@ one_shot = true
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
 [node name="Skeleton3D" parent="ModelProviderComponent/joanna2/Armature" parent_id_path=PackedInt32Array(1478130048, 1471862531) index="0" unique_id=2123882726]
-bones/1/position = Vector3(-0.049170062, 1.1147391, -0.008053753)
+bones/1/position = Vector3(-0.04918125, 1.1264213, -0.008053616)
 bones/1/rotation = Quaternion(0.0003468704, -0.032326918, 0.9994773, -0.00011232889)
 bones/2/rotation = Quaternion(0.9999529, 0.0026321718, 0.0053778514, 0.0076490357)
-bones/3/rotation = Quaternion(0.013278354, 0.026670005, 0.074757285, 0.9967566)
-bones/4/rotation = Quaternion(0.02110987, 0.0080059925, -0.05648368, 0.9981482)
-bones/5/rotation = Quaternion(-0.007972175, -0.036974076, -0.018133597, 0.99911994)
-bones/6/rotation = Quaternion(-0.11026047, 6.9981043e-06, -0.0049956, 0.9938902)
+bones/3/rotation = Quaternion(0.057016052, 0.02360508, 0.076355726, 0.9951693)
+bones/4/rotation = Quaternion(-0.022505632, 0.011737896, -0.059822135, 0.99788636)
+bones/5/rotation = Quaternion(0.041244417, -0.037803385, -0.02985794, 0.9979872)
+bones/6/rotation = Quaternion(-0.13668782, -0.00026286906, -0.0053314776, 0.9905998)
 bones/7/position = Vector3(-0.10445471, 0.15025778, -0.018983541)
 bones/7/rotation = Quaternion(-0.60035, 0.78318137, 0.1012667, -0.126301)
-bones/8/rotation = Quaternion(0.13377923, 0.1778608, -0.70967185, 0.6684568)
+bones/8/rotation = Quaternion(0.17128909, 0.13850376, -0.72793657, 0.6492958)
 bones/8/scale = Vector3(1.0000023, 1.000001, 0.99999547)
-bones/9/rotation = Quaternion(0.22820015, 0.0004388007, 0.06700141, 0.9713061)
+bones/9/rotation = Quaternion(0.06501698, 0.00045071196, 0.019089596, 0.99770147)
 bones/9/scale = Vector3(1.0000004, 1.0000005, 0.99999994)
-bones/10/rotation = Quaternion(-0.15458627, -0.021692533, -0.16560286, 0.9737599)
+bones/10/rotation = Quaternion(-0.025550038, -0.0064477203, -0.10524151, 0.9940976)
 bones/10/scale = Vector3(0.99999994, 1.0000004, 0.9999996)
 bones/11/rotation = Quaternion(0.034035366, -0.05024923, -0.48571298, 0.87200886)
 bones/12/position = Vector3(0.023892641, 0.22119056, -0.3125744)
 bones/13/position = Vector3(0.10537868, 0.1513728, -0.016542837)
 bones/13/rotation = Quaternion(0.5949617, 0.7848383, 0.108911924, 0.13486151)
-bones/14/rotation = Quaternion(0.14645174, -0.16535693, 0.7100202, 0.66864073)
-bones/15/rotation = Quaternion(0.18275633, -0.00044344104, -0.053658742, 0.9816928)
+bones/14/rotation = Quaternion(0.11603132, -0.2010771, 0.7261393, 0.64716804)
+bones/15/rotation = Quaternion(0.22656193, -0.00043894, -0.066520385, 0.9717225)
 bones/15/scale = Vector3(1, 1.0000005, 1.0000013)
-bones/16/rotation = Quaternion(0.006266546, 0.09951004, 0.17479767, 0.9795429)
+bones/16/rotation = Quaternion(0.02661188, 0.09494698, 0.14952585, 0.9838288)
 bones/16/scale = Vector3(1.0000001, 1.0000001, 0.99999934)
 bones/17/rotation = Quaternion(0.053302713, 0.08189642, 0.47868904, 0.87253004)
 bones/18/position = Vector3(-0.03264549, 0.21607703, -0.30101326)
-bones/19/rotation = Quaternion(0.9876971, -0.08183439, -0.049397454, -0.12376367)
-bones/20/rotation = Quaternion(-0.1945743, 0.00042047977, -0.038468055, 0.9801331)
-bones/21/rotation = Quaternion(0.5338064, 0.053580612, -0.05350877, 0.84220934)
+bones/19/rotation = Quaternion(0.9922064, -0.07210086, -0.050285842, -0.088313736)
+bones/20/rotation = Quaternion(-0.116037056, 0.00042599053, -0.022940962, 0.9929799)
+bones/21/rotation = Quaternion(0.4974893, 0.04590093, -0.061749198, 0.8640512)
 bones/22/rotation = Quaternion(0.3050336, -1.2882813e-07, 0.009391432, 0.9522953)
-bones/23/rotation = Quaternion(0.98981565, 0.028979953, -0.018949967, -0.13807978)
+bones/23/rotation = Quaternion(0.9934688, 0.023874922, -0.019009333, -0.10994654)
 bones/23/scale = Vector3(1.000026, 1.0000014, 1.0000341)
-bones/24/rotation = Quaternion(-0.23058744, -0.00041596274, 0.04559079, 0.97198296)
+bones/24/rotation = Quaternion(-0.16958943, -0.000421468, 0.03353049, 0.9849442)
 bones/24/scale = Vector3(0.9999998, 0.9999982, 0.99999684)
-bones/25/rotation = Quaternion(0.5554984, 0.0017622823, -0.033025883, 0.8308597)
+bones/25/rotation = Quaternion(0.5270887, 0.004438753, -0.02764514, 0.8493489)
 bones/25/scale = Vector3(0.99999607, 1.0000033, 0.9999996)
 bones/26/rotation = Quaternion(0.30503675, -1.7439048e-06, -0.009394047, 0.95229435)
 bones/27/position = Vector3(0.15060757, 0.07837153, -0.024627158)
 bones/28/position = Vector3(-0.0056353947, -0.30680096, -0.41912562)
 bones/28/rotation = Quaternion(0.03077701, 0.015271528, 0.9994095, -0.00047039016)
-bones/29/position = Vector3(0.2608563, 0.8697547, 0.022286963)
-bones/29/rotation = Quaternion(0.004304036, 0.010210695, -0.9991874, -0.038754284)
+bones/29/position = Vector3(0.22225332, 0.8585605, -0.016160157)
+bones/29/rotation = Quaternion(0.0052426946, -0.014025982, -0.9991411, -0.038638677)
 bones/29/scale = Vector3(1, 0.99999994, 0.9999999)
 bones/30/position = Vector3(-0.15049016, 0.07837144, -0.024627231)
 bones/30/rotation = Quaternion(-0.02181948, -0.7051146, 0.7084248, 0.02171729)
 bones/31/position = Vector3(0.005635369, -0.30680105, -0.4191256)
-bones/32/position = Vector3(-0.33917513, 0.881685, 0.061635107)
-bones/32/rotation = Quaternion(0.020283565, 0.12612486, 0.99065644, -0.047759295)
+bones/32/position = Vector3(-0.30932006, 0.8910178, 0.022354312)
+bones/32/rotation = Quaternion(0.02143123, 0.15001644, 0.987321, -0.047255248)
 
 [node name="Head" type="BoneAttachment3D" parent="ModelProviderComponent/joanna2/Armature/Skeleton3D" index="1" unique_id=1581575246]
-transform = Transform3D(-0.99977493, -0.015356563, -0.014631262, -0.01852608, 0.9681204, 0.24980018, 0.010328785, 0.25001553, -0.9681913, -0.02502989, 0.6714544, 0.046351276)
+transform = Transform3D(-0.9988639, -0.043022573, -0.020484691, -0.046331286, 0.97734135, 0.20653789, 0.01113484, 0.20725262, -0.9782287, -0.027167885, 0.68300956, 0.026481666)
 bone_name = "head"
 bone_idx = 6
 
@@ -420,12 +420,12 @@ cast_shadow = 0
 surface_material_override/0 = ExtResource("26_0eo6o")
 
 [node name="HandR" type="BoneAttachment3D" parent="ModelProviderComponent/joanna2/Armature/Skeleton3D" index="2" unique_id=1615868763]
-transform = Transform3D(-0.9944274, 0.08897337, 0.056549683, -0.0720142, -0.96504486, 0.2519989, 0.07699402, 0.24652407, 0.9660783, -0.33923718, 0.023321241, 0.100705095)
+transform = Transform3D(-0.9942486, 0.090727486, 0.05690649, -0.06978606, -0.95189875, 0.29836196, 0.08123873, 0.29267672, 0.9527592, -0.30938, 0.032373905, 0.061384622)
 bone_name = "hand.r"
 bone_idx = 16
 
 [node name="Chest" type="BoneAttachment3D" parent="ModelProviderComponent/joanna2/Armature/Skeleton3D" index="3" unique_id=1588608005]
-transform = Transform3D(-0.9959236, 0.027181504, -0.086006716, 0.025880361, 0.99953383, 0.016207505, 0.08640751, 0.013915028, -0.99616724, -0.02979654, 0.39796078, 0.04120952)
+transform = Transform3D(-0.99592364, 0.027181517, -0.086006686, 0.025880335, 0.9995339, 0.016207483, 0.08640751, 0.013914973, -0.99616724, -0.029807724, 0.40968797, 0.028661545)
 bone_name = "chest"
 bone_idx = 4
 

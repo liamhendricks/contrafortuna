@@ -12,11 +12,13 @@ func init(_p : Character) -> void:
 	player = _p
 	shield_bar.max_value = player.character_data.shield_time
 	shield_bar.value = player.character_data.shield_time
+	label.text = "jumps: %d" % (player.character_data.total_jumps - player.character_data.active_jump)
 	SignalBus.ability_collected.connect(_on_ability_collected, Object.ConnectFlags.CONNECT_DEFERRED)
 	show_ui()
 	set_process(true)
 
 func _process(_delta : float) -> void:
+	label.text = "jumps: %d" % (player.character_data.total_jumps - player.character_data.active_jump)
 	if player.character_data.active_shield_timer == player.character_data.shield_time:
 		shield_bar.value = player.character_data.active_shield_timer
 		return
