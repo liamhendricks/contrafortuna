@@ -22,6 +22,10 @@ func physics_process(delta : float) -> void:
 	var ib : InputBucket = state_controller.get_input_bucket()
 	var colliding : bool = character.raycast_component.any_top_colliding()
 
+	if ib.actions.has(InputBucket.MOVES.JUST_SHIELDED) && character.character_data.can_shield():
+		machine.transition("shield")
+		return
+
 	if character.is_on_floor():
 		machine.transition("idle", {"land": true})
 		return
