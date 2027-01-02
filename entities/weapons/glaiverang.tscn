@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cooiurnab4wvh" path="res://assets/glaive.glb" id="3_oklsl"]
 [ext_resource type="Script" uid="uid://cw2v3ha0kolm8" path="res://components/weapon_attacks/projectile_attack.gd" id="4_2jq2d"]
 [ext_resource type="PackedScene" uid="uid://b4r03m6fnskuo" path="res://entities/weapons/projectile.tscn" id="5_l7xl3"]
+[ext_resource type="Script" uid="uid://c81bcxtltqvmx" path="res://components/weapon_attacks/melee_attack.gd" id="6_l7xl3"]
 
 [sub_resource type="Resource" id="Resource_2jq2d"]
 script = ExtResource("2_w8681")
@@ -12,9 +13,9 @@ health = 0
 max_health = 0
 metadata/_custom_type_script = "uid://bl3lfafugbxgy"
 
-[node name="Glaiverang" type="Node3D" unique_id=1629128764 node_paths=PackedStringArray("weapon_attack")]
+[node name="Glaiverang" type="Node3D" unique_id=1629128764 node_paths=PackedStringArray("weapon_attacks")]
 script = ExtResource("1_r7601")
-weapon_attack = NodePath("ProjectileAttack")
+weapon_attacks = [NodePath("ProjectileAttack"), NodePath("MeleeAttacks")]
 weapon_name = "Glaiverang"
 combat_data = SubResource("Resource_2jq2d")
 weapon_model = ExtResource("3_oklsl")
@@ -24,7 +25,15 @@ exrot = Vector3(-3.7, -9.4, 104.8)
 [node name="ProjectileAttack" type="Node" parent="." unique_id=636519572 node_paths=PackedStringArray("weapon")]
 script = ExtResource("4_2jq2d")
 projectile_scene = ExtResource("5_l7xl3")
-reset_time = 5.0
+reset_time = 4.0
 weapon = NodePath("..")
+attack_name = "throw"
+
+[node name="MeleeAttacks" type="Node" parent="." unique_id=280443620 node_paths=PackedStringArray("weapon")]
+script = ExtResource("6_l7xl3")
+weapon = NodePath("..")
+attack_name = "melee"
+metadata/_custom_type_script = "uid://c81bcxtltqvmx"
 
 [connection signal="attack_finished" from="ProjectileAttack" to="." method="_on_projectile_attack_finished"]
+[connection signal="attack_finished" from="MeleeAttacks" to="." method="_on_melee_attack_finished"]

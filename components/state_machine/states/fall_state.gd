@@ -25,10 +25,6 @@ func physics_process(_delta : float) -> void:
 		machine.transition("burst")
 		return
 
-	if ib.actions.has(InputBucket.MOVES.JUST_ATTACKED) && can_attack():
-		machine.transition("attack")
-		return
-
 	if ib.actions.has(InputBucket.MOVES.JUST_SHIELDED) && can_shield():
 		machine.transition("shield")
 		return

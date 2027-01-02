@@ -2,6 +2,11 @@
 
 [sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_nxuvy"]
 
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_nxuvy"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hkrbx"]
+animation = &"swing_r3"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vewsg"]
 animation = &"fall"
 
@@ -110,8 +115,8 @@ blend_point_2/node = SubResource("AnimationNodeAnimation_rouit")
 blend_point_2/pos = 0.0
 
 [resource]
-graph_offset = Vector2(-445, 206)
-nodes/output/position = Vector2(1600, 120)
+graph_offset = Vector2(-426.55444, -32.55301)
+nodes/output/position = Vector2(1720, -40)
 nodes/walk_blend/node = SubResource("AnimationNodeBlend3_ip4nt")
 nodes/walk_blend/position = Vector2(-380, 160)
 nodes/walk_run/node = SubResource("AnimationNodeBlendSpace1D_vewsg")
@@ -141,11 +146,15 @@ nodes/stop/position = Vector2(-680, 20)
 nodes/wall_slide/node = SubResource("AnimationNodeBlendSpace1D_82ssk")
 nodes/wall_slide/position = Vector2(380, 700)
 nodes/throw/node = SubResource("AnimationNodeBlend2_ufw6v")
-nodes/throw/position = Vector2(1240, 140)
+nodes/throw/position = Vector2(1480, 40)
 nodes/swing/node = SubResource("AnimationNodeOneShot_hkrbx")
-nodes/swing/position = Vector2(980, 300)
+nodes/swing/position = Vector2(1280, 320)
 nodes/swingr3/node = SubResource("AnimationNodeAnimation_vuous")
-nodes/swingr3/position = Vector2(780, 560)
+nodes/swingr3/position = Vector2(1080, 580)
 nodes/sidle/node = SubResource("AnimationNodeAnimation_214qx")
-nodes/sidle/position = Vector2(640, 360)
-node_connections = [&"output", 0, &"throw", &"walk_blend", 0, &"stop", &"walk_blend", 1, &"idle_land", &"walk_blend", 2, &"walk_run", &"jump_fall", 0, &"fall", &"jump_fall", 1, &"jump", &"activate_shield", 0, &"jump_fall", &"activate_shield", 1, &"shield", &"hang_mount", 0, &"hang", &"hang_mount", 1, &"mount", &"position", 0, &"walk_blend", &"position", 1, &"activate_shield", &"position", 2, &"hang_mount", &"position", 3, &"wall_slide", &"throw", 0, &"position", &"throw", 1, &"swing", &"swing", 0, &"sidle", &"swing", 1, &"swingr3"]
+nodes/sidle/position = Vector2(940, 380)
+nodes/attack/node = SubResource("AnimationNodeOneShot_nxuvy")
+nodes/attack/position = Vector2(1080, 20)
+nodes/attack_anim/node = SubResource("AnimationNodeAnimation_hkrbx")
+nodes/attack_anim/position = Vector2(800, 160)
+node_connections = [&"output", 0, &"throw", &"walk_blend", 0, &"stop", &"walk_blend", 1, &"idle_land", &"walk_blend", 2, &"walk_run", &"jump_fall", 0, &"fall", &"jump_fall", 1, &"jump", &"activate_shield", 0, &"jump_fall", &"activate_shield", 1, &"shield", &"hang_mount", 0, &"hang", &"hang_mount", 1, &"mount", &"position", 0, &"walk_blend", &"position", 1, &"activate_shield", &"position", 2, &"hang_mount", &"position", 3, &"wall_slide", &"throw", 0, &"attack", &"throw", 1, &"swing", &"swing", 0, &"sidle", &"swing", 1, &"swingr3", &"attack", 0, &"position", &"attack", 1, &"attack_anim"]

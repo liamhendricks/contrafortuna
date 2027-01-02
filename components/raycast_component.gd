@@ -109,6 +109,13 @@ func get_ledge_collision_point() -> Vector3:
 
 	return Vector3.ZERO
 
+func get_shadow_collision_point() -> Vector3:
+	for ray : RayCast3D in shadow_rays:
+		if ray.is_colliding():
+			return ray.get_collision_point()
+
+	return Vector3.ZERO
+
 func ledge_collision() -> bool:
 	return !any_top_colliding() && any_bot_colliding()
 

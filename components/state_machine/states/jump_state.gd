@@ -4,6 +4,7 @@ class_name JumpState
 @export var jump_height : float = 5.0
 @export var min_rejump_time : float = 0.2
 @export var max_velocity_to_fall : float = -1.0
+@export var active_jumps : int = 1
 
 var min_rejump_timer : float = 0.0
 
@@ -15,7 +16,7 @@ func enter(data : Dictionary = {}) -> void:
 		jump_height_final *= height_mult
 
 	character.movement_component.jump(jump_height_final)
-	character.character_data.active_jump += 1
+	character.character_data.active_jump += active_jumps
 	character.character_data.active_slide = true
 	min_rejump_timer = min_rejump_time
 	character.model_provider_component.jump_particles.restart()

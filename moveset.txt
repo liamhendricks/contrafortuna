@@ -1,7 +1,7 @@
 - run
 - jump (A)
 - attack (X)
-- throw glaive (R + X)
+- throw glaive (L + X)
     - float while waiting for glaive in air
     - reset jumps on phase rebound
 - ground shield (L)

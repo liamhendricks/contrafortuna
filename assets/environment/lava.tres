@@ -1,0 +1,28 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cknr3hu0xspty"]
+
+[ext_resource type="Shader" uid="uid://cq823oh8qrko7" path="res://assets/environment/lava.gdshader" id="1_w5y6n"]
+
+[sub_resource type="Gradient" id="Gradient_e4xte"]
+colors = PackedColorArray(0.99215686, 0.65882355, 0.5647059, 0, 0.88698316, 0.14397559, 0.00585886, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_e4xte"]
+frequency = 0.0134
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_naysy"]
+width = 256
+height = 256
+noise = SubResource("FastNoiseLite_e4xte")
+color_ramp = SubResource("Gradient_e4xte")
+seamless = true
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_w5y6n")
+shader_parameter/mask = SubResource("NoiseTexture2D_naysy")
+shader_parameter/glow_color = Color(0.8072764, 0.16895929, 0.1633743, 1)
+shader_parameter/glow_emission = Color(0.95384806, 0.6299692, 0.30449226, 1)
+shader_parameter/glow_strength = 4.0
+shader_parameter/tolerance = 0.25
+shader_parameter/scroll_direction = Vector2(1, 1)
+shader_parameter/scroll_speed = 0.1
+shader_parameter/displacement_height = 0.2

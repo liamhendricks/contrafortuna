@@ -39,9 +39,6 @@ func process(delta : float) -> void:
 func physics_process(delta : float) -> void:
 	var colliding : bool = character.raycast_component.any_top_colliding()
 	var ib : InputBucket = state_controller.get_input_bucket()
-	if ib.actions.has(InputBucket.MOVES.JUST_ATTACKED) && can_attack():
-		machine.transition("attack")
-		return
 
 	if ib.actions.has(InputBucket.MOVES.JUST_BURSTED) && can_burst():
 		machine.transition("burst")

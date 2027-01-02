@@ -19,6 +19,10 @@ func enter(data : Dictionary = {}) -> void:
 		machine.transition("wall_slide")
 		return
 
+	if character.is_on_ceiling():
+		machine.transition("wall_slide")
+		return
+
 	set_anim("position/transition_request", "hang")
 	character.movement_component.set_location(Vector3(character.global_transform.origin.x, ledge_point.y - ledge_point_diff, character.global_transform.origin.z))
 	character.movement_component.freeze(true)

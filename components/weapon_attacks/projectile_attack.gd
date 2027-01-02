@@ -1,8 +1,6 @@
 extends WeaponAttack
 class_name ProjectileAttack
 
-signal attack_finished()
-
 @export var projectile_scene : PackedScene
 @export var reset_time : float = 6.0
 
